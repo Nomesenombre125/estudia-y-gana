@@ -118,7 +118,17 @@ input,select,textarea{width:100%;border:2px solid var(--line);background:var(--c
 textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--violet)}
 ::placeholder{color:var(--muted)}
 /* tareas */
-.task-form{display:grid;grid-template-columns:2fr 1.15fr .95fr 1fr 1fr 1.05fr auto;gap:12px;align-items:end}
+.task-form{display:grid;grid-template-columns:2fr 1.05fr .95fr 1fr .85fr 1fr 1fr auto;gap:12px;align-items:end}
+.reminder-note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px dashed rgba(37,211,102,.65);background:rgba(37,211,102,.10);border-radius:18px;padding:13px 16px;margin-top:16px;font-weight:700;line-height:1.5}
+.reminder-note .grow{flex:1;min-width:220px}.reminder-note .btn{padding:9px 15px;font-size:.92rem}
+.badge.time{background:rgba(8,145,178,.15);color:var(--cyan);border-color:transparent}
+.badge.remind{background:rgba(37,211,102,.16);color:#128c4a;border-color:transparent}
+@media (prefers-color-scheme:dark){.badge.remind{color:#4ade80}}
+.time-btn{border:2px solid var(--line);background:var(--card);color:var(--violet);border-radius:999px;padding:7px 13px;font-family:var(--display);font-weight:700;font-size:.85rem;white-space:nowrap;transition:transform .12s}
+.time-btn:active{transform:scale(.95)}
+.task{flex-wrap:wrap}.time-editor{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:12px}
+.time-editor label{margin:0}.time-editor input{width:auto;min-width:140px;background:var(--card)}
+.time-editor .btn{padding:9px 15px;font-size:.92rem}.time-editor .empty{font-size:.88rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
 .filters button,.seg button,.presets button,.deck-tabs button{border:2px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--muted);border-radius:999px;padding:8px 15px;font-family:var(--display);font-weight:700;transition:transform .12s}
 .filters button:active,.seg button:active,.presets button:active,.deck-tabs button:active{transform:scale(.95)}
@@ -389,17 +399,19 @@ button.slot:hover{border-color:var(--violet)}button.slot:active{transform:scale(
 <button class="btn ghost" type="button" id="topicExample">Probar con un ejemplo</button>
 </div></form>
 <div id="topicResult" style="margin-top:22px"></div>
-</div></section><section class="tabpanel" id="tareas"><div class="sec-head"><div><h2>Mis tareas y exámenes</h2><p>Organizadas por fecha, asignatura o prioridad. Los exámenes y entregas aparecen también en el calendario.</p></div></div>
+</div></section><section class="tabpanel" id="tareas"><div class="sec-head"><div><h2>Mis tareas y exámenes</h2><p>Organizadas por fecha y hora, asignatura o prioridad. Pon hora a cada tarea, examen o entrega y te aviso 1 hora antes.</p></div></div>
 <div class="card">
 <form class="task-form" id="taskForm">
 <div class="wide"><label for="taskTitle">¿Qué tienes que hacer?</label><input id="taskTitle" required maxlength="90" placeholder="Ej.: Examen del tema 3"></div>
 <div><label for="taskType">Tipo</label><select id="taskType"><option value="tarea">✅ Tarea</option><option value="examen">📝 Examen</option><option value="entrega">📦 Entrega</option></select></div>
 <div><label for="taskSubject">Asignatura</label><select id="taskSubject"></select></div>
 <div><label for="taskDate">Fecha</label><input type="date" id="taskDate" required></div>
+<div><label for="taskTime">Hora (opcional)</label><input type="time" id="taskTime"></div>
 <div><label for="taskPriority">Prioridad</label><select id="taskPriority"><option value="baja">🟢 Baja</option><option value="media" selected>🟠 Media</option><option value="alta">🔴 Alta</option></select></div>
 <div><label for="taskDifficulty">Dificultad</label><select id="taskDifficulty"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
 <button class="btn" type="submit">➕ Añadir</button>
 </form>
+<div class="reminder-note"><span style="font-size:1.5rem" aria-hidden="true">🔔</span><p class="grow"><b>Aviso 1 hora antes:</b> si una tarea tiene hora, esta web te avisa 1 hora antes si está abierta (y con notificación del navegador si das permiso). <b>El aviso por WhatsApp te lo manda Quillo desde la versión de Muse</b>, porque esta web pública guarda tus tareas solo en tu navegador y no puede enviar WhatsApp.</p><button class="btn mint" type="button" id="notifyBtn">Activar avisos</button><span class="empty" id="notifyState"></span></div>
 <div class="filters" role="group" aria-label="Filtrar y agrupar tareas">
 <button type="button" data-filter="todas" class="on">Todas</button><button type="button" data-filter="hoy">Hoy</button>
 <button type="button" data-filter="semana">Esta semana</button><button type="button" data-filter="examenes">📝 Exámenes</button>
@@ -554,6 +566,7 @@ button.slot:hover{border-color:var(--violet)}button.slot:active{transform:scale(
 <div class="wide"><label for="panelTaskTitle">¿Qué hay que hacer?</label><input id="panelTaskTitle" maxlength="90" placeholder="Ej.: Traer ropa de deporte / ejercicios 1-5"></div>
 <div><label for="panelTaskType">Tipo</label><select id="panelTaskType"><option value="tarea">✅ Tarea</option><option value="examen">📝 Examen</option><option value="entrega">📦 Entrega</option></select></div>
 <div><label for="panelTaskDate">Para el día</label><input type="date" id="panelTaskDate"></div>
+<div><label for="panelTaskTime">Hora (opcional)</label><input type="time" id="panelTaskTime"></div>
 <div><label for="panelTaskPriority">Prioridad</label><select id="panelTaskPriority"><option value="baja">🟢 Baja</option><option value="media" selected>🟠 Media</option><option value="alta">🔴 Alta</option></select></div>
 <div><label for="panelTaskPoints">Dificultad</label><select id="panelTaskPoints"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
 </div>
@@ -606,9 +619,9 @@ function seed(){return{
  xp:0,coins:0,streak:1,lastActive:todayStr(),studyMin:0,pomodoros:0,flashReviewed:0,tasksCompleted:0,
  earlyBird:false,nightOwl:false,summaries:0,quizzes:0,quizCorrect:0,quizPerfect:0,chestsOpened:0,shopBuys:0,
  tasks:[
-  {id:uid(),title:"Repasar el vocabulario de la unidad 3",type:"tarea",subject:"Inglés",date:todayStr(),priority:"media",points:10,done:false},
+  {id:uid(),title:"Repasar el vocabulario de la unidad 3",type:"tarea",subject:"Inglés",date:todayStr(),time:"17:00",priority:"media",points:10,done:false},
   {id:uid(),title:"Ejercicios de ecuaciones de primer grado",type:"tarea",subject:"Matemáticas",date:addDaysStr(1),priority:"alta",points:20,done:false},
-  {id:uid(),title:"Examen: la célula",type:"examen",subject:"Biología",date:addDaysStr(4),priority:"alta",points:50,done:false},
+  {id:uid(),title:"Examen: la célula",type:"examen",subject:"Biología",date:addDaysStr(4),time:"09:10",priority:"alta",points:50,done:false},
   {id:uid(),title:"Entregar el resumen del tema",type:"entrega",subject:"Lengua",date:addDaysStr(2),priority:"media",points:20,done:false}],
  decks:[
   {id:uid(),name:"🇬🇧 Inglés · Vocabulario",cards:[
@@ -631,7 +644,7 @@ function load(){
  var s=null;try{var raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw);}catch(e){}
  if(!s||!s.tasks||!s.decks)return seed();
  var d=seed();for(var k in d)if(s[k]===undefined)s[k]=d[k];
- s.tasks.forEach(function(t){if(!t.type)t.type="tarea";});
+ s.tasks.forEach(function(t){if(!t.type)t.type="tarea";if(!/^\d{2}:\d{2}$/.test(t.time||""))t.time="";if(typeof t.reminded!=="string")t.reminded="";});
  if(!Array.isArray(s.classNotes))s.classNotes=[];
  var dt=defaultTimetable();
  if(!s.timetable||typeof s.timetable!=="object")s.timetable=dt;
@@ -820,10 +833,10 @@ function renderPanel(){
  var d=new Date();
  $("todayTitle").textContent="Hoy, "+d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
  var items=state.tasks.filter(function(t){return !t.done&&t.date<=addDaysStr(6);})
-  .sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}).slice(0,4);
+  .sort(byDateTime).slice(0,4);
  $("todayList").innerHTML=items.length?items.map(function(t){
    var sc=subj(t.subject),late=t.date<todayStr();
-   var when=late?"atrasada":t.date===todayStr()?"hoy":fmtDate(t.date);
+   var when=(late?"atrasada":t.date===todayStr()?"hoy":fmtDate(t.date))+(validTime(t.time)?" · 🕐 "+fmtHM(t.time):"");
    var label=(t.type==="examen"?"Examen: ":t.type==="entrega"?"Entrega: ":"")+t.title;
    return '<button type="button" class="today-row" data-goto="'+(t.type==="tarea"?"tareas":"calendario")+'">'+
     '<span class="dot" style="background:'+sc.color+'"></span><span class="t">'+esc(label)+'</span>'+
@@ -851,17 +864,73 @@ var filter="todas",groupBy="fecha";
 function fmtDate(ds){
  if(ds===todayStr())return "Hoy";if(ds===addDaysStr(1))return "Mañana";if(ds===addDaysStr(-1))return "Ayer";
  var d=parseDate(ds);return d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});}
+var editingTimeId=null;
+function validTime(t){return /^\d{2}:\d{2}$/.test(t||"")?t:"";}
+function fmtHM(t){return String(t).replace(/^0/,"");}
+function taskWhen(t){if(!validTime(t.time))return null;
+ var d=parseDate(t.date),p=t.time.split(":");d.setHours(+p[0],+p[1],0,0);return d;}
+function reminderLabel(t){var w=taskWhen(t);if(!w)return "";
+ var r=new Date(w.getTime()-3600000);
+ var hm=fmtHM(pad(r.getHours())+":"+pad(r.getMinutes()));
+ return dateStr(r)===t.date?hm:fmtDate(dateStr(r))+" "+hm;}
+function byDateTime(a,b){if(a.date!==b.date)return a.date<b.date?-1:1;
+ var ta=validTime(a.time)||"99:99",tb=validTime(b.time)||"99:99";
+ return ta<tb?-1:ta>tb?1:0;}
+function refreshTaskViews(){renderAll();
+ if($("classPanelBack").classList.contains("open"))renderPanelTasks();}
+function checkReminders(){
+ var now=Date.now(),changed=false;
+ state.tasks.forEach(function(t){
+  if(t.done||!validTime(t.time))return;
+  var when=taskWhen(t),key=t.date+"T"+t.time;
+  if(now>=when.getTime()-3600000&&now<when.getTime()&&t.reminded!==key){
+   t.reminded=key;changed=true;
+   var mins=Math.max(1,Math.round((when.getTime()-now)/60000));
+   var falta=mins>=55?"dentro de 1 hora":"en "+mins+" min";
+   var msg="🔔 "+TYPE_LABEL[t.type]+": «"+t.title+"» ("+t.subject+") es a las "+fmtHM(t.time)+", "+falta+". ¡A por ello!";
+   toast(msg);$("mascotSpeech").textContent=msg;
+   try{if("Notification" in window&&Notification.permission==="granted")
+    new Notification("⏰ "+t.title+" · "+fmtHM(t.time),{body:t.subject+" · "+falta+". Aviso de Estudia y Gana."});}catch(e){}
+  }});
+ if(changed)save();}
+setInterval(checkReminders,20000);
+function updateNotifyUI(){
+ var btn=$("notifyBtn"),st=$("notifyState");if(!btn)return;
+ if(!("Notification" in window)){btn.disabled=true;
+  st.textContent="Este navegador no permite notificaciones; te avisaré dentro de la web.";return;}
+ if(Notification.permission==="granted"){btn.disabled=true;btn.textContent="✔ Avisos activados";
+  st.textContent="Te llegará notificación 1 hora antes si la web está abierta.";}
+ else if(Notification.permission==="denied"){btn.disabled=true;
+  st.textContent="Notificaciones bloqueadas en el navegador; te avisaré dentro de la web si está abierta.";}
+ else{btn.disabled=false;btn.textContent="Activar avisos";st.textContent="";}}
+$("notifyBtn").addEventListener("click",function(){
+ if(!("Notification" in window))return;
+ try{Notification.requestPermission().then(function(perm){updateNotifyUI();
+  toast(perm==="granted"?"🔔 Avisos activados: te aviso 1 hora antes":"Sin permiso de notificaciones; te avisaré dentro de la web 🔔");
+  checkReminders();});}catch(e){updateNotifyUI();}});
 function taskHTML(t){
- var s=subj(t.subject),overdue=!t.done&&t.date<todayStr();
+ var s=subj(t.subject),when=taskWhen(t);
+ var overdue=!t.done&&(t.date<todayStr()||(when&&when.getTime()<Date.now()));
+ var editing=editingTimeId===t.id;
  return '<div class="task'+(t.done?" done":"")+'" style="--sc:'+s.color+'">'+
   '<button class="check" data-toggle="'+t.id+'" aria-label="'+(t.done?"Marcar como pendiente":"Completar")+'">'+(t.done?"✔":"")+"</button>"+
   '<div class="grow"><div class="t">'+esc(t.title)+'</div><div class="badges">'+
   '<span class="badge" style="background:'+s.color+'22;border-color:'+s.color+'">'+s.icon+" "+esc(t.subject)+"</span>"+
   '<span class="badge '+(t.type==="examen"?"exam":t.type==="entrega"?"deliv":"")+'">'+TYPE_LABEL[t.type]+"</span>"+
   '<span class="badge'+(overdue?" overdue":"")+'">'+(overdue?"⚠ Atrasada · ":"📅 ")+fmtDate(t.date)+"</span>"+
+  (validTime(t.time)?'<span class="badge time">🕐 '+fmtHM(t.time)+"</span>"+
+   (t.done?"":'<span class="badge remind">🔔 Aviso '+reminderLabel(t)+"</span>"):"")+
   '<span class="badge p-'+t.priority+'">Prioridad '+t.priority+"</span>"+
   '<span class="badge pts">⭐ '+t.points+" XP</span></div></div>"+
-  '<button class="del" data-del="'+t.id+'" aria-label="Borrar">🗑</button></div>';}
+  '<button class="time-btn" type="button" data-time="'+t.id+'">🕐 '+(validTime(t.time)?"Cambiar hora":"Añadir hora")+"</button>"+
+  '<button class="del" data-del="'+t.id+'" aria-label="Borrar">🗑</button>'+
+  (editing?'<div class="time-editor"><label>Hora</label>'+
+   '<input type="time" aria-label="Hora de '+esc(t.title)+'" data-time-input="'+t.id+'" value="'+esc(validTime(t.time))+'">'+
+   '<button class="btn mint" type="button" data-time-save="'+t.id+'">💾 Guardar hora</button>'+
+   (validTime(t.time)?'<button class="btn ghost" type="button" data-time-clear="'+t.id+'">Quitar hora</button>':"")+
+   '<button class="btn ghost" type="button" data-time-cancel="'+t.id+'">Cancelar</button>'+
+   '<span class="empty">Te avisaré 1 hora antes si la web está abierta 🔔</span></div>':"")+
+  "</div>";}
 function bindTaskButtons(root){
  Array.prototype.forEach.call((root||document).querySelectorAll("[data-toggle]"),function(b){
   b.addEventListener("click",function(){
@@ -875,9 +944,37 @@ function bindTaskButtons(root){
     state.xp=Math.max(0,state.xp-t.points);save();
     toast("Marcado como pendiente (−"+t.points+" XP)");renderAll();}
   });});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-time]"),function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-time");
+   editingTimeId=(editingTimeId===id)?null:id;refreshTaskViews();
+   if(editingTimeId){var inp=document.querySelector('[data-time-input="'+id+'"]');
+    if(inp)inp.focus();}});});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-time-save]"),function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-time-save");
+   var t=state.tasks.filter(function(x){return x.id===id;})[0];if(!t)return;
+   var box=b.closest(".task"),inp=box?box.querySelector("[data-time-input]"):null;
+   var val=inp?validTime(inp.value):"";
+   if(!val){toast("🕐 Elige una hora primero");if(inp)inp.focus();return;}
+   t.time=val;t.reminded="";editingTimeId=null;save();refreshTaskViews();
+   toast("🕐 Hora guardada: "+fmtHM(val)+" · aviso a las "+reminderLabel(t)+" 🔔");
+   checkReminders();});});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-time-clear]"),function(b){
+  b.addEventListener("click",function(){
+   var t=state.tasks.filter(function(x){return x.id===b.getAttribute("data-time-clear");})[0];if(!t)return;
+   t.time="";t.reminded="";editingTimeId=null;save();refreshTaskViews();
+   toast("Hora quitada 🕐");});});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-time-cancel]"),function(b){
+  b.addEventListener("click",function(){editingTimeId=null;refreshTaskViews();});});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-time-input]"),function(inp){
+  inp.addEventListener("keydown",function(e){
+   if(e.key==="Enter"){e.preventDefault();
+    var box=inp.closest(".task"),sv=box?box.querySelector("[data-time-save]"):null;
+    if(sv)sv.click();}});});
  Array.prototype.forEach.call((root||document).querySelectorAll("[data-del]"),function(b){
   b.addEventListener("click",function(){
-   state.tasks=state.tasks.filter(function(x){return x.id!==b.getAttribute("data-del");});
+   if(editingTimeId===b.getAttribute("data-del"))editingTimeId=null;state.tasks=state.tasks.filter(function(x){return x.id!==b.getAttribute("data-del");});
    save();renderAll();toast("Borrado 🗑");});});}
 function renderTasks(){
  var list=state.tasks.filter(function(t){
@@ -888,7 +985,7 @@ function renderTasks(){
  var w={alta:0,media:1,baja:2};
  list.sort(function(a,b){if(a.done!==b.done)return a.done?1:-1;
   if(groupBy==="prioridad"&&w[a.priority]!==w[b.priority])return w[a.priority]-w[b.priority];
-  if(a.date!==b.date)return a.date<b.date?-1:1;return w[a.priority]-w[b.priority];});
+  var c=byDateTime(a,b);return c||(w[a.priority]-w[b.priority]);});
  var empties={todas:"No tienes nada apuntado. ¡Añade tu primera tarea o examen! ✏️",
   hoy:"Nada para hoy. ¡Día libre o adelanta algo de mañana! 🎈",
   semana:"Sin nada esta semana. Añade deberes y exámenes. 📅",
@@ -908,11 +1005,15 @@ $("taskSubject").innerHTML=SUBJECTS.map(function(s){return "<option>"+esc(s.name
 $("taskDate").value=todayStr();
 $("taskForm").addEventListener("submit",function(e){e.preventDefault();
  var title=$("taskTitle").value.trim();if(!title)return;
- state.tasks.push({id:uid(),title:title,type:$("taskType").value,subject:$("taskSubject").value,
-  date:$("taskDate").value||todayStr(),priority:$("taskPriority").value,
-  points:parseInt($("taskDifficulty").value,10),done:false});
- save();$("taskTitle").value="";checkTrophies();renderAll();
- toast("✅ Añadido al calendario. ¡Tú puedes!");});
+ var nt={id:uid(),title:title,type:$("taskType").value,subject:$("taskSubject").value,
+  date:$("taskDate").value||todayStr(),time:validTime($("taskTime").value),reminded:"",
+  priority:$("taskPriority").value,
+  points:parseInt($("taskDifficulty").value,10),done:false};
+ state.tasks.push(nt);
+ save();$("taskTitle").value="";$("taskTime").value="";checkTrophies();renderAll();
+ toast(nt.time?"✅ Añadido a las "+fmtHM(nt.time)+" · aviso a las "+reminderLabel(nt)+" 🔔"
+  :"✅ Añadido al calendario. ¡Tú puedes!");
+ checkReminders();});
 Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
  b.addEventListener("click",function(){filter=b.getAttribute("data-filter");
   Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x===b);});
@@ -925,9 +1026,10 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-group]"),function(
 /* ---------- Calendario ---------- */
 var calView="mes",calCursor=new Date(),selDate=todayStr();
 function tasksOn(ds){return state.tasks.filter(function(t){return t.date===ds;})
- .sort(function(a,b){return (a.done===b.done)?0:(a.done?1:-1);});}
+ .sort(function(a,b){if(a.done!==b.done)return a.done?1:-1;return byDateTime(a,b);});}
 function chipHTML(t){var s=subj(t.subject);
  return '<span class="cal-chip'+(t.done?" done":"")+'" style="background:'+s.color+'">'+
+  (validTime(t.time)?"🕐"+fmtHM(t.time)+" ":"")+
   (t.type==="examen"?"📝 ":t.type==="entrega"?"📦 ":"")+esc(t.title)+"</span>";}
 function renderCalendar(){
  var body=$("calBody");
@@ -956,6 +1058,7 @@ function renderCalendar(){
    html2+='<button type="button" class="week-day'+(wds===todayStr()?" today":"")+(wds===selDate?" sel":"")+'" data-day="'+wds+'">'+
     "<h4>"+wd.toLocaleDateString("es-ES",{weekday:"short",day:"numeric"})+(wds===todayStr()?" · HOY":"")+"</h4>"+
     (wts.length?wts.map(function(t){return '<span class="cal-chip'+(t.done?" done":"")+'" style="background:'+subj(t.subject).color+';display:block;margin-bottom:5px;white-space:normal">'+
+      (validTime(t.time)?"🕐"+fmtHM(t.time)+" ":"")+
       (t.type==="examen"?"📝 ":t.type==="entrega"?"📦 ":"")+esc(t.title)+"</span>";}).join("")
      :'<span class="empty" style="font-size:.85rem">Libre 🎈</span>')+"</button>";}
   body.innerHTML=html2+"</div>";}
@@ -1221,7 +1324,7 @@ var panelCtx=null;
 function panelNote(){return panelCtx?noteFor(panelCtx.date,panelCtx.subject,panelCtx.start):null;}
 function renderPanelTasks(){
  if(!panelCtx)return;
- var ts=state.tasks.filter(function(t){return t.date===$("panelTaskDate").value&&t.subject===taskSubjectOf(panelCtx.subject);});
+ var ts=state.tasks.filter(function(t){return t.date===$("panelTaskDate").value&&t.subject===taskSubjectOf(panelCtx.subject);}).sort(byDateTime);
  $("panelDayTasks").innerHTML=ts.length?'<p class="empty" style="margin-top:10px">Ya tienes esto ese día:</p>'+ts.map(taskHTML).join(""):"";
  bindTaskButtons($("panelDayTasks"));}
 function fillPanelNote(){
@@ -1242,6 +1345,7 @@ function openClassPanel(ctx,focus){
   $("panelSubject").innerHTML="<option selected>"+esc(panelCtx.subject)+"</option>"+$("panelSubject").innerHTML;
  $("panelDate").value=panelCtx.date;
  $("panelTaskDate").value=panelCtx.date;
+ $("panelTaskTime").value=validTime(panelCtx.start);
  $("panelTaskTitle").value="";
  fillPanelNote();
  $("classPanelBack").classList.add("open");
@@ -1273,11 +1377,14 @@ $("panelSaveTask").addEventListener("click",function(){
  var title=$("panelTaskTitle").value.trim();
  if(!title){toast("✏️ Escribe qué hay que hacer");$("panelTaskTitle").focus();return;}
  var date=$("panelTaskDate").value||panelCtx.date;
- state.tasks.push({id:uid(),title:title,type:$("panelTaskType").value,
-  subject:taskSubjectOf(panelCtx.subject),date:date,priority:$("panelTaskPriority").value,
-  points:parseInt($("panelTaskPoints").value,10),done:false});
+ var pt={id:uid(),title:title,type:$("panelTaskType").value,
+  subject:taskSubjectOf(panelCtx.subject),date:date,time:validTime($("panelTaskTime").value),reminded:"",
+  priority:$("panelTaskPriority").value,
+  points:parseInt($("panelTaskPoints").value,10),done:false};
+ state.tasks.push(pt);
  save();$("panelTaskTitle").value="";checkTrophies();renderPanelTasks();
- gainXP(5,"tarea añadida para el "+fmtDate(date)+" ✅");});
+ gainXP(5,"tarea añadida para el "+fmtDate(date)+(pt.time?" a las "+fmtHM(pt.time):"")+" ✅");
+ checkReminders();});
 function renderClassNotesList(){
  var list=$("classNotesList");if(!list)return;
  var sel=$("noteSubjectFilter"),cur=sel.value;
@@ -1507,10 +1614,10 @@ function renderParents(){
  var lvl=levelOf(state.xp),got=Object.keys(state.trophies).length;
  var pending=state.tasks.filter(function(t){return !t.done;}).length;
  var nextExam=state.tasks.filter(function(t){return !t.done&&t.type==="examen"&&t.date>=todayStr();})
-  .sort(function(a,b){return a.date<b.date?-1:1;})[0];
+  .sort(byDateTime)[0];
  $("parentsTitle").textContent="Mi progreso de estudio · Nivel "+lvl+" "+titleOf(lvl);
  $("parentsSub").textContent="Racha de "+state.streak+" días · "+state.xp+" XP en total"+
-  (nextExam?" · Próximo examen: "+nextExam.title+" ("+fmtDate(nextExam.date)+")":" · Sin exámenes próximos apuntados");
+  (nextExam?" · Próximo examen: "+nextExam.title+" ("+fmtDate(nextExam.date)+(validTime(nextExam.time)?" · 🕐 "+fmtHM(nextExam.time):"")+")":" · Sin exámenes próximos apuntados");
  var mins=state.studyMin,mtime=mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min";
  var cards=[["⏱️",mtime,"tiempo de enfoque (Pomodoro)"],["✅",state.tasksCompleted,"tareas y exámenes completados"],
   ["🔥",state.streak+" días","racha de estudio"],["🏆",got+" / "+TROPHIES.length,"trofeos conseguidos"],
@@ -1755,7 +1862,7 @@ var SPEECH=["¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?",
  "Adjúntame un tema y te hago resumen, test y flashcards 📚",
  "Cada XP cuenta. ¡A por el siguiente nivel! ⭐"];
 $("mascotSpeech").textContent=SPEECH[Math.floor(Math.random()*SPEECH.length)];
-renderAll();checkTrophies();renderAll();
+renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
 </script>
 </body>
 </html>
