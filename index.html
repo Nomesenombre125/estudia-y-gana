@@ -544,28 +544,24 @@ button.trophy:active{transform:scale(.98)}
  .trophy-detail{padding:14px}
 }
 
-/* horario por días desplegables */
-.schedule{display:block;width:min(880px,100%);margin:0 auto}
-.schedule .day{margin-top:12px;padding:0;overflow:hidden}
+/* horario: semana completa recta, todo visible (sin desplegables) */
+.schedule{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch;width:min(1240px,calc(100vw - 32px));margin-left:calc((100% - min(1240px,calc(100vw - 32px)))/2)}
+.schedule .day{margin-top:0;padding:12px;overflow:hidden;display:flex;flex-direction:column}
 .schedule .day.today{order:initial}
-.day-head{display:flex;width:100%;align-items:center;gap:12px;border:0;background:transparent;padding:16px 18px;text-align:left;color:inherit}
-.day-head .dh-main{flex:1;min-width:0}
-.day-head h3{font-size:1.3rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.day-head{display:block;width:100%;padding:2px 2px 8px;text-align:left;color:inherit}
+.day-head h3{font-size:1.18rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .day-head .day-sub{margin:2px 0 0}
-.day-head .chev{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);font-size:1.05rem;transition:transform .25s}
-.schedule .day.open .day-head .chev{transform:rotate(180deg)}
-.schedule .day.today .day-head{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 16%,transparent),transparent)}
-.day-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px;padding:0 14px 14px;align-items:stretch}
-.day-body[hidden]{display:none}
-.day-body .slot{margin-top:0;height:100%}
-.day-body .add-slot{margin-top:0;min-height:104px}
-.day-body .day-end{grid-column:1/-1;margin-top:2px}
-.day-body .empty{grid-column:1/-1}
-.edit-times{align-items:flex-end}
-.edit-times .time-field{flex:1;min-width:0}
+.schedule .day.today .day-head{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 16%,transparent),transparent);border-radius:12px}
+.day-body{display:flex;flex-direction:column;gap:8px;flex:1}
+.day-body .slot{margin-top:0;width:100%}
+.day-body .add-slot{margin-top:2px;min-height:64px}
+.day-body .day-end{margin-top:auto;padding-top:8px}
+.edit-times{align-items:flex-end;flex-wrap:wrap}
+.edit-times .time-field{flex:1 1 64px;min-width:0}
 .edit-times .time-field label{font-size:.72rem;margin-bottom:3px}
-.edit-times .time-field input{width:100%}
-@media(max-width:640px){.day-body{grid-template-columns:minmax(0,1fr)}.day-head{padding:14px}}
+.edit-times .time-field input{width:100%;padding:7px 6px;font-size:.85rem}
+@media(max-width:980px){.schedule{grid-template-columns:repeat(2,minmax(0,1fr));width:auto;margin-left:0}.schedule .day:last-child{grid-column:span 2}}
+@media(max-width:640px){.schedule{grid-template-columns:minmax(0,1fr)}.schedule .day:last-child{grid-column:auto}.schedule .day.today{order:-1}.day-head{padding:2px 2px 8px}}
 
 /* perfil / inicio sin contraseña */
 .userbar{position:relative;z-index:55;display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:10px 14px;border:2px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--shadow)}
@@ -609,13 +605,21 @@ body.parents-preview .userbar{display:none!important}
 .ob-error{color:#dc2626;font-weight:900;margin-top:12px;min-height:1.4em}
 .ob-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:space-between}
 .ob-actions .right{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
-.ob-day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.ob-day-tabs button{border:2px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:8px 15px;font-family:var(--display);font-weight:700}
-.ob-day-tabs button.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
+.ob-day{border:2px solid var(--line);border-radius:18px;background:var(--card);margin-top:10px;overflow:hidden}
+.ob-day.open{border-color:var(--violet);box-shadow:0 0 0 2px color-mix(in srgb,var(--violet) 35%,transparent)}
+.ob-day-head{display:flex;width:100%;align-items:center;gap:12px;border:0;background:transparent;padding:14px 16px;text-align:left;color:inherit}
+.ob-day-head .dh-main{flex:1;min-width:0}
+.ob-day-head b{font-family:var(--display);font-size:1.18rem;display:block;line-height:1.2}
+.ob-day-head small{color:var(--muted);font-weight:800;display:block;margin-top:2px}
+.ob-day-head .chev{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);font-size:1rem;transition:transform .25s}
+.ob-day.open .ob-day-head .chev{transform:rotate(180deg)}
+.ob-day.open .ob-day-head{background:linear-gradient(90deg,color-mix(in srgb,var(--violet) 14%,transparent),transparent)}
+.ob-day-body{padding:2px 12px 14px}
+.ob-day-body .add-slot{margin-top:10px}
 .ob-slot{display:grid;grid-template-columns:118px 118px 1fr auto;gap:9px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px;margin-top:9px}
 .ob-slot input,.ob-slot select{background:var(--card);padding:8px 10px;border-radius:12px;min-height:40px}
 @media(max-width:640px){.ob-grid{grid-template-columns:1fr}.onboard-head h3{font-size:1.55rem}
-.ob-slot{grid-template-columns:1fr 1fr auto}.ob-slot select{grid-column:1/-1;order:4}.ob-slot .ob-custom{grid-column:1/-1;order:5}.ob-slot .ob-color{grid-column:1/-1;order:6}.userbar .btn{flex:1}}
+.ob-day-body{padding:2px 8px 12px}.ob-slot{gap:6px;padding:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.ob-slot input,.ob-slot select{min-width:0}.ob-slot input[type=time]{padding:8px 2px;font-size:.85rem}.ob-slot .del{width:34px}.ob-slot select{grid-column:1/-1;order:4}.ob-slot .ob-custom{grid-column:1/-1;order:5}.ob-slot .ob-color{grid-column:1/-1;order:6}.userbar .btn{flex:1}}
 @media print{body{background:#fff}.schedule{width:auto;margin-left:0}.nav,.footer,#toasts,#confetti,.no-print,#soloExitBar,.parents-actions,.userbar,#onboardBack{display:none!important}
 .tabpanel{display:none!important}#padres{display:block!important}.card,.stat,.parents-hero{box-shadow:none}.wrap{padding:0}}
 </style>
@@ -803,7 +807,7 @@ body.parents-preview .userbar{display:none!important}
 <label for="notes">Mis notas rápidas</label>
 <textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
 <p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
-</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Cada día es una sección desplegable: toca un día para abrirlo o cerrarlo (hoy viene abierto). Dentro, <b>toca cualquier clase</b> para añadir apuntes o una tarea. Con <b>✏️ Editar horario</b> puedes añadir clases con su <b>hora exacta de inicio y fin</b>, un <b>nombre personalizado</b> (ej.: Taller de robótica) y su color.</p></div>
+</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu <b>semana completa de un vistazo</b>, con los cinco días rectos y todas las clases visibles. <b>Toca cualquier clase</b> para añadir apuntes o una tarea. Con <b>✏️ Editar horario</b> puedes añadir clases con su <b>hora exacta de inicio y fin</b>, un <b>nombre personalizado</b> (ej.: Taller de robótica) y su color.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="schedResetBtn" type="button" style="display:none">↺ Restaurar horario</button><button class="btn ghost" id="schedEditBtn" type="button">✏️ Editar horario</button></div></div>
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
@@ -947,10 +951,8 @@ body.parents-preview .userbar{display:none!important}
 </div>
 </div>
 <div id="obStep2" style="display:none">
-<p class="panel-sub">Este es tu horario semanal, ya precargado. Cambia asignaturas y horas si hace falta, o elige «✏️ Nombre personalizado» para poner el tuyo (ej.: Taller de robótica) y su color: en la vista de tus padres aparecerá con tu nombre y tu curso.</p>
-<div class="ob-day-tabs" id="obDayTabs" role="group" aria-label="Día de la semana"></div>
+<p class="panel-sub">Este es tu horario semanal, ya precargado. <b>Abre cada día</b> para cambiar asignaturas y horas si hace falta, o elige «✏️ Nombre personalizado» para poner el tuyo (ej.: Taller de robótica) y su color: en la vista de tus padres aparecerá con tu nombre y tu curso.</p>
 <div id="obSlots"></div>
-<button class="add-slot" type="button" id="obAddSlot">➕ Añadir clase a este día</button>
 </div>
 <p class="ob-error" id="obError" role="alert"></p>
 <div class="ob-actions">
@@ -1909,7 +1911,7 @@ function renderNotes(){
  if(document.activeElement!==$("notes"))$("notes").value=state.notes||"";
  $("notesInfo").textContent=state.notes?("Guardado automáticamente · "+state.notes.trim().split(/\s+/).filter(Boolean).length+" palabras"):"";}
 
-var schedEditing=false,schedResetArmed=false,openDays=null;
+var schedEditing=false,schedResetArmed=false;
 function toMin(t){var p=String(t).split(":");return (+p[0])*60+(+p[1]);}
 function fmtTime(t){return String(t).replace(/^0/,"");}
 function fmtWait(min){
@@ -2022,29 +2024,16 @@ function renderSchedule(){
   if(!slots.length)body='<p class="empty" style="margin-top:8px">Sin clases 🎉</p>';
   if(schedEditing)body+='<button type="button" class="add-slot" data-sched-add="'+day+'">➕ Añadir clase</button>';
   else if(slots.length)body+='<p class="day-end">🏠 A casa a las '+fmtTime(slots[slots.length-1][1])+"</p>";
-  if(openDays===null)openDays={};
-  if(openDays[day]===undefined)openDays[day]=(di===info.todayIdx||(info.todayIdx===-1&&di===0));
-  var isOpen=schedEditing||!!openDays[day];
-  return '<div class="day'+(di===info.todayIdx?" today":"")+(isOpen?" open":"")+'">'+
-   '<button type="button" class="day-head" data-day-toggle="'+day+'" aria-expanded="'+isOpen+'" aria-label="'+(isOpen?"Cerrar":"Abrir")+" el horario del "+day+'">'+
-   '<span class="dh-main"><h3>'+day+(di===info.todayIdx?' <span class="hoy-chip">HOY</span>':"")+"</h3>"+
-   '<span class="day-sub" style="display:block">'+esc(sub)+(isOpen?"":" · toca para ver las clases")+"</span></span>"+
-   '<span class="chev" aria-hidden="true">⌄</span></button>'+
-   '<div class="day-body"'+(isOpen?"":" hidden")+">"+body+"</div></div>";}).join("");
+  return '<div class="day'+(di===info.todayIdx?" today":"")+'">'+
+   '<div class="day-head"><h3>'+day+(di===info.todayIdx?' <span class="hoy-chip">HOY</span>':"")+"</h3>"+
+   '<span class="day-sub" style="display:block">'+esc(sub)+"</span></div>"+
+   '<div class="day-body">'+body+"</div></div>";}).join("");
  /* horario antiguo en texto, si lo había, no se pierde */
  var legacy=state.schedule?DAYS.filter(function(d){return (state.schedule[d]||"").trim();}):[];
  $("scheduleLegacy").innerHTML=legacy.length?
   "<details><summary>Tu horario anterior (texto)</summary>"+
   legacy.map(function(d){return "<p style=\"margin-top:8px\"><b>"+d+":</b><br>"+esc(state.schedule[d]).replace(/\n/g,"<br>")+"</p>";}).join("")+
   "</details>":"";
- Array.prototype.forEach.call(document.querySelectorAll("[data-day-toggle]"),function(b){
-  b.addEventListener("click",function(){
-   var day=b.getAttribute("data-day-toggle");
-   if(openDays===null)openDays={};
-   openDays[day]=!openDays[day];
-   renderSchedule();
-   var again=document.querySelector('[data-day-toggle="'+day+'"]');
-   if(again)again.focus();});});
  Array.prototype.forEach.call(document.querySelectorAll("[data-sched-field]"),function(el){
   el.addEventListener("change",function(){
    var day=el.getAttribute("data-sched-day"),idx=+el.getAttribute("data-sched-idx"),field=el.getAttribute("data-sched-field");
@@ -2445,13 +2434,8 @@ function renderObPickers(){
    if(i>-1)obSubjects.splice(i,1);else obSubjects.push(n);
    renderObPickers();});});}
 function renderObSchedule(){
- $("obDayTabs").innerHTML=DAYS.map(function(d){
-  return '<button type="button" data-ob-day="'+d+'" class="'+(d===obDay?"on":"")+
-   '" aria-pressed="'+(d===obDay)+'">'+d+"</button>";}).join("");
- Array.prototype.forEach.call($("obDayTabs").querySelectorAll("[data-ob-day]"),function(b){
-  b.addEventListener("click",function(){obDay=b.getAttribute("data-ob-day");renderObSchedule();});});
  var slots=obTimetable[obDay]||[];
- $("obSlots").innerHTML=slots.length?slots.map(function(x,i){
+ var slotHtml=slots.length?slots.map(function(x,i){
   var custom=isCustomName(x[2]),meta=schedSubj(x[2],x);
   return '<div class="ob-slot">'+
    '<input type="time" step="60" data-ob-start="'+i+'" value="'+esc(x[0])+'" aria-label="Hora de inicio">'+
@@ -2465,6 +2449,27 @@ function renderObSchedule(){
    (validHex(x[3])?'<button class="del" type="button" data-ob-color-reset="'+i+'" aria-label="Quitar el color personalizado" title="Color por defecto">↺</button>':"")+
    "</span></div>";}).join("")
   :'<p class="empty">Sin clases este día. Añade la primera con el botón de abajo. 🎈</p>';
+ /* solo aquí, al iniciar sesión/configurar el perfil, cada día es desplegable */
+ $("obSlots").innerHTML=DAYS.map(function(d){
+  var arr=obTimetable[d]||[],isOpen=d===obDay;
+  var n=arr.filter(function(x){return x[2]!=="Recreo";}).length;
+  var sub=arr.length?(fmtTime(arr[0][0])+"–"+fmtTime(arr[arr.length-1][1])+" · "+n+(n===1?" clase":" clases")):"Sin clases";
+  return '<div class="ob-day'+(isOpen?" open":"")+'">'+
+   '<button type="button" class="ob-day-head" data-ob-day="'+d+'" aria-expanded="'+isOpen+'" aria-label="'+(isOpen?"Cerrar":"Abrir")+" el horario del "+d+'">'+
+   '<span class="dh-main"><b>'+d+"</b><small>"+esc(sub)+(isOpen?"":" · toca para editar")+"</small></span>"+
+   '<span class="chev" aria-hidden="true">⌄</span></button>'+
+   (isOpen?'<div class="ob-day-body">'+slotHtml+
+    '<button class="add-slot" type="button" data-ob-add>➕ Añadir clase al '+d+"</button></div>":"")+
+   "</div>";}).join("");
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-day]"),function(b){
+  b.addEventListener("click",function(){
+   var d=b.getAttribute("data-ob-day");
+   obDay=(obDay===d)?"":d;
+   renderObSchedule();
+   var again=$("obSlots").querySelector('[data-ob-day="'+d+'"]');
+   if(again)again.focus();});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-add]"),function(b){
+  b.addEventListener("click",addObSlot);});
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-start]"),function(inp){
   inp.addEventListener("change",function(){obTimetable[obDay][+inp.getAttribute("data-ob-start")][0]=inp.value;});});
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-end]"),function(inp){
@@ -2557,7 +2562,8 @@ $("onboardForm").addEventListener("submit",function(e){
  else finishOnboarding();});
 $("obBack").addEventListener("click",function(){obShowStep(1);});
 $("obCancel").addEventListener("click",closeOnboarding);
-$("obAddSlot").addEventListener("click",function(){
+function addObSlot(){
+ if(!obDay)return;
  var slots=obTimetable[obDay],start="08:15",end="09:10";
  if(slots.length){
   var last=slots[slots.length-1][1].split(":");
@@ -2566,7 +2572,7 @@ $("obAddSlot").addEventListener("click",function(){
   mins+=55;end=pad(Math.floor(mins/60)%24)+":"+pad(mins%60);}
  slots.push([start,end,"Clase personalizada","","Otra"]);renderObSchedule();
  var inp=$("obSlots").querySelector('[data-ob-custom="'+(slots.length-1)+'"]');
- if(inp){inp.focus();inp.select();}});
+ if(inp){inp.focus();inp.select();}}
 
 /* ---------- Menú del círculo de perfil ---------- */
 function closeProfileMenu(){
