@@ -1028,7 +1028,7 @@ input,select,textarea{min-width:0;max-width:100%}
 .player-banner>span:first-child{max-width:100%}
 
 
-/* ===== Paleta única + cuarto protagonista + horario en una vista ===== */
+/* ===== Paleta única + horario en una vista ===== */
 /* Línea de color sobre el usuario: exactamente el ancho y las esquinas del marco */
 .userbar-banner{top:-2px;left:-2px;right:-2px;height:11px;border-radius:22px 22px 0 0}
 .player-banner{margin:-2px -2px 0;border-radius:28px 28px 0 0}
@@ -1082,8 +1082,7 @@ input,select,textarea{min-width:0;max-width:100%}
  .schedule .slot b{font-size:.6rem}
  .schedule .slot small{font-size:.54rem;letter-spacing:-.02em}
 }
-/* Cuarto: lo primero al entrar, limpio sin controles; editor con todo */
-#inicio .player{margin-top:24px}
+/* Cuarto (solo en su apartado «Mi cuarto»): limpio sin controles; editor con todo */
 .room-hero{position:relative}
 .room3d{height:clamp(520px,70vh,640px)}
 .room-edit-btn{position:absolute;top:14px;right:14px;z-index:30;border:2px solid rgba(255,255,255,.75);border-radius:999px;padding:10px 20px;font-family:var(--display);font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(90deg,#7c3aed,#2563eb);box-shadow:0 14px 30px rgba(76,29,149,.45);transition:transform .12s}
@@ -1153,10 +1152,10 @@ body.room-editing .room-edit-btn{background:linear-gradient(90deg,#ec4899,#7c3ae
  .room-sparkles span{animation:none}
 }
 
-/* ===== Igual que Muse: sencilla y limpia, tarjeta oscura morada siempre =====
-   La versión de Muse se ve en morado oscuro; en GitHub el navegador podía
-   ponerla en claro y parecía otra web. Ahora la paleta oscura manda siempre,
-   en todas las pestañas y con cualquier tema elegido (todos en oscuro). */
+/* ===== Paleta única oscura, sencilla y limpia =====
+   Una sola paleta morada oscura en todas las pestañas y con cualquier tema
+   elegido (todos en oscuro). Inicio va sin tarjeta grande y sin habitación:
+   la habitación vive solo en su apartado «Mi cuarto». */
 :root{color-scheme:dark;--bg:#14112f;--bg2:#0f0c29;--card:#1e1b3a;--card2:#272155;--ink:#f4f3ff;--muted:#a5a3c7;--line:#38316b;
 --violet:#8b5cf6;--blue:#3b82f6;--cyan:#22d3ee;--pink:#f472b6;--pink-dark:#f472b6;--ok:#22d3ee;--alert:#f472b6;--focus:#f472b6;
 --coin:#fbbf24;--coin-bg:rgba(245,158,11,.22);--shadow:0 18px 40px rgba(15,12,41,.45)}
@@ -1173,8 +1172,8 @@ body{background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachme
 body[data-bg="estrellas"]{background-image:radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.85),transparent),radial-gradient(2px 2px at 78% 14%,rgba(251,191,36,.85),transparent),radial-gradient(1.5px 1.5px at 42% 58%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 88% 66%,rgba(103,232,249,.85),transparent),radial-gradient(1.5px 1.5px at 25% 82%,rgba(249,168,212,.8),transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:520px 520px,520px 520px,520px 520px,520px 520px,520px 520px,cover;background-attachment:fixed}
 body[data-bg="olas"]{background-image:radial-gradient(circle at 18% 28%,rgba(34,211,238,.18) 0 42px,transparent 44px),radial-gradient(circle at 82% 62%,rgba(244,114,182,.18) 0 56px,transparent 58px),radial-gradient(circle at 58% 16%,rgba(244,114,182,.15) 0 30px,transparent 32px),linear-gradient(180deg,var(--bg),var(--bg2));background-size:640px 640px,640px 640px,640px 640px,cover;background-attachment:fixed}
 body[data-bg="puntos"]{background-image:repeating-conic-gradient(color-mix(in srgb,var(--violet) 16%,transparent) 0% 25%,transparent 0% 50%),linear-gradient(180deg,var(--bg),var(--bg2));background-size:34px 34px,cover;background-attachment:fixed}
-/* tarjetas planas y redondeadas, como la de la captura (nada cuadrado) */
-.player,.card,.nav,.userbar,.modal,.profile-menu,.shop-item,.trophy,.day,.stat,.month-card,.note-card,.note-ro,.task-ro{
+/* tarjetas planas y redondeadas (nada cuadrado) */
+.card,.nav,.userbar,.modal,.profile-menu,.shop-item,.trophy,.day,.stat,.month-card,.note-card,.note-ro,.task-ro{
  background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 .card,.shop-item,.trophy,.day,.stat{box-shadow:none}
 .nav{border-radius:26px;background:color-mix(in srgb,var(--card) 92%,transparent)}
@@ -1186,48 +1185,13 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
  background:var(--card2);border-color:var(--line);color:var(--muted)}
 .filters button.on,.seg button.on,.deck-tabs button.on,.scene-picker button.on{
  background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border-color:transparent;box-shadow:none}
-.task,.today-row,.mission .m-ic,.cal-day,.week-day,.quiz-q,details,.drop,.ob-section,.ob-slot,.goal-box,.speech{
+.task,.today-row,.mission .m-ic,.cal-day,.week-day,.quiz-q,details,.drop,.ob-section,.ob-slot{
  background:var(--card2);border-color:var(--line)}
 .badge{background:var(--card);border-color:var(--line);color:var(--ink)}
 .toast{background:var(--card);color:var(--ink)}
-/* tarjeta del jugador, calcada de la captura de Muse */
-.player{overflow:hidden}
-.player-banner{min-height:58px;padding:12px 22px;font-size:1.25rem;letter-spacing:6px}
-.player-banner .pb-motto{font-size:1.05rem}
-.player-in{align-items:center;gap:28px;padding:30px 32px 32px}
-.mascot-box{width:190px}
-#mascot{width:168px;margin:0 auto}
-.mascot-pet{right:2px;top:104px;font-size:2.4rem}
-.mascot-name{font-size:1rem;margin-top:2px}
-.speech{margin-top:12px;border-radius:18px;padding:12px 14px;font-size:.95rem;line-height:1.45;color:var(--ink)}
-.player-greet{font-size:clamp(2rem,4.5vw,2.6rem);margin-bottom:2px}
-.profile-motto{font-size:1.25rem;color:var(--violet)}
-.player-sub{font-size:1.12rem;margin:4px 0 16px}
-.chips{gap:10px}
-.chip-lvl{padding:8px 18px;font-size:1.02rem;background:linear-gradient(90deg,#7c3aed,#3b82f6)}
-.chip-stat{padding:8px 16px;font-size:1.02rem}
-.chip-fire,.chip-star{background:rgba(236,72,153,.18);color:#f472b6}
-.chip-coin{background:rgba(245,158,11,.2);color:#fbbf24}
-.xp-row{margin-top:22px}
-.xp-big{font-size:2.7rem}
-.xp-big span{font-size:1.25rem;color:var(--violet)}
-.xp-next{font-size:1.02rem}
-.xpbar{height:20px;background:var(--card2);border-color:var(--line);margin-top:10px}
-.xptext{font-size:1.02rem;margin-top:10px}
-.player-subjects{gap:8px;margin-top:16px}
-.player-subjects .subj-chip{font-size:.92rem;padding:6px 13px;filter:brightness(1.45) saturate(1.05)}
-.player-subjects .subj-chip.fav{font-size:.95rem;padding:6px 13px;outline-color:#8b5cf6}
-.goal-box{margin-top:18px;border-radius:20px;padding:16px 18px}
-.goal-box .goal-top{font-size:1.08rem}
-.goal-bar{background:var(--card);height:14px;margin-top:10px}
-.player .btn.ghost{padding:14px 24px;font-size:1.08rem;border-radius:18px}
-@media(max-width:640px){
- .player-in{flex-direction:column;gap:16px;padding:22px 18px 24px}
- .mascot-box{width:min(220px,100%)}
- .player-info{width:100%}
- .player .btn.ghost{flex:1 1 150px;padding:12px 14px;font-size:1rem}
- .xp-next{text-align:left}
-}
+/* Inicio sencillo y limpio: sin tarjeta grande y sin habitación.
+   La habitación vive solo en su apartado «Mi cuarto». */
+#inicio .banner{margin-top:0}
 </style>
 </head>
 <body>
@@ -1245,59 +1209,8 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 <button class="pm-item" type="button" role="menuitem" id="menuNotifyBtn"><span class="pm-ic">🔔</span><span>Avisos<small id="menuNotifyState">Aviso 1 hora antes de cada tarea con hora</small></span></button>
 <button class="pm-item danger" type="button" role="menuitem" id="menuResetBtn"><span class="pm-ic">↺</span><span>Reiniciar progreso<small>Borra XP, tareas, apuntes y trofeos</small></span></button>
 </div></div></div>
-<nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
+<nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2M19 18v2"/></svg>Mi cuarto</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
 <section class="tabpanel on" id="inicio">
-<div class="room-hero" id="roomHero">
-<div class="room3d" id="room3d" data-scene="gamer" aria-label="Tu cuarto en 3D con tu personaje, tu escritorio y tus trofeos"></div>
-<button class="room-edit-btn" type="button" id="roomEditBtn" aria-expanded="false" aria-controls="roomEditor">✏️ Editar</button>
-</div>
-<div class="trophy-detail" id="trophyDetail" aria-live="polite"></div>
-<div class="room-editor card" id="roomEditor" hidden>
-<div class="editor-head"><div><h2>✏️ Editor de tu cuarto</h2><p>Todo lo que puedes añadir y cambiar, en un solo sitio. Se guarda solo; al salir, tu cuarto se ve limpio, sin controles encima.</p></div>
-<button class="btn cian" type="button" id="roomEditDone">✔ Listo, salir</button></div>
-<div class="editor-sec"><div class="scene-head"><label>🏠 Escenarios</label><span class="scene-coins" id="sceneCoins">0 🪙</span></div>
-<p class="card-sub" style="margin:6px 0 0">El cuarto gamer es gratis. Los demás están bloqueados hasta que los compres con tus monedas; si ya tenías uno elegido, se queda tuyo.</p>
-<div class="scene-picker" id="scenePicker" role="group" aria-label="Escenarios del cuarto, algunos bloqueados"></div></div>
-<div class="editor-sec"><h3>🛋️ Muebles y decoración</h3>
-<p class="card-sub">Compra muebles y decoración con tus monedas, ponlos o quítalos y elige si van a la izquierda, al centro o a la derecha. Tienes <b id="decorCoins">0 🪙</b>.</p>
-<div class="shop" id="decorGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))"></div></div>
-<div class="editor-sec"><h3>⬆️ Mejoras del cuarto</h3>
-<p class="card-sub">Al subir de nivel eliges una mejora en tu cofre. También puedes mejorar con monedas cuando quieras: personaje, escenario, escritorio y trofeos.</p>
-<div class="upgrade-grid" id="upgradeGrid"></div></div>
-<div class="editor-sec"><h3>🧭 Orden, pared, suelo, alfombra, luces, póster y ventana</h3>
-<p class="card-sub">Mueve cada cosa a la izquierda, al centro o a la derecha con los botones, arrastrando el círculo ↔ del cuarto o con las flechas del teclado. Todo dentro de la paleta violeta, azul, cian y rosa.</p>
-<div class="room-custom-grid">
-<div><h4>↔️ Cambiar el orden</h4><div id="roomOrderControls"></div></div>
-<div><h4>🎨 Pared, suelo y demás</h4><div id="roomStyleControls"></div></div>
-</div>
-<div class="room-reset-row"><button class="btn ghost" type="button" id="roomResetBtn">↺ Volver al orden y estilo de fábrica</button><span class="empty">No borra tu personaje, tus trofeos ni tus escenarios comprados.</span></div></div>
-<div class="editor-sec"><h3>🎨 Personaje y mascota</h3>
-<p class="card-sub">Elige quién eres, tus colores de la paleta, tu ropa, tu accesorio, tu aura y tu mascota acompañante. Los personajes épicos y las mascotas se desbloquean haciendo tareas.</p>
-<div id="charEditor"></div></div>
-</div>
-<div class="player"><div class="player-banner" id="playerBanner" aria-hidden="true"></div><div class="player-in">
-<div class="mascot-box"><div id="mascot" aria-hidden="true"></div><span class="mascot-pet" id="mascotPet" aria-hidden="true"></span>
-<div class="mascot-name" id="mascotEvo"></div>
-<div class="speech" id="mascotSpeech">¡Hola! Soy tu personaje de Misión Aprueba. ¿Empezamos con una tarea?</div></div>
-<div class="player-info">
-<h2 class="player-greet" id="playerGreeting">¡Hola! 👋</h2>
-<p class="profile-motto" id="playerMotto"></p>
-<p class="player-sub" id="playerSub">Tu misión de estudio de hoy te espera.</p>
-<div class="chips">
-<span class="chip-lvl">Nivel <span id="levelNum">1</span> · <span id="levelTitle">Novato</span></span>
-<span class="chip-stat chip-fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="statStreak">1</span>&nbsp;días de racha</span>
-<span class="chip-stat chip-coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> <span id="statCoins">0</span></span>
-<span class="chip-stat chip-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="statTasks">0</span>&nbsp;tareas</span>
-</div>
-<div class="xp-row"><p class="xp-big"><span id="xpBig" style="color:inherit;font-size:inherit">0</span> <span>XP</span></p>
-<p class="xp-next" id="xpNext"></p></div>
-<div class="xpbar" role="progressbar" aria-label="Progreso de nivel" aria-valuemin="0" aria-valuemax="100" id="xpBarWrap"><div class="xpfill" id="xpFill"></div></div>
-<p class="xptext" id="xpText"></p>
-<div class="player-subjects" id="playerSubjects" aria-label="Tus asignaturas favoritas"></div>
-<div class="goal-box" id="goalBox"><div class="goal-top"><span id="goalText">🎯 Meta de hoy</span><small id="goalHint"></small></div>
-<div class="goal-bar" role="progressbar" aria-label="Meta de estudio de hoy" aria-valuemin="0" aria-valuemax="100" id="goalBarWrap"><div class="goal-fill" id="goalFill" style="width:0%"></div></div></div>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="customizeProfileBtn">🎨 Personalizar mi perfil</button><button class="btn ghost" type="button" id="playerRoomBtn">🏠 Editar mi cuarto</button></div>
-</div></div></div>
 <button type="button" class="banner" data-goto="tema">
 <span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
 <span><b>Adjunta tu tema</b><span class="sub">Archivo o texto → resumen, preguntas, test y flashcards al momento.</span></span>
@@ -1314,7 +1227,7 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 <button type="button" data-goto="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button>
 <button type="button" data-goto="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button>
 </div>
-<button type="button" class="trophy-strip" data-goto="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span><span id="statTrophies">0</span> trofeos en tu cuarto 3D · entrar</span></button>
+<button type="button" class="trophy-strip" data-goto="cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span><span id="statTrophies">0</span> trofeos en tu cuarto 3D · entrar</span></button>
 <div class="recent" id="recentTrophies"></div>
 <p class="empty" id="recentEmpty" style="margin-top:10px;font-size:.9rem">Todavía ninguno… ¡completa tu primera tarea y estrena tu cuarto!</p>
 </div></div>
@@ -1440,11 +1353,40 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
 <div id="scheduleLegacy"></div>
-</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏅 Mis trofeos</h2><p>Todo lo que has conseguido. <span id="trophySummary"></span> Toca un trofeo para verlo en tu cuarto, en Inicio.</p></div>
-<button class="btn ghost" type="button" data-goto="inicio">🏠 Ver mi cuarto</button></div>
+</section><section class="tabpanel" id="cuarto"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Tu personaje, tu escritorio y tus trofeos en 3D. Pulsa <b>✏️ Editar</b> para añadir escenarios, muebles y decoración, y personalizarlo todo.</p></div></div>
+<div class="room-hero" id="roomHero">
+<div class="room3d" id="room3d" data-scene="gamer" aria-label="Tu cuarto en 3D con tu personaje, tu escritorio y tus trofeos"></div>
+<button class="room-edit-btn" type="button" id="roomEditBtn" aria-expanded="false" aria-controls="roomEditor">✏️ Editar</button>
+</div>
+<div class="trophy-detail" id="trophyDetail" aria-live="polite"></div>
+<div class="room-editor card" id="roomEditor" hidden>
+<div class="editor-head"><div><h2>✏️ Editor de tu cuarto</h2><p>Todo lo que puedes añadir y cambiar, en un solo sitio. Se guarda solo; al salir, tu cuarto se ve limpio, sin controles encima.</p></div>
+<button class="btn cian" type="button" id="roomEditDone">✔ Listo, salir</button></div>
+<div class="editor-sec"><div class="scene-head"><label>🏠 Escenarios</label><span class="scene-coins" id="sceneCoins">0 🪙</span></div>
+<p class="card-sub" style="margin:6px 0 0">El cuarto gamer es gratis. Los demás están bloqueados hasta que los compres con tus monedas; si ya tenías uno elegido, se queda tuyo.</p>
+<div class="scene-picker" id="scenePicker" role="group" aria-label="Escenarios del cuarto, algunos bloqueados"></div></div>
+<div class="editor-sec"><h3>🛋️ Muebles y decoración</h3>
+<p class="card-sub">Compra muebles y decoración con tus monedas, ponlos o quítalos y elige si van a la izquierda, al centro o a la derecha. Tienes <b id="decorCoins">0 🪙</b>.</p>
+<div class="shop" id="decorGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))"></div></div>
+<div class="editor-sec"><h3>⬆️ Mejoras del cuarto</h3>
+<p class="card-sub">Al subir de nivel eliges una mejora en tu cofre. También puedes mejorar con monedas cuando quieras: personaje, escenario, escritorio y trofeos.</p>
+<div class="upgrade-grid" id="upgradeGrid"></div></div>
+<div class="editor-sec"><h3>🧭 Orden, pared, suelo, alfombra, luces, póster y ventana</h3>
+<p class="card-sub">Mueve cada cosa a la izquierda, al centro o a la derecha con los botones, arrastrando el círculo ↔ del cuarto o con las flechas del teclado. Todo dentro de la paleta violeta, azul, cian y rosa.</p>
+<div class="room-custom-grid">
+<div><h4>↔️ Cambiar el orden</h4><div id="roomOrderControls"></div></div>
+<div><h4>🎨 Pared, suelo y demás</h4><div id="roomStyleControls"></div></div>
+</div>
+<div class="room-reset-row"><button class="btn ghost" type="button" id="roomResetBtn">↺ Volver al orden y estilo de fábrica</button><span class="empty">No borra tu personaje, tus trofeos ni tus escenarios comprados.</span></div></div>
+<div class="editor-sec"><h3>🎨 Personaje y mascota</h3>
+<p class="card-sub">Elige quién eres, tus colores de la paleta, tu ropa, tu accesorio, tu aura y tu mascota acompañante. Los personajes épicos y las mascotas se desbloquean haciendo tareas.</p>
+<div id="charEditor"></div></div>
+</div>
+</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏅 Mis trofeos</h2><p>Todo lo que has conseguido. <span id="trophySummary"></span> Toca un trofeo para verlo en tu cuarto, en el apartado <b>Mi cuarto</b>.</p></div>
+<button class="btn ghost" type="button" data-goto="cuarto">🏠 Ver mi cuarto</button></div>
 <div class="parent-stats" id="achStats"></div>
 <div class="trophies" id="trophyGrid"></div>
-</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios y muebles</b> se compran en el editor de tu cuarto, en Inicio. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios y muebles</b> se compran en el editor de <b>Mi cuarto</b>. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
 <div class="shop" id="shopGrid"></div>
 </section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2 id="parentsHeading">Para enseñar a tus padres</h2><p id="parentsIntro">Tu progreso, el horario de todo el curso, tus apuntes, tareas y trofeos en una sola vista. Es de <b>solo lectura</b>: desde aquí no se puede modificar nada. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div>
 <div class="parents-actions"><span class="readonly-chip">🔒 Solo lectura</span><button class="btn pink preview-hide" type="button" id="parentsLinkBtn">🔗 Enlace para mis padres</button></div></div>
@@ -1557,7 +1499,7 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 <span class="preview-circle-wrap"><span class="preview-circle" id="pvCircle" aria-hidden="true"><span id="pvCircleFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pvCirclePet"></span></span><small>Así se ve tu círculo ↑</small></span>
 </div></div>
 <p class="empty full-only" style="margin-top:10px;font-size:.9rem">👀 Todo lo que cambies se ve al momento en la vista previa y en tu círculo de arriba. Si cancelas, tu perfil se queda como estaba.</p>
-<p class="notice" id="obShortNote" style="margin-top:14px">⚡ <b>Inicio rápido:</b> solo tu nombre y tu personaje básico. Después podrás personalizarlo todo en <b>Personalizar perfil</b> y en el <b>editor de tu cuarto</b> (Inicio): mascotas, marco, banner, temas y personajes épicos que se desbloquean estudiando.</p>
+<p class="notice" id="obShortNote" style="margin-top:14px">⚡ <b>Inicio rápido:</b> solo tu nombre y tu personaje básico. Después podrás personalizarlo todo en <b>Personalizar perfil</b> y en el <b>editor de tu cuarto</b> (apartado Mi cuarto): mascotas, marco, banner, temas y personajes épicos que se desbloquean estudiando.</p>
 
 <div class="ob-section"><h4>🪪 Tu nombre</h4><p class="full-only">Tu nombre de verdad sale en la vista de tus padres; tu apodo es como te saluda la web.</p>
 <div class="ob-grid">
@@ -1575,7 +1517,7 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 <div class="ob-section"><h4>🎭 Tu personaje</h4><p class="full-only">El personaje, el fondo de tu círculo, su marco, su decoración y la banda de colores de tu perfil.</p>
 <div class="ob-grid">
 <div class="wide"><label>Tu personaje</label><div class="pick-grid char-types" id="obAvatars" role="group" aria-label="Elige tu personaje"></div>
-<p class="empty" style="margin-top:8px;font-size:.88rem">En el editor de tu cuarto (Inicio) tienes aún más: ropa, accesorios, colores, aura, escenarios y muebles comprables, personajes épicos bloqueados y un cuarto 3D que puedes ordenar.</p></div>
+<p class="empty" style="margin-top:8px;font-size:.88rem">En el editor de tu cuarto (apartado Mi cuarto) tienes aún más: ropa, accesorios, colores, aura, escenarios y muebles comprables, personajes épicos bloqueados y un cuarto 3D que puedes ordenar.</p></div>
 <div class="full-only"><label for="obCharName">Nombre de tu personaje (opcional)</label><input id="obCharName" maxlength="24" placeholder="Ej.: Pixel, Nova, Capitán XP…"></div>
 <div class="full-only"><label>Fondo de tu avatar</label><div class="pick-grid" id="obColors" role="group" aria-label="Fondo de tu avatar"></div></div>
 <div class="wide full-only"><label>Marco de tu avatar · se desbloquea haciendo tareas</label><div class="pick-grid" id="obFrames" role="group" aria-label="Marco de tu avatar"></div></div>
@@ -1797,14 +1739,6 @@ function logDay(){var t=todayStr();if(!state.log[t])state.log[t]={min:0,tasks:0,
 function levelOf(xp){return Math.floor(xp/100)+1;}
 function titleOf(l){return l>=15?"Leyenda cósmica":l>=10?"Leyenda":l>=8?"Genio":l>=6?"Máquina":l>=5?"Crack":l>=4?"Cerebrito":l>=3?"Estudiante":l>=2?"Aprendiz":"Novato";}
 function nextTitleOf(l){return titleOf(l+1);}
-function mascotOf(l){
- var t=charType().name;
- if(l>=10)return{name:t+" Leyenda",next:"¡Evolución máxima! Eres una leyenda del estudio. 👑"};
- if(l>=7)return{name:t+" Mago",next:"Evoluciona a "+t+" Leyenda en el nivel 10"};
- if(l>=5)return{name:t+" Sabio",next:"Evoluciona a "+t+" Mago en el nivel 7"};
- if(l>=3)return{name:t+" Estudiante",next:"Evoluciona a "+t+" Sabio en el nivel 5"};
- if(l>=2)return{name:t+" Aprendiz",next:"Evoluciona a "+t+" Estudiante en el nivel 3"};
- return{name:t+" Novato",next:"Evoluciona a "+t+" Aprendiz en el nivel 2"};}
 var TARGET_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
 var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
 var MISSIONS=[
@@ -1931,7 +1865,6 @@ function gainXP(amount,reason){
  var after=levelOf(state.xp);
  if(after>before){pendingChests+=(after-before);
   setTimeout(function(){fanfareSound();toast("🎉 ¡Nivel "+after+"! Ahora eres "+titleOf(after));confetti(110);
-   $("mascotSpeech").textContent="¡NIVEL "+after+"! ¡Eres "+titleOf(after)+"! Abre tu cofre y elige qué mejorar 🎁";
    showChest();},480);}
  checkTrophies();renderAll();}
 var chestStage="choose";
@@ -1983,9 +1916,9 @@ function bindGoto(root){
 Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
  b.addEventListener("click",function(){goTo(b.getAttribute("data-tab"));});});
 bindGoto(document);
-/* Al entrar siempre se abre Inicio, con «Mi cuarto» lo primero de la pestaña,
-   aunque la visita anterior quedara en otra sección. La barra superior no cambia:
-   sigue empezando por Inicio, sin «Mi cuarto» primero en la barra. */
+/* Al entrar siempre se abre Inicio, sencillo y limpio: sin la tarjeta grande
+   y sin la habitación, aunque la visita anterior quedara en otra sección.
+   «Mi cuarto» vive solo en su propio apartado. */
 (function(){var inicio=document.getElementById("inicio");
  if(inicio&&!inicio.classList.contains("on"))goTo("inicio");
  else try{history.replaceState(null,"","#inicio");}catch(e){}})();
@@ -2095,7 +2028,6 @@ function paintAvatar(el,faceId,petId,look,face){
 
 /* ---------- Panel y misiones ---------- */
 function renderPanel(){
- var lvl=levelOf(state.xp),into=state.xp%100,m=mascotOf(lvl);
  var prof=state.profile,nm=prof?prof.name:"",nick=profileDisplayName();
  var face=charEmoji(),banner=bannerOf(prof?prof.banner:"violeta");
  applyProfileLook();
@@ -2109,37 +2041,6 @@ function renderPanel(){
  $("userBarBanner").style.background=banner.css;
  $("userName").textContent=nick?("¡Hola, "+nick+"!"):"Tu perfil";
  $("userCourse").textContent=prof?([prof.course,prof.group,prof.motto?"«"+prof.motto+"»":""].filter(Boolean).join(" · ")||"Perfil guardado en este navegador"):"Sin contraseña · se guarda en este navegador";
- $("playerBanner").style.background=banner.css;
- $("playerBanner").innerHTML='<span aria-hidden="true">'+esc(banner.pattern)+"</span>"+
-  (prof&&prof.motto?'<span class="pb-motto">«'+esc(prof.motto)+"»</span>":"");
- $("playerGreeting").textContent=nick?("¡Hola, "+nick+"! "+charEmoji()):"¡Hola! 👋";
- $("playerMotto").textContent=prof&&prof.motto?"«"+prof.motto+"»":"";
- $("playerMotto").style.display=prof&&prof.motto?"block":"none";
- $("playerSub").textContent=prof?("Misión de hoy"+(prof.course?" · "+prof.course:"")+(prof.group?" · "+prof.group:"")+". ¡A por el nivel "+(lvl+1)+"!")
-  :"Tu misión de estudio de hoy te espera.";
- var subjList=prof&&prof.subjects?prof.subjects.slice():[];
- if(prof&&prof.favoriteSubject){
-  subjList=subjList.filter(function(n){return n!==prof.favoriteSubject;});
-  subjList.unshift(prof.favoriteSubject);}
- $("playerSubjects").innerHTML=subjList.length?subjList.map(function(n){
-  var s=subj(n),fav=prof&&n===prof.favoriteSubject;
-  return '<span class="subj-chip'+(fav?" fav":"")+'" style="background:'+s.color+'26;color:'+s.color+'"><i style="background:'+s.color+'"></i>'+(fav?"⭐ Favorita · ":"")+s.icon+" "+esc(n)+"</span>";}).join(""):"";
- var goal=dailyGoalMin(),doneMin=todayStudyMin(),goalPct=Math.min(100,Math.round(doneMin/goal*100));
- $("goalText").textContent=doneMin>=goal?"🎯 ¡Meta de hoy conseguida! "+doneMin+" / "+goal+" min":
-  "🎯 Meta de hoy: "+doneMin+" / "+goal+" min de estudio";
- $("goalHint").textContent=doneMin>=goal?"¡A celebrarlo! 🎉":"Te faltan "+(goal-doneMin)+" min · un Pomodoro y listo 🍅";
- $("goalFill").style.width=goalPct+"%";$("goalBarWrap").setAttribute("aria-valuenow",goalPct);
- $("levelNum").textContent=lvl;$("levelTitle").textContent=titleOf(lvl);
- $("xpBig").textContent=state.xp.toLocaleString("es-ES");
- $("xpNext").textContent="Te faltan "+(100-into)+" XP para ser "+nextTitleOf(lvl);
- $("xpFill").style.width=Math.max(3,into)+"%";$("xpBarWrap").setAttribute("aria-valuenow",into);
- var xpToday=(state.log[todayStr()]||{}).xp||0;
- $("xpText").innerHTML="Hoy llevas <b>+"+xpToday+" XP</b>. ¡A por más!";
- renderMascot();
- $("mascotEvo").textContent=(charOf().name?charOf().name+" · ":"")+m.name;
- $("mascotEvo").title=m.next;
- $("statStreak").textContent=state.streak;$("statCoins").textContent=state.coins;
- $("statTasks").textContent=state.tasksCompleted;
  $("statTrophies").textContent=Object.keys(state.trophies).length;
  $("shopCoins").textContent=state.coins+" 🪙";
  var dc=$("decorCoins");if(dc)dc.textContent=state.coins+" 🪙";
@@ -2208,7 +2109,7 @@ function checkReminders(){
    var mins=Math.max(1,Math.round((when.getTime()-now)/60000));
    var falta=mins>=55?"dentro de 1 hora":"en "+mins+" min";
    var msg="🔔 "+TYPE_LABEL[t.type]+": «"+t.title+"» ("+t.subject+") es a las "+fmtHM(t.time)+", "+falta+". ¡A por ello!";
-   toast(msg);$("mascotSpeech").textContent=msg;
+   toast(msg);
    try{if("Notification" in window&&Notification.permission==="granted")
     new Notification("⏰ "+t.title+" · "+fmtHM(t.time),{body:t.subject+" · "+falta+". Aviso de Misión Aprueba."});}catch(e){}
   }});
@@ -2260,7 +2161,6 @@ function bindTaskButtons(root){
    var t=state.tasks.filter(function(x){return x.id===b.getAttribute("data-toggle");})[0];if(!t)return;
    t.done=!t.done;
    if(t.done){state.tasksCompleted++;state.daily.tasks++;logDay().tasks++;save();confetti(50);
-    $("mascotSpeech").textContent=t.type==="examen"?"¡Examen hecho! A celebrarlo 🎉":"¡Completado! Así se hace 🎉";
     gainXP(t.points,t.title);}
    else{state.tasksCompleted=Math.max(0,state.tasksCompleted-1);
     state.daily.tasks=Math.max(0,state.daily.tasks-1);
@@ -2486,7 +2386,6 @@ function pomoFinish(){beep();pomo.running=false;clearInterval(pomo.timer);pomo.t
    setTimeout(function(){fanfareSound();confetti(90);
     toast("🎯 ¡Meta de hoy conseguida! "+todayStudyMin()+" / "+dailyGoalMin()+" min de estudio");},650);
   var isLong=pomo.cycle%pr.every===0;
-  $("mascotSpeech").textContent=isLong?"¡Ciclo completo! Te has ganado el descanso largo 🌴":"¡Sesión completada! Descansa, te lo has ganado ☕";
   pomoSet(isLong?"long":"break",isLong?pr.long:pr.break);
   gainXP(30,"sesión Pomodoro 🍅");
   toast(isLong?"🌴 ¡Descanso largo de "+pr.long+" minutos!":"☕ ¡A descansar "+pr.break+" minutos!");}
@@ -2653,7 +2552,6 @@ $("panelSaveNotes").addEventListener("click",function(){
  classNotes().push({id:uid(),date:panelCtx.date,dayName:panelCtx.dayName,subject:panelCtx.subject,
   start:panelCtx.start,end:panelCtx.end,text:text,created:Date.now(),updated:Date.now()});
  save();fillPanelNote();
- $("mascotSpeech").textContent="¡Apuntes guardados! Eso es estudiar como un pro 📝";
  gainXP(10,"apuntes de "+taskSubjectOf(panelCtx.subject)+" 📝");});
 $("panelSaveTask").addEventListener("click",function(){
  if(!panelCtx)return;
@@ -2954,7 +2852,7 @@ function renderTrophies(){
  Array.prototype.forEach.call($("trophyGrid").querySelectorAll("[data-trophy-card]"),function(b){
   b.addEventListener("click",function(){
    selectTrophy(b.getAttribute("data-trophy-card"),true);
-   goTo("inicio");
+   goTo("cuarto");
    setTimeout(function(){$("room3d").scrollIntoView({behavior:"smooth",block:"start"});},60);});});}
 
 /* ---------- Padres (solo lectura) ---------- */
@@ -3512,9 +3410,6 @@ function finishOnboarding(){
  save();closeOnboarding();renderAll();confetti(70);
  if(obSound)fanfareSound();
  var hello=state.profile.nickname||name;
- $("mascotSpeech").textContent=obMode==="edit"?
-  "¡Hola, "+hello+"! Tu perfil, tu estilo y tu horario ya están guardados. ¿Empezamos? 🎯":
-  "¡Hola, "+hello+"! Ya estás dentro. Personaliza tu perfil y tu cuarto cuando quieras, y desbloquea mascotas y personajes épicos haciendo tareas 🔓";
  toast("🎨 ¡Hola, "+hello+"! Perfil guardado sin contraseña");
  if(obMode!=="edit")goTo("inicio");}
 $("onboardForm").addEventListener("submit",function(e){
@@ -3526,8 +3421,6 @@ $("obBack").addEventListener("click",function(){obShowStep(1);});
 $("obCancel").addEventListener("click",function(){
  closeOnboarding();renderAll();
  toast("↩️ Sin cambios: tu perfil se queda como estaba");});
-var customizeBtn=$("customizeProfileBtn");
-if(customizeBtn)customizeBtn.addEventListener("click",function(){openOnboarding("edit");});
 function addObSlot(){
  if(!obDay)return;
  var slots=obTimetable[obDay],start="08:15",end="09:10";
@@ -3711,7 +3604,6 @@ $("topicForm").addEventListener("submit",function(e){e.preventDefault();
   if(existing)existing.cards=r.cards;else state.decks.push({id:uid(),name:deckName,cards:r.cards});
   deckIdx=state.decks.length-1;if(existing)deckIdx=state.decks.indexOf(existing);cardIdx=0;}
  save();renderTopicResult(r);confetti(60);
- $("mascotSpeech").textContent="¡Resumen listo! Haz el test y repasa las flashcards 📚";
  gainXP(25,"resumen creado 📚");
  $("topicResult").scrollIntoView({behavior:"smooth",block:"start"});});
 $("topicExample").addEventListener("click",function(){
@@ -4291,10 +4183,6 @@ function charStageHTML(over){
  var c=Object.assign({},charOf(),over||{});
  return '<span class="char-stage">'+characterSVG(over)+
   (c.accessory?'<span class="char-acc" data-acc="'+esc(c.accessory)+'" aria-hidden="true">'+esc(c.accessory)+"</span>":"")+"</span>";}
-function renderMascot(){
- var m=$("mascot");if(m)m.innerHTML=charStageHTML();
- var pet=$("mascotPet");
- if(pet){pet.textContent=petEmoji();pet.title=petEmoji()?("Tu mascota "+petDisplayName()):"";}}
 var selectedTrophyId=null;
 function trophyById(id){for(var i=0;i<TROPHIES.length;i++)if(TROPHIES[i].id===id)return TROPHIES[i];return null;}
 function fmtTrophyDate(ts){
@@ -4643,7 +4531,7 @@ function buildCharEditor(){
    charOf().aura=b.getAttribute("data-aura");save();refreshCharacter();});});
  var petInp=$("petName");
  if(petInp)petInp.addEventListener("input",function(){
-  charOf().petName=this.value.trim().slice(0,20);save();renderMascot();renderPanel();});
+  charOf().petName=this.value.trim().slice(0,20);save();renderPanel();});
  if(petInp)petInp.addEventListener("change",function(){renderRoom();});
  var petRandom=$("petNameRandom");
  if(petRandom)petRandom.addEventListener("click",function(){
@@ -4658,7 +4546,7 @@ function renderRoomSceneOnly(){
  var btn=$("roomChar");
  if(btn)btn.innerHTML=charStageHTML();}
 function refreshCharacter(){
- renderMascot();renderPanel();renderRoom();renderShop();}
+ renderPanel();renderRoom();renderShop();}
 function updateEditorSelection(){
  buildCharEditor();
  var box=$("charEditor");if(!box)return;
@@ -4797,13 +4685,11 @@ function setRoomEditing(on,scroll){
  if(scroll===false)return;
  if(roomEditing&&ed)ed.scrollIntoView({behavior:"smooth",block:"start"});
  else if(!roomEditing&&room)room.scrollIntoView({behavior:"smooth",block:"start"});}
-function openRoomEditor(){goTo("inicio");setRoomEditing(true);}
+function openRoomEditor(){goTo("cuarto");setRoomEditing(true);}
 var roomEditBtn=$("roomEditBtn");
 if(roomEditBtn)roomEditBtn.addEventListener("click",function(){setRoomEditing(!roomEditing);});
 var roomEditDone=$("roomEditDone");
 if(roomEditDone)roomEditDone.addEventListener("click",function(){setRoomEditing(false);});
-var playerRoomBtn=$("playerRoomBtn");
-if(playerRoomBtn)playerRoomBtn.addEventListener("click",openRoomEditor);
 var menuRoomBtn=$("menuRoomBtn");
 if(menuRoomBtn)menuRoomBtn.addEventListener("click",function(){
  closeProfileMenu();openRoomEditor();});
@@ -4819,15 +4705,6 @@ $("modalConfirm").addEventListener("click",function(){
  save();$("modalBack").classList.remove("open");$("topicResult").innerHTML="";
  setParentsSolo(false);renderAll();toast("↺ Progreso reiniciado. ¡A empezar la aventura!");
  openOnboarding("new");});
-var SPEECH=["¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?",
- "Un poquito cada día gana a un atracón el domingo 📅",
- "Repasar con flashcards es de lo que mejor funciona 🃏",
- "25 minutos sin móvil… ¡tú puedes! 🍅",
- "Adjúntame un tema y te hago resumen, test y flashcards 📚",
- "Cada XP cuenta. ¡A por el siguiente nivel! ⭐"];
-var speechPick=SPEECH[Math.floor(Math.random()*SPEECH.length)];
-$("mascotSpeech").textContent=profileDisplayName()?
- ("¡Hola, "+profileDisplayName()+"! "+speechPick.replace(/^¡Hola! /,"")):speechPick;
 initUnlocksSeen();renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
 if(!state.profile)openOnboarding("new");
 </script>
