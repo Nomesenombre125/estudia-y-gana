@@ -707,6 +707,320 @@ body.parents-preview .userbar{display:none!important}
 .ob-section{padding:13px}.player-banner{height:48px;padding:0 14px;font-size:1.1rem;letter-spacing:5px}.room-pet{left:36%}.mascot-pet{right:8px}}
 @media print{body{background:#fff}.schedule{width:auto;margin-left:0}.nav,.footer,#toasts,#confetti,.no-print,#soloExitBar,.parents-actions,.userbar,#onboardBack{display:none!important}
 .tabpanel{display:none!important}#padres{display:block!important}.card,.stat,.parents-hero{box-shadow:none}.wrap{padding:0}}
+
+/* ===== Corrección de descuadres + escenarios comprables y cuarto ordenable ===== */
+html,body{overflow-x:hidden}
+.wrap,.card,.tabpanel,.grid2>*,.room-cols>*,.panel-grid>*,.ob-grid>*{min-width:0}
+button{overflow-wrap:anywhere}
+.btn{white-space:normal;text-align:center;line-height:1.25}
+input,select,textarea{min-width:0;max-width:100%}
+.sec-head{align-items:flex-start}
+.sec-head>div{min-width:0}
+.sec-head h2{overflow-wrap:anywhere}
+/* navegación: filas completas y centradas también en móvil */
+@media(max-width:640px){
+ .nav-inner{display:flex;flex-wrap:wrap;justify-content:center}
+ .nav button{flex:1 1 21%;min-width:0}
+}
+/* perfil / inicio: cabecera alineada, sin emoji suelto ni avatar descolgado */
+.onboard-head{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;column-gap:14px}
+.onboard-head>div{display:contents}
+.onboard-head .ob-ava{grid-column:1;grid-row:1}
+.onboard-head h3{grid-column:2;grid-row:1;min-width:0}
+.onboard-head .panel-sub{grid-column:1/-1;grid-row:2;margin-top:8px!important}
+.userbar{padding-top:16px}
+.userbar .user-meta b,.userbar .user-meta small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.profile-circle{margin-top:4px}
+.pm-head{align-items:center}
+.pm-head b,.pm-head small{overflow-wrap:anywhere}
+.player-banner{height:auto;min-height:58px;padding-top:10px;padding-bottom:10px;white-space:normal}
+.player-banner>span:first-child{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+.player-banner .pb-motto{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.preview-banner{letter-spacing:4px}
+.preview-info b,.preview-info .pv-motto{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .onboard-head{grid-template-columns:52px minmax(0,1fr);column-gap:11px}
+ .onboard-head .ob-ava{width:52px;height:52px;font-size:1.7rem}
+ .onboard-head h3{font-size:1.42rem;line-height:1.15}
+ .modal{padding:20px 16px}
+ .ob-actions .btn,.ob-actions .right{flex:1 1 150px}
+ .ob-actions .right .btn{flex:1 1 130px}
+ .preview-info b,.preview-info .pv-motto{white-space:normal;overflow:visible;text-overflow:clip}
+ .profile-menu{width:min(320px,calc(100vw - 24px))}
+}
+/* inicio: misiones y tareas de hoy sin textos cortados ni botones descolgados */
+.mission{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+.mission .grow{min-width:0}
+.mission b{overflow-wrap:anywhere}
+.today-row{align-items:flex-start;flex-wrap:wrap}
+.today-row .dot{margin-top:6px}
+.today-row .t{flex:1 1 170px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.35}
+.today-row .subj-chip{white-space:normal}
+.today-row .when{margin-left:auto;padding-top:2px}
+@media(max-width:640px){
+ .mission{grid-template-columns:auto minmax(0,1fr) auto}
+ .mission .btn{grid-column:2/-1;justify-self:stretch}
+ .today-row .t{flex-basis:calc(100% - 28px)}
+ .today-row .when{margin-left:24px}
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player-in{align-items:center}
+ .mascot-box{width:min(190px,100%)}
+ #mascot{width:142px;margin:0 auto}
+ .xp-row{align-items:flex-start}
+}
+/* formularios y rejillas: columnas que encogen sin salirse */
+.task-form{grid-template-columns:minmax(0,2fr) minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:1120px){.task-form{grid-template-columns:repeat(4,minmax(0,1fr))}.task-form .wide{grid-column:span 2}}
+@media(max-width:760px){.task-form{grid-template-columns:repeat(2,minmax(0,1fr))}.task-form .wide{grid-column:1/-1}}
+@media(max-width:480px){.task-form{grid-template-columns:minmax(0,1fr)}.task-form .wide{grid-column:auto}.profile-form{grid-template-columns:minmax(0,1fr)}}
+.shop,.trophies{grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));align-items:stretch}
+.shop-item,.trophy{display:flex;flex-direction:column;align-items:center}
+.shop-item p,.trophy p{flex:1}
+.shop-item .btn{width:100%}
+@media(max-width:640px){
+ .shop,.trophies{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .shop-item,.trophy{padding:14px 10px;border-radius:20px}
+ .shop-item .emo{font-size:2.15rem}
+ .trophy .medal{width:58px;height:58px;font-size:1.65rem}
+ .parent-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat{padding:12px;gap:9px;align-items:flex-start}
+ .stat .ic{width:42px;height:42px;font-size:1.25rem}
+ .stat b{font-size:1.12rem;overflow-wrap:anywhere}
+ .subj-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+ .subj-row .subj-bar{grid-column:1/-1;order:3}
+}
+@media(max-width:380px){.shop,.trophies{grid-template-columns:minmax(0,1fr)}}
+/* horario: cabeceras a la misma altura, clases rectas y edición sin solapes */
+.schedule .day-head{min-height:58px}
+.schedule .slot{align-content:start}
+.schedule .slot b{min-height:2.35em;overflow-wrap:anywhere}
+.schedule .slot small{overflow-wrap:anywhere}
+.schedule .slot-plus,.schedule .now-chip{align-self:end}
+.slot.edit select,.slot.edit input{width:100%}
+.edit-times{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;align-items:end}
+.edit-times .time-field{min-width:0}
+.edit-color{flex-wrap:wrap}
+.ro-schedule .slot b{min-height:0}
+@media(max-width:640px){
+ .schedule .day-head{min-height:0}
+ .schedule .slot{min-height:0}
+ .schedule .slot b{min-height:0}
+ .edit-times{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto}
+}
+/* calendario, pomodoro, tarjetas y padres */
+.cal-day{min-width:0}
+.cal-chip{max-width:100%}
+.week-day{min-width:0;overflow:hidden}
+.pomo>*{min-width:0}
+.presets .btn,.pomo-controls .btn{flex:1 1 140px}
+.face .big{max-width:100%}
+.bars{gap:6px}
+.bar-col small{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.year-grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.mini-day{min-width:0}
+.task-ro .when{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .cal-head .seg{width:100%}
+ .cal-head .seg button{flex:1 1 120px}
+ .ring-wrap{width:min(230px,86vw);height:min(230px,86vw)}
+ .ring-wrap svg{width:100%;height:100%}
+ .study-controls .btn{flex:1 1 130px}
+ .filters button{flex:1 1 130px}
+}
+/* escenarios: tarjetas con candado, precio y estado */
+.scene-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:4px}
+.scene-head label{margin:0;font-size:1rem;color:var(--ink)}
+.scene-coins{font-weight:900;color:var(--gold);background:rgba(234,179,8,.16);border-radius:999px;padding:6px 13px}
+.scene-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:10px;margin:12px 0 16px}
+.scene-picker button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border-radius:20px;padding:14px;min-height:104px;color:var(--ink);background:color-mix(in srgb,var(--card) 92%,transparent)}
+.scene-picker button .sc-emo{font-size:1.9rem;line-height:1}
+.scene-picker button .sc-name{font-size:1rem;line-height:1.2}
+.scene-picker button .sc-state{font-size:.82rem;font-weight:900;color:var(--muted);line-height:1.3}
+.scene-picker button.on{color:#fff}
+.scene-picker button.on .sc-state{color:rgba(255,255,255,.92)}
+.scene-picker button.locked{border-style:dashed;background:color-mix(in srgb,var(--card2) 82%,transparent)}
+.scene-picker button.locked .sc-emo{filter:grayscale(.35)}
+.scene-picker button.cant{opacity:.78}
+.btn.cant{opacity:.62;filter:saturate(.65)}
+@media(max-width:640px){.scene-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.scene-picker button{min-height:112px;padding:12px}}
+@media(max-width:360px){.scene-picker{grid-template-columns:minmax(0,1fr)}}
+/* cuarto: posiciones ordenables izquierda / centro / derecha */
+.room3d[data-scene="bosque"]{--wall1:#052e16;--wall2:#02150a;--floor1:#166534;--floor2:#052e16;--room-accent:#4ade80;--room-glow:rgba(74,222,128,.45)}
+.room3d[data-scene="neon"]{--wall1:#111827;--wall2:#030712;--floor1:#312e81;--floor2:#0f0529;--room-accent:#f472b6;--room-glow:rgba(217,70,239,.55)}
+.room3d[data-scene="invierno"]{--wall1:#075985;--wall2:#082f49;--floor1:#e0f2fe;--floor2:#7dd3fc;--room-accent:#bae6fd;--room-glow:rgba(186,230,253,.55)}
+.room-inner{inset:0;transform:rotateX(var(--rx,1deg)) rotateY(var(--ry,-2deg))}
+.room-title-chip{top:7%;max-width:min(58%,430px);white-space:normal;line-height:1.25}
+.room-hint{top:7%;max-width:38%;text-align:center;line-height:1.3}
+.room-window{left:3%;top:18%;width:21%;height:34%}
+.room-poster{left:27%;top:16%;width:13.5%;min-height:25%}
+.room-shelf{right:auto;top:15%;width:46%;transform:translateX(-50%)}
+.room-shelf[data-zone="izquierda"]{left:26%}
+.room-shelf[data-zone="centro"]{left:50%}
+.room-shelf[data-zone="derecha"]{left:74%}
+.room-desk{right:auto;bottom:5%;width:48%;height:37%;transform:translateX(-50%)}
+.room-desk[data-zone="izquierda"]{left:26%}
+.room-desk[data-zone="centro"]{left:50%}
+.room-desk[data-zone="derecha"]{left:74%}
+.room-char-wrap{left:16%;bottom:6%;width:25%;transform:translateX(-50%)}
+.room-char-wrap[data-zone="izquierda"]{left:16%}
+.room-char-wrap[data-zone="centro"]{left:50%}
+.room-char-wrap[data-zone="derecha"]{left:84%}
+.room-pet{left:38%;bottom:6%;transform:translateX(-50%);pointer-events:auto}
+.room-pet[data-zone="izquierda"]{left:16%}
+.room-pet[data-zone="centro"]{left:38%}
+.room-pet[data-zone="derecha"]{left:84%}
+.room-rug{left:2%;bottom:2%;width:42%}
+.room-rug[data-rug="violeta"]{background:radial-gradient(ellipse at center,#c4b5fd 0 42%,#7c3aed 43% 68%,rgba(255,255,255,.35) 69% 74%,transparent 75%)}
+.room-rug[data-rug="rosa"]{background:radial-gradient(ellipse at center,#fbcfe8 0 42%,#ec4899 43% 68%,rgba(255,255,255,.35) 69% 74%,transparent 75%)}
+.room-rug[data-rug="azul"]{background:radial-gradient(ellipse at center,#bae6fd 0 42%,#0284c7 43% 68%,rgba(255,255,255,.35) 69% 74%,transparent 75%)}
+.room-rug[data-rug="verde"]{background:radial-gradient(ellipse at center,#bbf7d0 0 42%,#059669 43% 68%,rgba(255,255,255,.35) 69% 74%,transparent 75%)}
+.room-rug[data-rug="dorada"]{background:radial-gradient(ellipse at center,#fef3c7 0 42%,#d97706 43% 68%,rgba(255,255,255,.4) 69% 74%,transparent 75%)}
+.room-rug[data-rug="ninguna"]{display:none}
+.room-wall[data-wallpaper="puntos"]{background-image:radial-gradient(rgba(255,255,255,.2) 2px,transparent 2.5px),radial-gradient(560px 300px at 78% 8%,var(--room-glow),transparent 65%),linear-gradient(180deg,var(--wall1),var(--wall2));background-size:34px 34px,cover,cover}
+.room-wall[data-wallpaper="estrellas"]{background-image:radial-gradient(2px 2px at 14% 24%,rgba(255,255,255,.9),transparent),radial-gradient(2px 2px at 72% 18%,rgba(250,204,21,.9),transparent),radial-gradient(1.5px 1.5px at 44% 62%,rgba(255,255,255,.75),transparent),radial-gradient(560px 300px at 78% 8%,var(--room-glow),transparent 65%),linear-gradient(180deg,var(--wall1),var(--wall2));background-size:420px 420px,420px 420px,420px 420px,cover,cover}
+.room-wall[data-wallpaper="rayas"]{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 18px,transparent 18px 38px),radial-gradient(560px 300px at 78% 8%,var(--room-glow),transparent 65%),linear-gradient(180deg,var(--wall1),var(--wall2))}
+.room-wall[data-wallpaper="liso"]{background-image:radial-gradient(560px 300px at 78% 8%,var(--room-glow),transparent 65%),linear-gradient(180deg,var(--wall1),var(--wall2))}
+.room-window.is-hidden,.room-poster.is-hidden{display:none}
+.room-lights.is-off{display:none}
+.shelf-row{gap:1.5%}
+.trophy-obj small{white-space:normal;overflow:visible;text-overflow:clip;min-height:2.3em}
+.desk-trophies{left:0;right:43%;gap:1%}
+.desk-trophies .trophy-obj .medal{width:clamp(34px,4.8vw,46px);height:clamp(34px,4.8vw,46px);font-size:clamp(1rem,2.6vw,1.45rem)}
+.desk-trophies .trophy-obj small{font-size:.56rem}
+.monitor{right:3%;width:39%}
+.keyboard{left:36%;width:27%}
+.decor-obj{pointer-events:auto}
+.decor-obj.pos-planta{left:30%;bottom:25%}
+.decor-obj.pos-lampara{left:46%;right:auto;bottom:30%}
+.decor-obj.pos-poster{left:27%;top:45%}
+.decor-obj.pos-alfombra{left:38%;bottom:3%}
+.decor-obj.pos-mascota{left:38%;bottom:19%}
+.decor-obj.pos-reloj{left:44%;top:14%}
+.decor-obj[data-zone="izquierda"]{left:12%!important;right:auto!important;transform:translateX(-50%)}
+.decor-obj[data-zone="derecha"]{left:88%!important;right:auto!important;transform:translateX(-50%)}
+.decor-obj[data-zone="centro"]{transform:translateX(-50%)}
+.move-handle{position:absolute;z-index:12;width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(10,8,35,.72);color:#fff;display:grid;place-items:center;font-size:1rem;line-height:1;padding:0;cursor:grab;touch-action:none;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.move-handle:active{cursor:grabbing}
+.room-shelf>.move-handle{top:-16px;left:-8px}
+.room-desk>.move-handle{top:-14px;left:-8px}
+.room-char-wrap>.move-handle{top:2px;left:-4px}
+.room-pet>.move-handle{top:-18px;right:-24px;width:30px;height:30px;min-height:30px}
+.decor-obj>.move-handle{top:-20px;right:-22px;width:28px;height:28px;min-height:28px;font-size:.85rem}
+.is-dragging{filter:drop-shadow(0 16px 20px rgba(0,0,0,.45));z-index:20!important}
+.char-speech{max-width:min(210px,52vw)}
+.room-char-wrap[data-zone="derecha"] .char-speech{left:auto;right:72%}
+.room-char-wrap[data-zone="derecha"] .char-speech::after{left:auto;right:14px}
+.char-nameplate{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+@media(max-width:640px){
+ .room3d{height:520px}
+ .room-title-chip{top:6.5%;left:3%;max-width:72%;font-size:.78rem}
+ .room-window{left:3%;top:17%;width:24%;height:31%}
+ .room-shelf{top:14%;width:54%}
+ .room-shelf[data-zone="izquierda"]{left:29%}
+ .room-shelf[data-zone="derecha"]{left:71%}
+ .room-desk{bottom:4%;width:56%;height:36%}
+ .room-desk[data-zone="izquierda"]{left:30%}
+ .room-desk[data-zone="derecha"]{left:70%}
+ .room-char-wrap{width:33%;bottom:6%}
+ .room-char-wrap[data-zone="izquierda"]{left:19%}
+ .room-char-wrap[data-zone="derecha"]{left:81%}
+ .room-pet[data-zone="izquierda"]{left:19%}
+ .room-pet[data-zone="centro"]{left:42%}
+ .room-pet[data-zone="derecha"]{left:81%}
+ .room-rug{width:52%}
+ .decor-obj.pos-planta{left:35%;bottom:27%}
+ .decor-obj.pos-lampara{left:43%;bottom:32%}
+ .decor-obj.pos-alfombra{left:42%}
+ .decor-obj.pos-mascota{left:42%;bottom:20%}
+ .decor-obj.pos-reloj{left:34%;top:13%}
+ .char-speech{left:58%;bottom:92%;max-width:150px}
+ .room-char-wrap[data-zone="derecha"] .char-speech{right:58%}
+ .move-handle{width:32px;height:32px;min-height:32px}
+}
+/* panel para ordenar y personalizar el cuarto */
+.room-customizer{margin-top:24px}
+.room-custom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px}
+.room-custom-grid h3{font-size:1.3rem;margin-bottom:6px}
+.order-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.order-row:last-child{border-bottom:0}
+.order-row b{display:block}
+.order-row small{color:var(--muted);font-weight:800}
+.zone-picker{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.zone-picker button{border:2px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:7px 10px;font-family:var(--display);font-weight:700;font-size:.82rem}
+.zone-picker button.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
+.zone-picker button:disabled{opacity:.45;cursor:not-allowed}
+.style-group{margin-top:15px}
+.style-group:first-of-type{margin-top:8px}
+.style-group>label{color:var(--ink);font-size:.96rem}
+.style-options{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.style-options button{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 12px;font-weight:900;font-size:.88rem;display:inline-flex;align-items:center;gap:7px}
+.style-options button.on{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 16%,var(--card));box-shadow:0 0 0 2px var(--violet) inset}
+.style-swatch{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 7px rgba(0,0,0,.25);flex:0 0 auto}
+.style-options input[type=color]{width:52px;height:42px;min-height:42px;padding:3px;border-radius:14px;cursor:pointer}
+.room-reset-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.decor-pos{margin-top:12px;border-top:2px dashed var(--line);padding-top:10px}
+.decor-pos label{text-align:left;margin-bottom:7px}
+.decor-pos .zone-picker{justify-content:center}
+@media(max-width:900px){.room-custom-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+ .order-row{grid-template-columns:minmax(0,1fr)}
+ .zone-picker{justify-content:stretch}
+ .zone-picker button{flex:1 1 0;padding:8px 5px}
+ .style-options button{flex:1 1 128px;justify-content:center}
+}
+
+
+/* ajustes finos tras revisar móvil y escritorio */
+.player-banner{letter-spacing:2px}
+.player-banner>span:first-child{letter-spacing:2px;font-size:1.08rem}
+.preview-banner{letter-spacing:1px;font-size:1rem}
+@media(max-width:640px){.preview-banner{font-size:.82rem;letter-spacing:0}}
+.scene-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.scene-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.scene-picker{grid-template-columns:minmax(0,1fr)}}
+.room-wall,.room-floor,.room-window,.room-poster,.room-lights,.room-rug{pointer-events:none}
+.room-window span{font-size:clamp(3rem,9vw,5.2rem)}
+.room-shelf>.move-handle{top:-18px;left:50%;transform:translateX(-50%)}
+.room-desk>.move-handle{top:-14px;left:auto;right:-8px}
+.room-char-wrap>.move-handle{top:-4px;left:auto;right:-6px}
+.char-nameplate{display:block;width:max-content;max-width:190px;margin-left:50%;transform:translateX(-50%)}
+.room-pet small{white-space:normal;max-width:150px}
+.schedule .slot.break{align-content:center}
+.schedule .slot.break b{min-height:0}
+.order-row{grid-template-columns:minmax(0,1fr)}
+.order-row .zone-picker{justify-content:stretch}
+.order-row .zone-picker button{flex:1 1 0}
+@media(max-width:640px){
+ .monitor{width:44%}
+ .desk-trophies{right:47%}
+ .char-nameplate{max-width:160px;font-size:.76rem}
+}
+
+
+/* desbloqueables: mascotas, marco y personajes épicos */
+.pick-grid button.locked,.char-pick button.locked{border-style:dashed;opacity:.82;background:color-mix(in srgb,var(--card2) 85%,transparent)}
+.pick-grid button .req,.char-pick button .req{display:block;margin-top:3px;font-size:.74rem;font-weight:900;color:var(--muted);line-height:1.3}
+.pick-grid button.on .req{color:inherit}
+.char-pick button.locked .char-stage{filter:grayscale(.75);opacity:.72}
+.epic-tag{display:inline-block;margin-top:3px;border-radius:999px;background:linear-gradient(90deg,#d97706,#db2777);color:#fff;padding:2px 9px;font-size:.7rem;font-weight:900;letter-spacing:.04em}
+.frame-decor{position:absolute;top:-14px;right:-12px;font-size:1.08rem;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+.frame-decor:empty{display:none}
+.preview-ava .frame-decor{font-size:1.45rem;top:-16px;right:-14px}
+[data-frame="diamante"]{border-color:#a5f3fc!important;box-shadow:0 0 0 3px #0891b2,0 0 24px rgba(103,232,249,.95),inset 0 0 18px rgba(255,255,255,.65)!important}
+[data-frame="galaxia"]{border-color:#c4b5fd!important;box-shadow:0 0 0 3px #4c1d95,0 0 26px rgba(139,92,246,.95),0 0 44px rgba(34,211,238,.55)!important}
+[data-frame="leyenda"]{border-color:#fde047!important;box-shadow:0 0 0 3px #b45309,0 0 0 6px #db2777,0 0 30px rgba(250,204,21,.95)!important}
+[data-frame="leyenda"]::after{content:"🏆";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:1.05rem;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+/* inicio de sesión corto: solo nombre y personaje básico */
+#obShortNote{display:none}
+.onboard-card.short #obShortNote{display:block}
+.onboard-card.short .ob-preview,.onboard-card.short .ob-steps,
+.onboard-card.short .full-only{display:none!important}
+.onboard-card.short .ob-section{margin-top:12px}
+.preview-circle-wrap{min-width:118px;padding-right:8px}
+.preview-circle-wrap small{white-space:normal;line-height:1.3}
+.player-banner{flex-wrap:wrap}
+.player-banner>span:first-child{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -714,9 +1028,9 @@ body.parents-preview .userbar{display:none!important}
 <div id="soloExitBar"><span aria-hidden="true">👀</span><span class="grow" id="soloExitText">Vista previa: así verán tus padres solo esta parte, sin poder modificar nada.</span><button class="btn ghost" type="button" id="soloExitBtn">Salir de la vista previa</button></div>
 <div class="userbar" id="userBar"><span class="userbar-banner" id="userBarBanner" aria-hidden="true"></span><span class="user-meta"><b id="userName">Tu perfil</b><small id="userCourse">Sin contraseña · se guarda en este navegador</small></span>
 <div class="profile-menu-wrap" id="profileMenuWrap">
-<button class="profile-circle" type="button" id="profileCircle" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="Abrir menú de perfil"><span id="profileCircleFace" aria-hidden="true">🤖</span><span class="pet-badge" id="profileCirclePet" aria-hidden="true"></span></button>
+<button class="profile-circle" type="button" id="profileCircle" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="Abrir menú de perfil"><span id="profileCircleFace" aria-hidden="true">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="profileCirclePet" aria-hidden="true"></span></button>
 <div class="profile-menu" id="profileMenu" role="menu" aria-label="Menú de perfil" hidden>
-<div class="pm-head" id="pmHead"><span class="pm-ava" id="pmAvatar" aria-hidden="true"><span id="pmAvatarFace">🤖</span><span class="pet-badge" id="pmAvatarPet"></span></span><span style="min-width:0"><b id="pmName">Tu perfil</b><small id="pmCourse">Sin contraseña</small><small id="pmMotto"></small></span></div>
+<div class="pm-head" id="pmHead"><span class="pm-ava" id="pmAvatar" aria-hidden="true"><span id="pmAvatarFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pmAvatarPet"></span></span><span style="min-width:0"><b id="pmName">Tu perfil</b><small id="pmCourse">Sin contraseña</small><small id="pmMotto"></small></span></div>
 <button class="pm-item" type="button" role="menuitem" id="editProfileBtn"><span class="pm-ic">🎨</span><span>Personalizar perfil<small>Apodo, frase, banner, marco, tema, letra, meta y más</small></span></button>
 <button class="pm-item" type="button" role="menuitem" id="menuRoomBtn"><span class="pm-ic">🏠</span><span>Mi personaje y mi cuarto<small>Personaliza, elige escenario y mira tus trofeos en 3D</small></span></button>
 <button class="pm-item" type="button" role="menuitem" id="changeUserBtn"><span class="pm-ic">🔄</span><span>Cambiar de usuario<small>Entra con otro nombre, sin contraseña</small></span></button>
@@ -901,11 +1215,19 @@ body.parents-preview .userbar{display:none!important}
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
 <div id="scheduleLegacy"></div>
-</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Tu personaje, tu escenario y <b>todo lo que has conseguido</b> en 3D. <span id="trophySummary"></span> Toca los trofeos del escritorio y la estantería para ver cómo los ganaste.</p></div></div>
-<label>Elige tu escenario</label>
-<div class="scene-picker" id="scenePicker" role="group" aria-label="Elige tu escenario"></div>
+</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Tu personaje, tu escenario y <b>todo lo que has conseguido</b> en 3D. <span id="trophySummary"></span> Toca los trofeos, compra escenarios con monedas y ordena tu cuarto a tu manera.</p></div></div>
+<div class="scene-head"><label>🏠 Elige tu escenario</label><span class="scene-coins" id="sceneCoins">0 🪙</span></div>
+<p class="card-sub" style="margin:6px 0 0">El cuarto gamer es gratis. Los demás están bloqueados hasta que los compres con tus monedas; si ya tenías uno elegido, se queda tuyo.</p>
+<div class="scene-picker" id="scenePicker" role="group" aria-label="Escenarios del cuarto, algunos bloqueados"></div>
 <div class="room3d" id="room3d" data-scene="gamer" aria-label="Tu cuarto en 3D con tu personaje, tu escritorio y tus trofeos"></div>
 <div class="trophy-detail" id="trophyDetail" aria-live="polite"></div>
+<div class="card room-customizer"><div class="sec-head"><div><h2>🧭 Ordena y personaliza tu cuarto</h2><p>Mueve cada cosa a la izquierda, al centro o a la derecha con los botones, arrastrando el círculo ↔ del cuarto o con las flechas del teclado. Todo se guarda solo.</p></div></div>
+<div class="room-custom-grid">
+<div><h3>↔️ Cambiar el orden</h3><p class="card-sub">Escritorio, estantería, personaje y mascota. La decoración se mueve desde sus tarjetas de abajo o arrastrándola.</p><div id="roomOrderControls"></div></div>
+<div><h3>🎨 Personalizar más</h3><p class="card-sub">Pared, suelo, alfombra, luces, póster y ventana, sin gastar monedas.</p><div id="roomStyleControls"></div></div>
+</div>
+<div class="room-reset-row"><button class="btn ghost" type="button" id="roomResetBtn">↺ Volver al orden y estilo de fábrica</button><span class="empty">No borra tu personaje, tus trofeos ni tus escenarios comprados.</span></div>
+</div>
 <div class="room-cols">
 <div class="card"><h3 style="font-size:1.35rem">🎨 Personaliza tu personaje</h3>
 <p class="card-sub">Elige quién eres, tus colores, tu ropa, tu accesorio, tu aura y tu mascota acompañante. Se ve aquí, en Inicio y en tu círculo de perfil.</p>
@@ -915,13 +1237,13 @@ body.parents-preview .userbar{display:none!important}
 <p class="card-sub">Al subir de nivel eliges una mejora en tu cofre. También puedes mejorar con monedas cuando quieras.</p>
 <div class="upgrade-grid" id="upgradeGrid"></div></div>
 <div class="card" style="margin-top:24px"><h3 style="font-size:1.35rem">🛋️ Decoración del cuarto</h3>
-<p class="card-sub">Compra decoración con tus monedas y ponla o quítala de tu escenario. Tienes <b id="decorCoins">0 🪙</b>.</p>
+<p class="card-sub">Compra decoración con tus monedas, ponla o quítala y elige si va a la izquierda, al centro o a la derecha. Tienes <b id="decorCoins">0 🪙</b>.</p>
 <div class="shop" id="decorGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))"></div></div>
 </div></div>
 <div class="sec-head" style="margin-top:28px"><div><h2>🏅 Todo lo que has conseguido</h2><p>Tu progreso completo y todos tus trofeos. Toca un trofeo para ver su detalle arriba, en tu cuarto.</p></div></div>
 <div class="parent-stats" id="achStats"></div>
 <div class="trophies" id="trophyGrid"></div>
-</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios para tu personaje. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios del cuarto</b> se compran en «Mi cuarto». Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
 <div class="shop" id="shopGrid"></div>
 </section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2 id="parentsHeading">Para enseñar a tus padres</h2><p id="parentsIntro">Tu progreso, el horario de todo el curso, tus apuntes, tareas y trofeos en una sola vista. Es de <b>solo lectura</b>: desde aquí no se puede modificar nada. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div>
 <div class="parents-actions"><span class="readonly-chip">🔒 Solo lectura</span><button class="btn pink preview-hide" type="button" id="parentsLinkBtn">🔗 Enlace para mis padres</button></div></div>
@@ -1019,55 +1341,57 @@ body.parents-preview .userbar{display:none!important}
 </div></div>
 <div class="modal-back" id="onboardBack" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
 <div class="modal wide onboard-card">
-<div class="onboard-head"><span class="ob-ava" id="obAvatarPreview" aria-hidden="true">🤖</span>
+<div class="onboard-head"><span class="ob-ava" id="obAvatarPreview" aria-hidden="true"><span id="obAvatarFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="obAvatarPet"></span></span>
 <div><h3 id="onboardTitle">¿Cómo te llamas? 👋</h3>
-<p class="panel-sub" style="margin:2px 0 0">Inicia sesión sin contraseña: solo tu nombre y tu perfil. Se guarda en este navegador y tu progreso no se borra.</p></div></div>
+<p class="panel-sub" id="onboardSub" style="margin:2px 0 0">Inicia sesión sin contraseña: solo tu nombre y tu perfil. Se guarda en este navegador y tu progreso no se borra.</p></div></div>
 <div class="ob-steps" aria-label="Pasos del perfil"><span id="obStepChip1" class="on">1 · Tu perfil</span><span id="obStepChip2">2 · Tu horario</span></div>
 <form id="onboardForm" novalidate>
 <div id="obStep1">
 <div class="ob-preview" aria-label="Vista previa en vivo de tu perfil">
 <div class="preview-banner" id="pvBanner" aria-hidden="true"></div>
 <div class="preview-main">
-<span class="preview-ava" id="pvAvatar" aria-hidden="true"><span id="pvAvatarFace">🤖</span><span class="pet-badge" id="pvAvatarPet"></span></span>
+<span class="preview-ava" id="pvAvatar" aria-hidden="true"><span id="pvAvatarFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pvAvatarPet"></span></span>
 <span class="preview-info"><b id="pvName">Tu nombre</b><span class="pv-motto" id="pvMotto"></span><small id="pvCourse">3.º de ESO</small>
 <span class="preview-tags" id="pvTags"></span></span>
-<span class="preview-circle-wrap"><span class="preview-circle" id="pvCircle" aria-hidden="true"><span id="pvCircleFace">🤖</span><span class="pet-badge" id="pvCirclePet"></span></span><small>Así se ve tu círculo ↑</small></span>
+<span class="preview-circle-wrap"><span class="preview-circle" id="pvCircle" aria-hidden="true"><span id="pvCircleFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pvCirclePet"></span></span><small>Así se ve tu círculo ↑</small></span>
 </div></div>
-<p class="empty" style="margin-top:10px;font-size:.9rem">👀 Todo lo que cambies se ve al momento en la vista previa y en tu círculo de arriba. Si cancelas, tu perfil se queda como estaba.</p>
+<p class="empty full-only" style="margin-top:10px;font-size:.9rem">👀 Todo lo que cambies se ve al momento en la vista previa y en tu círculo de arriba. Si cancelas, tu perfil se queda como estaba.</p>
+<p class="notice" id="obShortNote" style="margin-top:14px">⚡ <b>Inicio rápido:</b> solo tu nombre y tu personaje básico. Después podrás personalizarlo todo en <b>Personalizar perfil</b> y en <b>Mi cuarto</b>: mascotas, marco, banner, temas y personajes épicos que se desbloquean estudiando.</p>
 
-<div class="ob-section"><h4>🪪 Tu identidad</h4><p>Tu nombre de verdad sale en la vista de tus padres; tu apodo es como te saluda la web.</p>
+<div class="ob-section"><h4>🪪 Tu nombre</h4><p class="full-only">Tu nombre de verdad sale en la vista de tus padres; tu apodo es como te saluda la web.</p>
 <div class="ob-grid">
 <div><label for="obName">Tu nombre</label><input id="obName" maxlength="30" autocomplete="name" placeholder="Ej.: Juan"></div>
-<div><label for="obNickname">Tu apodo (opcional)</label><input id="obNickname" maxlength="24" placeholder="Ej.: Juanito, El Crack, Nova…"></div>
-<div class="wide"><label for="obMotto">Tu frase / motto (opcional)</label><input id="obMotto" maxlength="70" placeholder="Ej.: Un poco cada día y apruebo seguro 💪">
+<div class="full-only"><label for="obNickname">Tu apodo (opcional)</label><input id="obNickname" maxlength="24" placeholder="Ej.: Juanito, El Crack, Nova…"></div>
+<div class="wide full-only"><label for="obMotto">Tu frase / motto (opcional)</label><input id="obMotto" maxlength="70" placeholder="Ej.: Un poco cada día y apruebo seguro 💪">
 <div class="pick-grid" id="obMottoIdeas" style="margin-top:8px" role="group" aria-label="Ideas de frase"></div></div>
-<div><label for="obCourse">Curso</label><select id="obCourse">
+<div class="full-only"><label for="obCourse">Curso</label><select id="obCourse">
 <option>1.º de Primaria</option><option>2.º de Primaria</option><option>3.º de Primaria</option><option>4.º de Primaria</option><option>5.º de Primaria</option><option>6.º de Primaria</option>
 <option>1.º de ESO</option><option>2.º de ESO</option><option selected>3.º de ESO</option><option>4.º de ESO</option>
 <option>1.º de Bachillerato</option><option>2.º de Bachillerato</option><option>FP</option><option>Otro</option></select></div>
-<div><label for="obGroup">Clase o grupo (opcional)</label><input id="obGroup" maxlength="20" placeholder="Ej.: 3.º A"></div>
+<div class="full-only"><label for="obGroup">Clase o grupo (opcional)</label><input id="obGroup" maxlength="20" placeholder="Ej.: 3.º A"></div>
 </div></div>
 
-<div class="ob-section"><h4>🎭 Tu avatar, tu marco y tu banner</h4><p>El personaje, el fondo de tu círculo, su marco y la banda de colores de tu perfil.</p>
+<div class="ob-section"><h4>🎭 Tu personaje</h4><p class="full-only">El personaje, el fondo de tu círculo, su marco, su decoración y la banda de colores de tu perfil.</p>
 <div class="ob-grid">
 <div class="wide"><label>Tu personaje</label><div class="pick-grid char-types" id="obAvatars" role="group" aria-label="Elige tu personaje"></div>
-<p class="empty" style="margin-top:8px;font-size:.88rem">En «Mi cuarto» tienes aún más: ropa, accesorios, colores, aura y escenario en 3D.</p></div>
-<div><label for="obCharName">Nombre de tu personaje (opcional)</label><input id="obCharName" maxlength="24" placeholder="Ej.: Pixel, Nova, Capitán XP…"></div>
-<div><label>Fondo de tu avatar</label><div class="pick-grid" id="obColors" role="group" aria-label="Fondo de tu avatar"></div></div>
-<div class="wide"><label>Marco de tu avatar</label><div class="pick-grid" id="obFrames" role="group" aria-label="Marco de tu avatar"></div></div>
-<div class="wide"><label>Banner de tu perfil</label><div class="pick-grid" id="obBanners" role="group" aria-label="Banner de tu perfil"></div></div>
-<div class="wide"><label>Tu mascota acompañante</label><div class="pick-grid" id="obPets" role="group" aria-label="Elige tu mascota acompañante"></div></div>
-<div><label for="obPetName">Nombre de tu mascota (opcional)</label><input id="obPetName" maxlength="20" placeholder="Ej.: Rocky, Luna, Chispa…"></div>
+<p class="empty" style="margin-top:8px;font-size:.88rem">En «Mi cuarto» tienes aún más: ropa, accesorios, colores, aura, escenarios comprables, personajes épicos bloqueados y un cuarto 3D que puedes ordenar.</p></div>
+<div class="full-only"><label for="obCharName">Nombre de tu personaje (opcional)</label><input id="obCharName" maxlength="24" placeholder="Ej.: Pixel, Nova, Capitán XP…"></div>
+<div class="full-only"><label>Fondo de tu avatar</label><div class="pick-grid" id="obColors" role="group" aria-label="Fondo de tu avatar"></div></div>
+<div class="wide full-only"><label>Marco de tu avatar · se desbloquea haciendo tareas</label><div class="pick-grid" id="obFrames" role="group" aria-label="Marco de tu avatar"></div></div>
+<div class="wide full-only"><label>Decoración de tu marco · se desbloquea haciendo tareas</label><div class="pick-grid" id="obFrameDecors" role="group" aria-label="Decoración de tu marco"></div></div>
+<div class="wide full-only"><label>Banner de tu perfil</label><div class="pick-grid" id="obBanners" role="group" aria-label="Banner de tu perfil"></div></div>
+<div class="wide full-only"><label>Tu mascota acompañante · se desbloquea haciendo tareas</label><div class="pick-grid" id="obPets" role="group" aria-label="Elige tu mascota acompañante"></div></div>
+<div class="full-only"><label for="obPetName">Nombre de tu mascota (opcional)</label><input id="obPetName" maxlength="20" placeholder="Ej.: Rocky, Luna, Chispa…"></div>
 </div></div>
 
-<div class="ob-section"><h4>🌈 El estilo de toda tu web</h4><p>Tema de colores, tipo de letra y tamaño. Se aplica a todas las secciones al instante.</p>
+<div class="ob-section full-only"><h4>🌈 El estilo de toda tu web</h4><p>Tema de colores, tipo de letra y tamaño. Se aplica a todas las secciones al instante.</p>
 <div class="ob-grid">
 <div class="wide"><label>Tema de colores</label><div class="pick-grid" id="obThemes" role="group" aria-label="Tema de colores de la web"></div></div>
 <div class="wide"><label>Tipo de letra</label><div class="pick-grid" id="obFonts" role="group" aria-label="Tipo de letra"></div></div>
 <div class="wide"><label>Tamaño de letra</label><div class="pick-grid" id="obFontSizes" role="group" aria-label="Tamaño de letra"></div></div>
 </div></div>
 
-<div class="ob-section"><h4>🎯 Tu estudio a tu manera</h4><p>Tu asignatura favorita destacada, tu meta diaria y los efectos de celebración.</p>
+<div class="ob-section full-only"><h4>🎯 Tu estudio a tu manera</h4><p>Tu asignatura favorita destacada, tu meta diaria y los efectos de celebración.</p>
 <div class="ob-grid">
 <div><label for="obFavorite">⭐ Tu asignatura favorita</label><select id="obFavorite"></select></div>
 <div><label>Meta de estudio diaria</label><div class="pick-grid" id="obGoals" role="group" aria-label="Meta de estudio diaria en minutos"></div>
@@ -1176,13 +1500,16 @@ function seed(){return{
    {id:uid(),q:"¿Qué función tiene la membrana celular?",a:"Controla qué entra y sale de la célula",known:false},
    {id:uid(),q:"¿Cómo se llaman las células sin núcleo?",a:"Procariotas (como las bacterias)",known:false}]}],
  notes:"",classNotes:[],schedule:{Lunes:"",Martes:"",Miércoles:"",Jueves:"",Viernes:""},timetable:defaultTimetable(),
- trophies:{},owned:{},equipped:{theme:"defecto",bg:"defecto",acc:""},
+ trophies:{},owned:{},unlocks:{},equipped:{theme:"defecto",bg:"defecto",acc:""},
  log:{},pomoProfiles:[],pomoProfile:"clasico",daily:{date:todayStr(),tasks:0,pomodoros:0,flashcards:0,claimed:{}}};}
 
 function load(){
  var s=null;try{var raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw);}catch(e){}
  if(!s||!s.tasks||!s.decks)return seed();
+ var hadUnlocks=s.unlocks!==undefined;
  var d=seed();for(var k in d)if(s[k]===undefined)s[k]=d[k];
+ if(!hadUnlocks)s.unlocks=null;
+ else if(!s.unlocks||typeof s.unlocks!=="object")s.unlocks={};
  s.tasks.forEach(function(t){if(!t.type)t.type="tarea";if(!/^\d{2}:\d{2}$/.test(t.time||""))t.time="";if(typeof t.reminded!=="string")t.reminded="";});
  if(!Array.isArray(s.classNotes))s.classNotes=[];
  if(!s.profile||typeof s.profile!=="object"||!String(s.profile.name||"").trim())s.profile=null;
@@ -1197,7 +1524,8 @@ function load(){
    avatar:String(oldP.avatar||"🤖").slice(0,4),
    color:pickP(oldP.color,["defecto","neon","atardecer","bosque","galaxia","oceano","chicle","dorado","carbon"],"defecto"),
    banner:pickP(oldP.banner,["violeta","galaxia","olas","bosque","atardecer","gamer","libros","arcoiris","carbon"],"violeta"),
-   frame:pickP(oldP.frame,["ninguno","dorado","neon","arcoiris","cristal","estrella","cuadrado","fuego"],"ninguno"),
+   frame:pickP(oldP.frame,["ninguno","dorado","neon","arcoiris","cristal","estrella","cuadrado","fuego","diamante","galaxia","leyenda"],"ninguno"),
+   frameDecor:pickP(oldP.frameDecor,["ninguno","estrellas","corazones","rayos","corona","llamas","galaxia","trofeo"],"ninguno"),
    theme:pickP(oldP.theme||(s.equipped&&s.equipped.theme),["defecto","neon","atardecer","bosque","galaxia","oceano","chicle","otono","carbon"],"defecto"),
    font:pickP(oldP.font,["redondeada","moderna","divertida","elegante","mono"],"redondeada"),
    fontSize:pickP(oldP.fontSize,["pequena","normal","grande","muy-grande"],"normal"),
@@ -1208,7 +1536,11 @@ function load(){
   if(s.profile.favoriteSubject&&s.profile.subjects.indexOf(s.profile.favoriteSubject)===-1)
    s.profile.subjects.unshift(s.profile.favoriteSubject);
   if(!s.equipped||typeof s.equipped!=="object")s.equipped={theme:"defecto",bg:"defecto",acc:""};
-  s.equipped.theme=s.profile.theme;}
+  s.equipped.theme=s.profile.theme;
+  /* si ya tenía marco/decoración elegidos antes de bloquearlos, se quedan suyos */
+  if(!s.owned||typeof s.owned!=="object")s.owned={};
+  if(s.profile.frame!=="ninguno")s.owned["frame-"+s.profile.frame]=true;
+  if(s.profile.frameDecor!=="ninguno")s.owned["frame-decor-"+s.profile.frameDecor]=true;}
  normalizeCharacter(s);
  if(s.profile&&s.profile.avatar==="🦉")s.profile.avatar={robot:"🤖",astronauta:"🧑‍🚀",gato:"🐱",dragon:"🐉",heroe:"🦸",alien:"👽",zorro:"🦊",pinguino:"🐧"}[s.character.type]||"🤖";
  if(s.equipped&&s.equipped.acc&&!s.character.accessory)s.character.accessory=s.equipped.acc;
@@ -1359,7 +1691,7 @@ function floatXP(amount){var el=document.createElement("div");el.className="floa
  el.style.left=(42+Math.random()*16)+"vw";el.style.top="32vh";document.body.appendChild(el);
  setTimeout(function(){el.remove();},1450);}
 function markTime(){var h=new Date().getHours();if(h<9)state.earlyBird=true;if(h>=21)state.nightOwl=true;}
-function checkTrophies(){var fresh=[];
+function checkTrophies(){checkUnlocks();var fresh=[];
  TROPHIES.forEach(function(t){if(!state.trophies[t.id]&&t.test()){state.trophies[t.id]=Date.now();fresh.push(t);}});
  fresh.forEach(function(t,i){setTimeout(function(){toast("🏆 ¡Trofeo desbloqueado: "+t.name+"!");confetti(55);},380*(i+1));});
  if(fresh.length)save();return fresh;}
@@ -1453,10 +1785,44 @@ var PROFILE_BANNERS=[
 function bannerOf(v){for(var i=0;i<PROFILE_BANNERS.length;i++)
  if(PROFILE_BANNERS[i].value===v)return PROFILE_BANNERS[i];return PROFILE_BANNERS[0];}
 var PROFILE_FRAMES=[
- {value:"ninguno",name:"Sin marco",emo:"⭕"},{value:"dorado",name:"Dorado con corona",emo:"👑"},
- {value:"neon",name:"Neón",emo:"💠"},{value:"arcoiris",name:"Arcoíris",emo:"🌈"},
- {value:"cristal",name:"Cristal",emo:"💎"},{value:"estrella",name:"Estrella",emo:"⭐"},
- {value:"cuadrado",name:"Cuadrado",emo:"🟪"},{value:"fuego",name:"Fuego",emo:"🔥"}];
+ {value:"ninguno",name:"Sin marco",emo:"⭕"},
+ {value:"cuadrado",name:"Cuadrado",emo:"🟪"},
+ {value:"estrella",name:"Estrella",emo:"⭐",req:{kind:"tasks",n:10}},
+ {value:"dorado",name:"Dorado con corona",emo:"👑",req:{kind:"tasks",n:20}},
+ {value:"neon",name:"Neón",emo:"💠",req:{kind:"tasks",n:35}},
+ {value:"arcoiris",name:"Arcoíris",emo:"🌈",req:{kind:"tasks",n:50}},
+ {value:"cristal",name:"Cristal",emo:"💎",req:{kind:"tasks",n:65}},
+ {value:"fuego",name:"Fuego",emo:"🔥",req:{kind:"tasks",n:80}},
+ {value:"diamante",name:"Diamante",emo:"💠",req:{kind:"tasks",n:100}},
+ {value:"galaxia",name:"Galaxia",emo:"🌌",req:{kind:"tasks",n:125}},
+ {value:"leyenda",name:"Leyenda",emo:"🏆",req:{kind:"tasks",n:150}}];
+var PROFILE_FRAME_DECORS=[
+ {value:"ninguno",name:"Sin decoración",emo:"🚫",badge:""},
+ {value:"estrellas",name:"Estrellas",emo:"✨",badge:"✨",req:{kind:"tasks",n:3}},
+ {value:"corazones",name:"Corazones",emo:"💖",badge:"💖",req:{kind:"tasks",n:8}},
+ {value:"rayos",name:"Rayo",emo:"⚡",badge:"⚡",req:{kind:"tasks",n:15}},
+ {value:"corona",name:"Corona",emo:"👑",badge:"👑",req:{kind:"tasks",n:30}},
+ {value:"llamas",name:"Llamas",emo:"🔥",badge:"🔥",req:{kind:"tasks",n:50}},
+ {value:"galaxia",name:"Galaxia",emo:"🌌",badge:"🌌",req:{kind:"tasks",n:75}},
+ {value:"trofeo",name:"Trofeo",emo:"🏆",badge:"🏆",req:{kind:"tasks",n:100}}];
+function frameDecorOf(v){for(var i=0;i<PROFILE_FRAME_DECORS.length;i++)
+ if(PROFILE_FRAME_DECORS[i].value===v)return PROFILE_FRAME_DECORS[i];return PROFILE_FRAME_DECORS[0];}
+/* requisitos de desbloqueo: tareas, nivel o racha */
+function reqCurrent(req){if(!req)return 0;
+ return req.kind==="tasks"?state.tasksCompleted:req.kind==="level"?levelOf(state.xp):state.streak;}
+function reqMet(req,ownedKey){
+ if(!req)return true;
+ if(ownedKey&&state.owned&&state.owned[ownedKey])return true;
+ return reqCurrent(req)>=req.n;}
+function reqText(req){if(!req)return "";
+ return req.kind==="tasks"?"Completa "+req.n+" tareas":
+  req.kind==="level"?"Alcanza el nivel "+req.n:"Racha de "+req.n+" días";}
+function reqLabel(req){if(!req)return "";
+ return "🔒 "+reqText(req)+" · llevas "+Math.min(reqCurrent(req),req.n)+"/"+req.n;}
+function frameUnlocked(f){return reqMet(f.req,"frame-"+f.value)||
+ (state.profile&&state.profile.frame===f.value);}
+function frameDecorUnlocked(d){return reqMet(d.req,"frame-decor-"+d.value)||
+ (state.profile&&state.profile.frameDecor===d.value);}
 var PROFILE_THEMES=[
  {value:"defecto",name:"Violeta",emo:"🟣",css:"linear-gradient(90deg,#7c3aed,#2563eb)"},
  {value:"neon",name:"Neón",emo:"🟢",css:"linear-gradient(90deg,#047857,#0284c7)"},
@@ -1491,6 +1857,8 @@ function paintAvatar(el,faceId,petId,look,face){
  if(!el)return;
  el.style.background=profileColorCss(p.color||"defecto");
  el.dataset.frame=p.frame||"ninguno";
+ var decorEl=el.querySelector(".frame-decor");
+ if(decorEl)decorEl.textContent=frameDecorOf(p.frameDecor||"ninguno").badge;
  if(faceId&&$(faceId))$(faceId).textContent=face||charEmoji(look&&look.charType);
  if(petId&&$(petId))$(petId).textContent=petEmoji(look&&look.pet);}
 
@@ -1544,6 +1912,7 @@ function renderPanel(){
  $("statTrophies").textContent=Object.keys(state.trophies).length;
  $("shopCoins").textContent=state.coins+" 🪙";
  var dc=$("decorCoins");if(dc)dc.textContent=state.coins+" 🪙";
+ var scCoins=$("sceneCoins");if(scCoins)scCoins.textContent=state.coins+" 🪙";
  applyProfileLook();
  var recent=TROPHIES.filter(function(t){return state.trophies[t.id];})
   .sort(function(a,b){return state.trophies[b.id]-state.trophies[a.id];}).slice(0,4);
@@ -2384,12 +2753,13 @@ function renderShop(){
   var equipped=it.kind==="acc"?charOf().accessory===it.value:state.equipped[it.kind]===it.value;
   var btn=equipped?'<button class="btn mint" disabled>✔ Equipado</button>'
    :owned?'<button class="btn" data-equip="'+it.id+'">Equipar</button>'
-   :'<button class="btn sun" data-buy="'+it.id+'" '+(state.coins<it.cost?"disabled":"")+">Comprar · "+it.cost+" 🪙</button>";
+   :'<button class="btn sun'+(state.coins<it.cost?" cant":"")+'" data-buy="'+it.id+'">🔒 Comprar · '+it.cost+" 🪙</button>";
   return '<div class="shop-item"><div class="emo">'+it.emo+"</div><b>"+esc(it.name)+"</b><p>"+esc(it.desc)+"</p>"+btn+"</div>";}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
   b.addEventListener("click",function(){
    var it=SHOP.filter(function(x){return x.id===b.getAttribute("data-buy");})[0];
-   if(!it||state.coins<it.cost||state.owned[it.id])return;
+   if(!it||state.owned[it.id])return;
+   if(state.coins<it.cost){toast("🪙 Te faltan "+(it.cost-state.coins)+" monedas para "+it.name);return;}
    state.coins-=it.cost;state.owned[it.id]=true;state.shopBuys++;
    state.equipped[it.kind]=it.value;
    if(it.kind==="acc")charOf().accessory=it.value;
@@ -2658,7 +3028,7 @@ $("soloExitBtn").addEventListener("click",function(){
 
 /* ---------- Inicio de sesión sin contraseña y personalización ---------- */
 var obMode="new",obStep=1,obCharType="robot",obColor="defecto",obSubjects=[],obTimetable=null,obDay="Lunes";
-var obBanner="violeta",obFrame="ninguno",obTheme="defecto",obFont="redondeada",obFontSize="normal";
+var obBanner="violeta",obFrame="ninguno",obFrameDecor="ninguno",obTheme="defecto",obFont="redondeada",obFontSize="normal";
 var obPet="ninguna",obFavorite="",obGoal=25,obSound=true,obConfetti=true;
 function obError(msg){$("obError").textContent=msg||"";}
 function obShowStep(n){
@@ -2667,14 +3037,16 @@ function obShowStep(n){
  $("obStep2").style.display=n===2?"block":"none";
  $("obStepChip1").classList.toggle("on",n===1);
  $("obStepChip2").classList.toggle("on",n===2);
- $("obBack").style.display=n===2?"inline-flex":"none";
+ var short=obMode!=="edit";
+ $("obBack").style.display=n===2&&!short?"inline-flex":"none";
  $("obNext").style.display=n===1?"inline-flex":"none";
- $("obFinish").style.display=n===2?"inline-flex":"none";
+ $("obNext").textContent=short?"🚀 ¡Empezar la misión!":"Siguiente: mi horario →";
+ $("obFinish").style.display=n===2&&!short?"inline-flex":"none";
  if(n===2)renderObSchedule();}
 function obDraft(){
  return{name:$("obName").value.trim(),nickname:$("obNickname").value.trim(),
   motto:$("obMotto").value.trim(),course:$("obCourse").value,group:$("obGroup").value.trim(),
-  color:obColor,banner:obBanner,frame:obFrame,theme:obTheme,font:obFont,fontSize:obFontSize,
+  color:obColor,banner:obBanner,frame:obFrame,frameDecor:obFrameDecor,theme:obTheme,font:obFont,fontSize:obFontSize,
   charType:obCharType,pet:obPet,favoriteSubject:obFavorite,dailyGoalMin:obGoal,
   sound:obSound,confetti:obConfetti};}
 function updateObPreview(){
@@ -2683,9 +3055,9 @@ function updateObPreview(){
  $("pvBanner").textContent=banner.pattern;
  paintAvatar($("pvAvatar"),"pvAvatarFace","pvAvatarPet",d,face);
  paintAvatar($("pvCircle"),"pvCircleFace","pvCirclePet",d,face);
- $("obAvatarPreview").textContent=face;
- $("obAvatarPreview").style.background=profileColorCss(d.color);
- $("obAvatarPreview").dataset.frame=d.frame;
+ $("obAvatarFace").textContent=face;
+ $("obAvatarPet").textContent=petEmoji(d.pet);
+ paintAvatar($("obAvatarPreview"),null,null,d,face);
  $("pvName").textContent=(d.nickname||d.name||"Tu nombre")+(d.nickname&&d.name?" · "+d.name:"");
  $("pvMotto").textContent=d.motto?"«"+d.motto+"»":"";
  $("pvCourse").textContent=[d.course,d.group].filter(Boolean).join(" · ")||"Tu curso";
@@ -2708,25 +3080,39 @@ function obPickButtons(boxId,attr,items,current,render){
  var box=$(boxId);if(!box)return;
  box.innerHTML=items.map(function(it){
   var on=it.value===current;
-  return '<button type="button" data-'+attr+'="'+esc(it.value)+'" class="'+(on?"on":"")+(it.cls?" "+it.cls:"")+
-   '" aria-pressed="'+on+'">'+render(it)+"</button>";}).join("");}
-function bindObPick(boxId,attr,fn){
+  return '<button type="button" data-'+attr+'="'+esc(it.value)+'" class="'+(on?"on":"")+
+   (it.locked?" locked":"")+(it.cls?" "+it.cls:"")+
+   '" aria-pressed="'+on+'"'+(it.locked?' aria-label="'+esc(it.name+". Bloqueado. "+(it.reqText||""))+'"':"")+">"+
+   render(it)+(it.locked?'<span class="req">'+esc(it.reqText||"🔒 Bloqueado")+"</span>":"")+"</button>";}).join("");}
+function bindObPick(boxId,attr,fn,guard){
  Array.prototype.forEach.call($(boxId).querySelectorAll("[data-"+attr+"]"),function(b){
-  b.addEventListener("click",function(){fn(b.getAttribute("data-"+attr));renderObPickers();});});}
+  b.addEventListener("click",function(){
+   var v=b.getAttribute("data-"+attr);
+   if(guard&&!guard(v))return;
+   fn(v);renderObPickers();});});}
 function renderObPickers(){
- obPickButtons("obAvatars","ob-char",CHAR_TYPES.map(function(t){
-  return{value:t.id,emo:t.emo,name:t.name};}),obCharType,
-  function(it){return it.emo+" "+esc(it.name);});
+ var charList=obMode==="edit"?CHAR_TYPES:CHAR_TYPES.filter(function(t){return !t.epic;});
+ obPickButtons("obAvatars","ob-char",charList.map(function(t){
+  var locked=!charUnlocked(t);
+  return{value:t.id,emo:t.emo,name:t.name,locked:locked,reqText:locked?reqLabel(t.req):""};}),obCharType,
+  function(it){return (it.locked?"🔒 ":it.emo+" ")+esc(it.name);});
  obPickButtons("obColors","ob-color",PROFILE_COLORS,obColor,
   function(c){return '<span class="swatch" style="background:'+c.css+'"></span>'+esc(c.name);});
- obPickButtons("obFrames","ob-frame",PROFILE_FRAMES,obFrame,
-  function(f){return f.emo+" "+esc(f.name);});
+ obPickButtons("obFrames","ob-frame",PROFILE_FRAMES.map(function(f){
+  var locked=!frameUnlocked(f);
+  return{value:f.value,emo:f.emo,name:f.name,locked:locked,reqText:locked?reqLabel(f.req):""};}),obFrame,
+  function(f){return (f.locked?"🔒 ":f.emo+" ")+esc(f.name);});
+ obPickButtons("obFrameDecors","ob-frame-decor",PROFILE_FRAME_DECORS.map(function(d){
+  var locked=!frameDecorUnlocked(d);
+  return{value:d.value,emo:d.emo,name:d.name,locked:locked,reqText:locked?reqLabel(d.req):""};}),obFrameDecor,
+  function(d){return (d.locked?"🔒 ":d.emo+" ")+esc(d.name);});
  obPickButtons("obBanners","ob-banner",PROFILE_BANNERS.map(function(b){
   return{value:b.value,name:b.name,emo:b.emo,css:b.css,cls:"banner-pick"};}),obBanner,
   function(b){return '<span class="pick-swatch" style="background:'+b.css+'"></span>'+b.emo+" "+esc(b.name);});
  obPickButtons("obPets","ob-pet",PETS.map(function(pt){
-  return{value:pt.id,emo:pt.emo,name:pt.name};}),obPet,
-  function(pt){return pt.emo+" "+esc(pt.name);});
+  var locked=!petUnlocked(pt);
+  return{value:pt.id,emo:pt.emo,name:pt.name,locked:locked,reqText:locked?reqLabel(pt.req):""};}),obPet,
+  function(pt){return (pt.locked?"🔒 ":pt.emo+" ")+esc(pt.name);});
  obPickButtons("obThemes","ob-theme",PROFILE_THEMES.map(function(t){
   return{value:t.value,name:t.name,emo:t.emo,css:t.css,cls:"theme-pick"};}),obTheme,
   function(t){return '<span class="pick-swatch" style="background:'+t.css+'"></span>'+t.emo+" "+esc(t.name);});
@@ -2752,11 +3138,21 @@ function renderObPickers(){
  snd.textContent=obSound?"🔊 Sonido: sí":"🔇 Sonido: no";snd.setAttribute("aria-pressed",String(obSound));
  cnf.textContent=obConfetti?"🎉 Confeti: sí":"🚫 Confeti: no";cnf.setAttribute("aria-pressed",String(obConfetti));
  if(document.activeElement!==$("obGoalCustom"))$("obGoalCustom").value=obGoal;
- bindObPick("obAvatars","ob-char",function(v){obCharType=v;});
+ bindObPick("obAvatars","ob-char",function(v){obCharType=v;},function(v){
+  var t=charType(v);if(charUnlocked(t))return true;
+  toast("🔒 "+t.name+" es épico: "+reqLabel(t.req));return false;});
  bindObPick("obColors","ob-color",function(v){obColor=v;});
- bindObPick("obFrames","ob-frame",function(v){obFrame=v;});
+ bindObPick("obFrames","ob-frame",function(v){obFrame=v;},function(v){
+  var f=PROFILE_FRAMES.filter(function(x){return x.value===v;})[0];
+  if(!f||frameUnlocked(f))return true;
+  toast("🔒 Marco "+f.name+": "+reqLabel(f.req));return false;});
+ bindObPick("obFrameDecors","ob-frame-decor",function(v){obFrameDecor=v;},function(v){
+  var d=frameDecorOf(v);if(frameDecorUnlocked(d))return true;
+  toast("🔒 Decoración "+d.name+": "+reqLabel(d.req));return false;});
  bindObPick("obBanners","ob-banner",function(v){obBanner=v;});
- bindObPick("obPets","ob-pet",function(v){obPet=v;});
+ bindObPick("obPets","ob-pet",function(v){obPet=v;},function(v){
+  var pt=petOf(v);if(petUnlocked(pt))return true;
+  toast("🔒 Mascota "+pt.name+": "+reqLabel(pt.req));return false;});
  bindObPick("obThemes","ob-theme",function(v){obTheme=v;});
  bindObPick("obFonts","ob-font",function(v){obFont=v;});
  bindObPick("obFontSizes","ob-font-size",function(v){obFontSize=v;});
@@ -2871,8 +3267,13 @@ function openOnboarding(mode){
  obMode=mode||(state.profile?"edit":"new");
  var prof=(obMode==="edit"&&state.profile)?state.profile:null;
  var base=prof||state.profile||{};
+ var shortLogin=obMode!=="edit";
+ document.querySelector(".onboard-card").classList.toggle("short",shortLogin);
  $("onboardTitle").textContent=obMode==="change"?"¿Quién entra ahora? 👋":
   prof?("Personaliza tu perfil, "+(prof.nickname||prof.name)+" 🎨"):"¿Cómo te llamas? 👋";
+ $("onboardSub").textContent=shortLogin?
+  "Inicio rápido sin contraseña: solo tu nombre y tu personaje básico. El resto lo personalizas después.":
+  "Tu perfil completo: identidad, avatar, marco, mascota, estilo, estudio y horario. Se guarda en este navegador.";
  $("obName").value=prof?prof.name:"";
  $("obNickname").value=prof?(prof.nickname||""):"";
  $("obMotto").value=prof?(prof.motto||""):"";
@@ -2880,11 +3281,13 @@ function openOnboarding(mode){
  if($("obCourse").value!==((prof&&prof.course)||"3.º de ESO"))$("obCourse").value="Otro";
  $("obGroup").value=prof?(prof.group||""):"";
  obCharType=charOf().type;
+ if(shortLogin&&charType(obCharType).epic)obCharType="robot";
  $("obCharName").value=charOf().name||"";
  $("obPetName").value=charOf().petName||"";
  obColor=base.color||"defecto";
  obBanner=base.banner||"violeta";
  obFrame=base.frame||"ninguno";
+ obFrameDecor=base.frameDecor||"ninguno";
  obTheme=base.theme||state.equipped.theme||"defecto";
  obFont=base.font||"redondeada";
  obFontSize=base.fontSize||"normal";
@@ -2931,7 +3334,7 @@ function finishOnboarding(){
  state.profile={name:name,nickname:$("obNickname").value.trim().slice(0,24),
   motto:$("obMotto").value.trim().slice(0,70),
   course:$("obCourse").value,group:$("obGroup").value.trim(),
-  avatar:charEmoji(obCharType),color:obColor,banner:obBanner,frame:obFrame,
+  avatar:charEmoji(obCharType),color:obColor,banner:obBanner,frame:obFrame,frameDecor:obFrameDecor,
   theme:obTheme,font:obFont,fontSize:obFontSize,
   favoriteSubject:obFavorite,dailyGoalMin:Math.max(5,Math.min(240,Math.round(obGoal)||25)),
   sound:obSound,confetti:obConfetti,subjects:subjects};
@@ -2944,12 +3347,15 @@ function finishOnboarding(){
  save();closeOnboarding();renderAll();confetti(70);
  if(obSound)fanfareSound();
  var hello=state.profile.nickname||name;
- $("mascotSpeech").textContent="¡Hola, "+hello+"! Tu perfil, tu estilo y tu horario ya están guardados. ¿Empezamos? 🎯";
+ $("mascotSpeech").textContent=obMode==="edit"?
+  "¡Hola, "+hello+"! Tu perfil, tu estilo y tu horario ya están guardados. ¿Empezamos? 🎯":
+  "¡Hola, "+hello+"! Ya estás dentro. Personaliza tu perfil y tu cuarto cuando quieras, y desbloquea mascotas y personajes épicos haciendo tareas 🔓";
  toast("🎨 ¡Hola, "+hello+"! Perfil guardado sin contraseña");
  if(obMode!=="edit")goTo("inicio");}
 $("onboardForm").addEventListener("submit",function(e){
  e.preventDefault();
- if(obStep===1){if(obValidName())obShowStep(2);}
+ if(obMode!=="edit"){finishOnboarding();}
+ else if(obStep===1){if(obValidName())obShowStep(2);}
  else finishOnboarding();});
 $("obBack").addEventListener("click",function(){obShowStep(1);});
 $("obCancel").addEventListener("click",function(){
@@ -3208,18 +3614,29 @@ dz.addEventListener("drop",function(e){if(e.dataTransfer.files.length)handleFile
 function defaultCharacter(){return{type:"robot",name:"",color:"#7c3aed",accent:"#22d3ee",
  outfit:"sudadera",outfitColor:"#2563eb",accessory:"",aura:"estrellas",scene:"gamer",
  pet:"ninguna",petName:"",
- upgrades:{personaje:0,escenario:0,escritorio:0,trofeos:0},decor:{},decorPlaced:{}};}
+ upgrades:{personaje:0,escenario:0,escritorio:0,trofeos:0},decor:{},decorPlaced:{},
+ roomLayout:{escritorio:"derecha",estanteria:"derecha",personaje:"izquierda",mascota:"centro"},
+ decorPos:{},
+ roomStyle:{wall:"escenario",wallpaper:"escenario",floor:"escenario",rug:"escenario",
+  lights:"colores",poster:"escenario",window:"escenario"}};}
 function normalizeCharacter(s){
  var d=defaultCharacter(),c=(s.character&&typeof s.character==="object")?s.character:{};
- var types=["robot","astronauta","gato","dragon","heroe","alien","zorro","pinguino"];
+ var types=["robot","astronauta","gato","dragon","heroe","alien","zorro","pinguino","unicornio","fenix","caballero","titan","cosmico","rey"];
  var outfits=["sudadera","chaqueta","rayas","traje","armadura","pijama","deporte","mago","pirata","espacial"];
  var auras=["ninguno","estrellas","rayos","circulos","corazones","arcoiris","notas","relampagos","nieve","llamas","planetas"];
  var pets=["ninguna","gato","perro","conejo","tortuga","buho","dragoncito","robotito","pinguino","zorro"];
- var scenes=["gamer","biblioteca","nave","playa","castillo"];
+ var scenes=["gamer","biblioteca","nave","playa","castillo","bosque","neon","invierno"];
  function pick(v,list,fb){return list.indexOf(v)>-1?v:fb;}
  function col(v,fb){return validHex(v)?String(v).toLowerCase():fb;}
  var up=(c.upgrades&&typeof c.upgrades==="object")?c.upgrades:{};
  function lvl(v){v=Math.floor(+v||0);return Math.max(0,Math.min(10,v));}
+ var layout=(c.roomLayout&&typeof c.roomLayout==="object")?c.roomLayout:{};
+ var style=(c.roomStyle&&typeof c.roomStyle==="object")?c.roomStyle:{};
+ var decorPosIn=(c.decorPos&&typeof c.decorPos==="object")?c.decorPos:{};
+ var decorPos={};
+ ["planta","lampara","poster","alfombra","mascota","reloj"].forEach(function(id){
+  decorPos[id]=pick(decorPosIn[id],["izquierda","centro","derecha"],"centro");});
+ function styleColor(v){return v==="escenario"||validHex(v)?String(v).toLowerCase():"escenario";}
  s.character={type:pick(c.type,types,d.type),
   name:String(c.name||"").trim().slice(0,24),
   color:col(c.color,d.color),accent:col(c.accent,d.accent),
@@ -3230,7 +3647,23 @@ function normalizeCharacter(s){
   upgrades:{personaje:lvl(up.personaje),escenario:lvl(up.escenario),
    escritorio:lvl(up.escritorio),trofeos:lvl(up.trofeos)},
   decor:(c.decor&&typeof c.decor==="object")?c.decor:{},
-  decorPlaced:(c.decorPlaced&&typeof c.decorPlaced==="object")?c.decorPlaced:{}};}
+  decorPlaced:(c.decorPlaced&&typeof c.decorPlaced==="object")?c.decorPlaced:{},
+  roomLayout:{escritorio:pick(layout.escritorio,["izquierda","centro","derecha"],"derecha"),
+   estanteria:pick(layout.estanteria,["izquierda","centro","derecha"],"derecha"),
+   personaje:pick(layout.personaje,["izquierda","centro","derecha"],"izquierda"),
+   mascota:pick(layout.mascota,["izquierda","centro","derecha"],"centro")},
+  decorPos:decorPos,
+  roomStyle:{wall:styleColor(style.wall),
+   wallpaper:pick(style.wallpaper,["escenario","liso","rayas","puntos","estrellas"],"escenario"),
+   floor:styleColor(style.floor),
+   rug:pick(style.rug,["escenario","violeta","rosa","azul","verde","dorada","ninguna"],"escenario"),
+   lights:pick(style.lights,["colores","doradas","neon","estrellas","apagadas"],"colores"),
+   poster:pick(style.poster,["escenario","metas","cohete","libros","musica","deporte","ninguno"],"escenario"),
+   window:pick(style.window,["escenario","ciudad","luna","sol","planeta","lluvia","nieve","ninguna"],"escenario")}};
+ /* Si ya tenía elegido un escenario de pago antes de que se bloquearan, se queda suyo. */
+ if(!s.owned||typeof s.owned!=="object")s.owned={};
+ if(s.character.scene!=="gamer")s.owned["scene-"+s.character.scene]=true;
+ if(s.character.pet&&s.character.pet!=="ninguna")s.owned["pet-"+s.character.pet]=true;}
 var CHAR_TYPES=[
  {id:"robot",emo:"🤖",name:"Robot"},
  {id:"astronauta",emo:"🧑‍🚀",name:"Astronauta"},
@@ -3239,7 +3672,14 @@ var CHAR_TYPES=[
  {id:"heroe",emo:"🦸",name:"Héroe"},
  {id:"alien",emo:"👽",name:"Alien"},
  {id:"zorro",emo:"🦊",name:"Zorro"},
- {id:"pinguino",emo:"🐧",name:"Pingüino"}];
+ {id:"pinguino",emo:"🐧",name:"Pingüino"},
+ {id:"unicornio",emo:"🦄",name:"Unicornio mágico",epic:true,req:{kind:"tasks",n:50}},
+ {id:"fenix",emo:"🦅",name:"Fénix de fuego",epic:true,req:{kind:"streak",n:14}},
+ {id:"caballero",emo:"⚔️",name:"Caballero legendario",epic:true,req:{kind:"level",n:10}},
+ {id:"titan",emo:"👑",name:"Robot titán",epic:true,req:{kind:"tasks",n:100}},
+ {id:"cosmico",emo:"🌌",name:"Dragón cósmico",epic:true,req:{kind:"level",n:15}},
+ {id:"rey",emo:"🦁",name:"Rey leyenda",epic:true,req:{kind:"streak",n:30}}];
+function charUnlocked(t){return reqMet(t.req,"char-"+t.id)||charOf().type===t.id;}
 var OUTFITS=[
  {id:"sudadera",emo:"🧥",name:"Sudadera"},
  {id:"chaqueta",emo:"🥋",name:"Chaqueta"},
@@ -3279,24 +3719,47 @@ var PETS=[
  {id:"ninguna",emo:"🚫",name:"Sin mascota"},
  {id:"gato",emo:"🐱",name:"Gatito"},
  {id:"perro",emo:"🐶",name:"Perrito"},
- {id:"conejo",emo:"🐰",name:"Conejito"},
- {id:"tortuga",emo:"🐢",name:"Tortuga"},
- {id:"buho",emo:"🦉",name:"Búho"},
- {id:"dragoncito",emo:"🐲",name:"Dragoncito"},
- {id:"robotito",emo:"🤖",name:"Robotito"},
- {id:"pinguino",emo:"🐧",name:"Pingüino"},
- {id:"zorro",emo:"🦊",name:"Zorrito"}];
+ {id:"conejo",emo:"🐰",name:"Conejito",req:{kind:"tasks",n:5}},
+ {id:"tortuga",emo:"🐢",name:"Tortuga",req:{kind:"tasks",n:10}},
+ {id:"buho",emo:"🦉",name:"Búho",req:{kind:"tasks",n:15}},
+ {id:"zorro",emo:"🦊",name:"Zorrito",req:{kind:"tasks",n:25}},
+ {id:"pinguino",emo:"🐧",name:"Pingüino",req:{kind:"tasks",n:40}},
+ {id:"dragoncito",emo:"🐲",name:"Dragoncito",req:{kind:"tasks",n:60}},
+ {id:"robotito",emo:"🤖",name:"Robotito",req:{kind:"tasks",n:80}}];
+function petUnlocked(pt){return reqMet(pt.req,"pet-"+pt.id)||charOf().pet===pt.id;}
+function allUnlockables(){
+ var out=[];
+ CHAR_TYPES.forEach(function(t){if(t.req)out.push({key:"char-"+t.id,label:t.emo+" Personaje épico desbloqueado: "+t.name,req:t.req});});
+ PETS.forEach(function(pt){if(pt.req)out.push({key:"pet-"+pt.id,label:pt.emo+" Mascota desbloqueada: "+pt.name,req:pt.req});});
+ PROFILE_FRAMES.forEach(function(f){if(f.req)out.push({key:"frame-"+f.value,label:f.emo+" Marco desbloqueado: "+f.name,req:f.req});});
+ PROFILE_FRAME_DECORS.forEach(function(d){if(d.req)out.push({key:"frame-decor-"+d.value,label:d.emo+" Decoración del marco desbloqueada: "+d.name,req:d.req});});
+ return out;}
+function initUnlocksSeen(){
+ if(state.unlocks!==null)return;
+ state.unlocks={};
+ allUnlockables().forEach(function(u){if(reqMet(u.req,u.key))state.unlocks[u.key]=true;});
+ save();}
+function checkUnlocks(){
+ if(!state.unlocks)return;
+ var fresh=[];
+ allUnlockables().forEach(function(u){
+  if(reqMet(u.req,u.key)&&!state.unlocks[u.key]){state.unlocks[u.key]=true;fresh.push(u);}});
+ if(fresh.length){save();confetti(90);
+  toast("🔓 "+fresh[0].label+(fresh.length>1?" ¡Y "+(fresh.length-1)+" desbloqueo(s) más!":"")+" Elígelo en tu perfil o en Mi cuarto.");}}
 function petOf(id){id=id||charOf().pet;
  for(var i=0;i<PETS.length;i++)if(PETS[i].id===id)return PETS[i];
  return PETS[0];}
 function petEmoji(id){var p=petOf(id);return p.id==="ninguna"?"":p.emo;}
 function petDisplayName(){var c=charOf();return c.petName||petOf().name;}
 var SCENES=[
- {id:"gamer",emo:"🎮",name:"Cuarto gamer RGB",window:"🌃",poster:"🎮",posterText:"¡A por el nivel!",title:"🎮 Cuarto gamer RGB"},
- {id:"biblioteca",emo:"📚",name:"Biblioteca mágica",window:"🌙",poster:"🔮",posterText:"Magia y libros",title:"📚 Biblioteca mágica"},
- {id:"nave",emo:"🚀",name:"Nave espacial",window:"🪐",poster:"🚀",posterText:"Misión: aprobar",title:"🚀 Nave espacial"},
- {id:"playa",emo:"🏖️",name:"Playa",window:"🌅",poster:"🏄",posterText:"Olas de XP",title:"🏖️ Playa"},
- {id:"castillo",emo:"🏰",name:"Castillo",window:"🌕",poster:"⚔️",posterText:"Reino del estudio",title:"🏰 Castillo"}];
+ {id:"gamer",emo:"🎮",name:"Cuarto gamer RGB",desc:"Tu cuarto de siempre, con luces RGB",cost:0,window:"🌃",poster:"🎮",posterText:"¡A por el nivel!",title:"🎮 Cuarto gamer RGB"},
+ {id:"biblioteca",emo:"📚",name:"Biblioteca mágica",desc:"Libros, magia y luz cálida",cost:120,window:"🌙",poster:"🔮",posterText:"Magia y libros",title:"📚 Biblioteca mágica"},
+ {id:"nave",emo:"🚀",name:"Nave espacial",desc:"Estudia entre estrellas y planetas",cost:180,window:"🪐",poster:"🚀",posterText:"Misión: aprobar",title:"🚀 Nave espacial"},
+ {id:"playa",emo:"🏖️",name:"Playa",desc:"Sol, arena y olas de XP",cost:150,window:"🌅",poster:"🏄",posterText:"Olas de XP",title:"🏖️ Playa"},
+ {id:"castillo",emo:"🏰",name:"Castillo",desc:"El reino del estudio te espera",cost:220,window:"🌕",poster:"⚔️",posterText:"Reino del estudio",title:"🏰 Castillo"},
+ {id:"bosque",emo:"🌲",name:"Bosque encantado",desc:"Verde tranquilo para concentrarte",cost:160,window:"🦉",poster:"🍄",posterText:"Respira y estudia",title:"🌲 Bosque encantado"},
+ {id:"neon",emo:"🌃",name:"Ciudad neón",desc:"Luces de ciudad y estilo gamer total",cost:200,window:"🌆",poster:"🕹️",posterText:"Modo neón ON",title:"🌃 Ciudad neón"},
+ {id:"invierno",emo:"❄️",name:"Cabaña de invierno",desc:"Nieve fuera, manta y estudio dentro",cost:140,window:"☃️",poster:"⛷️",posterText:"Calentito y a estudiar",title:"❄️ Cabaña de invierno"}];
 var DECOR=[
  {id:"planta",emo:"🪴",name:"Planta",desc:"Un toque verde junto a tu personaje",cost:35,pos:"pos-planta"},
  {id:"lampara",emo:"💡",name:"Lámpara brillante",desc:"Luz cálida para estudiar de noche",cost:55,pos:"pos-lampara"},
@@ -3304,6 +3767,46 @@ var DECOR=[
  {id:"alfombra",emo:"🧸",name:"Peluche",desc:"Tu peluche de la suerte en el suelo",cost:40,pos:"pos-alfombra"},
  {id:"mascota",emo:"🐈",name:"Gatito",desc:"Un gatito que te acompaña",cost:90,pos:"pos-mascota"},
  {id:"reloj",emo:"🕰️",name:"Reloj de pared",desc:"Para no llegar tarde a clase",cost:60,pos:"pos-reloj"}];
+var ROOM_ZONES=[["izquierda","⬅ Izquierda"],["centro","⬍ Centro"],["derecha","Derecha ➡"]];
+var ROOM_LAYOUT_ITEMS=[
+ {id:"escritorio",emo:"🖥️",name:"Escritorio",desc:"Con tu monitor y tus trofeos"},
+ {id:"estanteria",emo:"🏆",name:"Estantería",desc:"Donde lucen tus trofeos"},
+ {id:"personaje",emo:"🧑",name:"Personaje",desc:"Tu compañero de estudio"},
+ {id:"mascota",emo:"🐾",name:"Mascota",desc:"Tu mascota acompañante"}];
+var ROOM_STYLE_GROUPS=[
+ {id:"wall",emo:"🧱",name:"Color de la pared",custom:true,options:[
+  ["escenario","Del escenario",""],["#2e1065","Violeta","#2e1065"],["#1d4ed8","Azul","#1d4ed8"],
+  ["#9d174d","Rosa","#9d174d"],["#166534","Verde","#166534"],["#9a3412","Naranja","#9a3412"],
+  ["#334155","Gris","#334155"],["#111827","Negro","#111827"]]},
+ {id:"wallpaper",emo:"🖼️",name:"Papel de pared",options:[
+  ["escenario","Del escenario"],["liso","Liso"],["rayas","Rayas"],["puntos","Puntos"],["estrellas","Estrellas"]]},
+ {id:"floor",emo:"🪵",name:"Color del suelo",custom:true,options:[
+  ["escenario","Del escenario",""],["#78350f","Madera","#78350f"],["#312e81","Violeta","#312e81"],
+  ["#0f766e","Verde azulado","#0f766e"],["#9a3412","Terracota","#9a3412"],["#475569","Gris","#475569"],
+  ["#111827","Negro","#111827"]]},
+ {id:"rug",emo:"🧶",name:"Alfombra",options:[
+  ["escenario","Del escenario"],["violeta","Violeta"],["rosa","Rosa"],["azul","Azul"],
+  ["verde","Verde"],["dorada","Dorada"],["ninguna","Sin alfombra"]]},
+ {id:"lights",emo:"💡",name:"Luces del techo",options:[
+  ["colores","De colores"],["doradas","Doradas"],["neon","Neón"],["estrellas","Estrellas"],["apagadas","Apagadas"]]},
+ {id:"poster",emo:"📌",name:"Póster de la pared",options:[
+  ["escenario","Del escenario"],["metas","🎯 Metas"],["cohete","🚀 Cohete"],["libros","📚 Libros"],
+  ["musica","🎵 Música"],["deporte","⚽ Deporte"],["ninguno","Sin póster"]]},
+ {id:"window",emo:"🪟",name:"Vista de la ventana",options:[
+  ["escenario","Del escenario"],["ciudad","🌃 Ciudad"],["luna","🌙 Luna"],["sol","🌅 Atardecer"],
+  ["planeta","🪐 Planeta"],["lluvia","🌧️ Lluvia"],["nieve","❄️ Nieve"],["ninguna","Sin ventana"]]}];
+function sceneOwned(sc){sc=typeof sc==="string"?sceneOf(sc):sc;
+ return !sc.cost||!!state.owned["scene-"+sc.id]||charOf().scene===sc.id;}
+function roomLayoutOf(){var c=charOf();
+ if(!c.roomLayout)c.roomLayout=defaultCharacter().roomLayout;return c.roomLayout;}
+function roomStyleOf(){var c=charOf();
+ if(!c.roomStyle)c.roomStyle=defaultCharacter().roomStyle;return c.roomStyle;}
+function decorZoneOf(id){var c=charOf();if(!c.decorPos)c.decorPos={};
+ return c.decorPos[id]||"centro";}
+function moveHandleHTML(kind,label,decorId){
+ return '<button type="button" class="move-handle" data-move-handle="'+kind+'"'+
+  (decorId?' data-move-decor="'+decorId+'"':"")+
+  ' aria-label="Mover '+esc(label)+' de sitio. Arrastra o usa las flechas izquierda y derecha" title="Arrastra para mover '+esc(label)+'">↔</button>';}
 var UPGRADES=[
  {id:"personaje",emo:"✨",name:"Mi personaje",desc:"Más brillo, aura y presencia para tu personaje.",
   effect:function(l){return l>=5?"Aura legendaria con destellos dorados":l>=3?"Aura brillante con más destellos":l>=1?"Destellos alrededor de tu personaje":"Tu personaje brilla más";}},
@@ -3505,6 +4008,98 @@ function characterSVG(over){
   '<path d="M56 30 Q80 16 104 30" fill="none" stroke="'+acc+'" stroke-width="6" stroke-linecap="round"/>'+
   outfitSVG(c,52,104,56,38)+
   '<ellipse cx="58" cy="150" rx="16" ry="7" fill="#f59e0b"/><ellipse cx="102" cy="150" rx="16" ry="7" fill="#f59e0b"/>';
+ }else if(c.type==="unicornio"){
+  body='<path d="M42 30 Q18 52 28 96 Q40 70 50 58Z" fill="#f472b6"/>'+
+  '<path d="M52 24 Q34 48 40 84 Q50 58 58 46Z" fill="#38bdf8"/>'+
+  '<polygon points="80,2 70,34 90,34" fill="#facc15" stroke="#d97706" stroke-width="3"/>'+
+  '<polygon points="48,42 40,16 64,30" fill="#ffffff"/><polygon points="112,42 120,16 96,30" fill="#ffffff"/>'+
+  '<ellipse cx="80" cy="64" rx="38" ry="40" fill="#ffffff"/>'+
+  '<ellipse cx="80" cy="84" rx="24" ry="17" fill="#fce7f3"/>'+
+  '<circle cx="71" cy="82" r="3.4" fill="#db2777"/><circle cx="89" cy="82" r="3.4" fill="#db2777"/>'+
+  '<path d="M66 92 Q80 100 94 92" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="62" cy="58" r="7" fill="#1f2937"/><circle cx="98" cy="58" r="7" fill="#1f2937"/>'+
+  '<circle cx="64.5" cy="55.5" r="2.4" fill="#fff"/><circle cx="100.5" cy="55.5" r="2.4" fill="#fff"/>'+
+  '<path d="M52 50 l-7-5 M108 50 l7-5" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="50" cy="74" r="6" fill="#f9a8d4"/><circle cx="110" cy="74" r="6" fill="#f9a8d4"/>'+
+  '<text x="80" y="42" font-size="17" text-anchor="middle">⭐</text>'+
+  outfitSVG(c,48,102,64,42)+
+  '<ellipse cx="62" cy="150" rx="13" ry="7" fill="#f9a8d4"/><ellipse cx="98" cy="150" rx="13" ry="7" fill="#f9a8d4"/>';
+ }else if(c.type==="fenix"){
+  body='<path d="M48 88 Q4 70 10 28 Q38 44 54 68Z" fill="#dc2626"/>'+
+  '<path d="M112 88 Q156 70 150 28 Q122 44 106 68Z" fill="#dc2626"/>'+
+  '<path d="M52 96 Q22 88 18 58 Q42 70 56 84Z" fill="#f97316"/>'+
+  '<path d="M108 96 Q138 88 142 58 Q118 70 104 84Z" fill="#f97316"/>'+
+  '<path d="M62 132 Q54 154 42 158 Q58 146 66 138Z" fill="#f59e0b"/>'+
+  '<path d="M80 136 Q80 158 70 162 Q84 152 88 140Z" fill="#dc2626"/>'+
+  '<path d="M98 132 Q106 154 118 158 Q102 146 94 138Z" fill="#f59e0b"/>'+
+  '<ellipse cx="80" cy="88" rx="34" ry="42" fill="'+col+'"/>'+
+  '<ellipse cx="80" cy="98" rx="20" ry="28" fill="#fef3c7"/>'+
+  '<path d="M58 34 Q50 12 34 8 Q52 24 56 40Z" fill="#f97316"/>'+
+  '<path d="M80 28 Q80 4 66 0 Q84 14 86 30Z" fill="#dc2626"/>'+
+  '<path d="M102 34 Q110 12 126 8 Q108 24 104 40Z" fill="#f59e0b"/>'+
+  '<circle cx="80" cy="52" r="30" fill="'+col+'"/>'+
+  '<circle cx="67" cy="48" r="6" fill="#111827"/><circle cx="93" cy="48" r="6" fill="#111827"/>'+
+  '<circle cx="69" cy="46" r="2" fill="#fff"/><circle cx="95" cy="46" r="2" fill="#fff"/>'+
+  '<polygon points="68,58 92,58 80,76" fill="#f59e0b"/>'+
+  '<text x="80" y="104" font-size="20" text-anchor="middle">🔥</text>'+
+  '<path d="M64 146 h-8 M96 146 h8" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>';
+ }else if(c.type==="caballero"){
+  body='<path d="M80 6 Q104 16 100 38 Q88 24 80 24 Q72 24 60 38 Q56 16 80 6Z" fill="#dc2626"/>'+
+  '<path d="M44 96 Q14 112 22 150 L54 142 Q44 116 50 100Z" fill="'+acc+'"/>'+
+  '<rect x="42" y="28" width="76" height="72" rx="24" fill="#cbd5e1" stroke="#64748b" stroke-width="5"/>'+
+  '<rect x="54" y="52" width="52" height="13" rx="6" fill="#111827"/>'+
+  '<circle cx="67" cy="58" r="4" fill="#38bdf8"/><circle cx="93" cy="58" r="4" fill="#38bdf8"/>'+
+  '<path d="M62 78 h36 M68 78 v12 M80 78 v14 M92 78 v12" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M42 112 Q24 124 32 140" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>'+
+  '<path d="M118 104 L142 62" stroke="#e5e7eb" stroke-width="8" stroke-linecap="round"/>'+
+  '<path d="M132 76 L148 92" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>'+
+  outfitSVG(c,46,100,68,46)+
+  '<path d="M80 104 L104 112 V132 Q104 148 80 154 Q56 148 56 132 V112Z" fill="#1d4ed8" stroke="#facc15" stroke-width="4"/>'+
+  '<text x="80" y="136" font-size="21" text-anchor="middle">⭐</text>';
+ }else if(c.type==="titan"){
+  body='<polygon points="52,30 42,6 66,20" fill="#facc15"/><polygon points="80,24 80,0 94,20" fill="#facc15"/><polygon points="108,30 118,6 94,20" fill="#facc15"/>'+
+  '<rect x="16" y="82" width="30" height="34" rx="12" fill="'+acc+'"/><rect x="114" y="82" width="30" height="34" rx="12" fill="'+acc+'"/>'+
+  '<rect x="34" y="28" width="92" height="72" rx="22" fill="'+col+'" stroke="#facc15" stroke-width="5"/>'+
+  '<rect x="46" y="44" width="68" height="40" rx="15" fill="#111827"/>'+
+  '<path d="M56 58 h18 M86 58 h18" stroke="'+acc+'" stroke-width="7" stroke-linecap="round"/>'+
+  '<path d="M62 76 Q80 86 98 76" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M34 112 Q12 126 20 146" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>'+
+  '<path d="M126 112 Q148 126 140 146" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>'+
+  outfitSVG(c,42,100,76,48)+
+  '<circle cx="80" cy="122" r="15" fill="#facc15" stroke="#ffffff" stroke-width="4"/>'+
+  '<text x="80" y="129" font-size="17" text-anchor="middle">👑</text>'+
+  '<rect x="52" y="148" width="20" height="10" rx="4" fill="#111827"/><rect x="88" y="148" width="20" height="10" rx="4" fill="#111827"/>';
+ }else if(c.type==="cosmico"){
+  body='<path d="M44 92 Q4 70 14 30 Q42 50 54 72Z" fill="#312e81"/>'+
+  '<path d="M116 92 Q156 70 146 30 Q118 50 106 72Z" fill="#312e81"/>'+
+  '<text x="30" y="58" font-size="16" text-anchor="middle">⭐</text><text x="130" y="58" font-size="16" text-anchor="middle">✨</text>'+
+  '<polygon points="54,34 42,8 68,22" fill="#c4b5fd"/><polygon points="106,34 118,8 92,22" fill="#c4b5fd"/>'+
+  '<ellipse cx="80" cy="62" rx="39" ry="37" fill="'+col+'"/>'+
+  '<ellipse cx="80" cy="79" rx="23" ry="16" fill="#e0e7ff"/>'+
+  '<circle cx="71" cy="75" r="3.4" fill="#312e81"/><circle cx="89" cy="75" r="3.4" fill="#312e81"/>'+
+  '<path d="M64 87 Q80 96 96 87" fill="none" stroke="#312e81" stroke-width="4" stroke-linecap="round"/>'+
+  '<ellipse cx="61" cy="54" rx="10" ry="13" fill="#111827"/><ellipse cx="99" cy="54" rx="10" ry="13" fill="#111827"/>'+
+  '<circle cx="58" cy="49" r="3.4" fill="#fff"/><circle cx="96" cy="49" r="3.4" fill="#fff"/>'+
+  '<text x="80" y="34" font-size="18" text-anchor="middle">🪐</text>'+
+  outfitSVG(c,48,98,64,46)+
+  '<text x="80" y="130" font-size="22" text-anchor="middle">🌌</text>'+
+  '<ellipse cx="60" cy="150" rx="14" ry="7" fill="'+col+'"/><ellipse cx="100" cy="150" rx="14" ry="7" fill="'+col+'"/>';
+ }else if(c.type==="rey"){
+  body='<path d="M46 92 Q10 116 20 154 L58 144 Q46 116 52 98Z" fill="#7f1d1d"/>'+
+  '<path d="M114 92 Q150 116 140 154 L102 144 Q114 116 108 98Z" fill="#7f1d1d"/>'+
+  '<circle cx="80" cy="64" r="42" fill="#d97706"/>'+
+  '<circle cx="80" cy="64" r="31" fill="#fcd9b8"/>'+
+  '<polygon points="54,38 50,12 68,28 80,8 92,28 110,12 106,38" fill="#facc15" stroke="#b45309" stroke-width="3"/>'+
+  '<circle cx="80" cy="29" r="5" fill="#dc2626"/>'+
+  '<circle cx="67" cy="60" r="5.5" fill="#111827"/><circle cx="93" cy="60" r="5.5" fill="#111827"/>'+
+  '<ellipse cx="80" cy="76" rx="13" ry="9" fill="#fef3c7"/>'+
+  '<polygon points="74,72 86,72 80,79" fill="#92400e"/>'+
+  '<path d="M80 79 Q72 87 64 82 M80 79 Q88 87 96 82" fill="none" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>'+
+  '<path d="M44 112 Q26 124 34 140" fill="none" stroke="#d97706" stroke-width="13" stroke-linecap="round"/>'+
+  '<path d="M116 112 Q134 124 126 140" fill="none" stroke="#d97706" stroke-width="13" stroke-linecap="round"/>'+
+  outfitSVG(c,46,102,68,44)+
+  '<text x="80" y="132" font-size="22" text-anchor="middle">👑</text>'+
+  '<ellipse cx="60" cy="150" rx="14" ry="7" fill="#92400e"/><ellipse cx="100" cy="150" rx="14" ry="7" fill="#92400e"/>';
  }else{ /* alien */
   body='<path d="M62 30 Q48 10 36 12 M98 30 Q112 10 124 12" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/>'+
   '<circle cx="34" cy="12" r="7" fill="'+acc+'"/><circle cx="126" cy="12" r="7" fill="'+acc+'"/>'+
@@ -3542,12 +4137,90 @@ function trophyObjHTML(t,locked){
  return '<button type="button" class="trophy-obj'+(locked?" locked":"")+(sel?" sel":"")+'" data-room-trophy="'+t.id+'" '+
   'aria-label="'+esc((locked?"Trofeo bloqueado: ":"Trofeo conseguido: ")+t.name+". "+t.desc)+'" title="'+esc(t.name+" · "+t.desc)+'">'+
   '<span class="medal">'+(locked?"?":t.icon)+"</span><small>"+esc(t.name)+"</small></button>";}
+function applyRoomStyle(room){
+ var st=roomStyleOf();
+ ["--wall1","--wall2","--floor1","--floor2"].forEach(function(v){room.style.removeProperty(v);});
+ if(validHex(st.wall)){room.style.setProperty("--wall1",st.wall);
+  room.style.setProperty("--wall2","color-mix(in srgb,"+st.wall+" 52%,#000)");}
+ if(validHex(st.floor)){room.style.setProperty("--floor1",st.floor);
+  room.style.setProperty("--floor2","color-mix(in srgb,"+st.floor+" 52%,#000)");}}
+function roomPosterOf(sc,st){
+ var map={metas:["🎯","¡A por tus metas!"],cohete:["🚀","Despega tu XP"],
+  libros:["📚","Lee, aprende, aprueba"],musica:["🎵","Estudia con ritmo"],
+  deporte:["⚽","Mente y cuerpo en forma"]};
+ if(st.poster==="ninguno")return null;
+ if(st.poster==="escenario"||!map[st.poster])return[sc.poster,sc.posterText];
+ return map[st.poster];}
+function roomWindowOf(sc,st){
+ var map={ciudad:"🌃",luna:"🌙",sol:"🌅",planeta:"🪐",lluvia:"🌧️",nieve:"❄️"};
+ if(st.window==="ninguna")return null;
+ return map[st.window]||sc.window;}
+function roomLightsHTML(st,count){
+ if(st.lights==="apagadas")return "";
+ var sets={colores:["🔴","🟡","🟢","🔵","🟣"],doradas:["🟡","⭐","🟡","✨"],
+  neon:["🩷","🩵","💜","💚"],estrellas:["⭐","✨","🌟","✨"]};
+ var set=sets[st.lights]||sets.colores,out="";
+ for(var i=0;i<count;i++)out+="<span>"+set[i%set.length]+"</span>";
+ return out;}
+function setRoomZone(kind,zone,focusSelector){
+ roomLayoutOf()[kind]=zone;save();renderRoom();
+ if(focusSelector){var el=document.querySelector(focusSelector);if(el)el.focus();}}
+function setDecorZone(id,zone,focusSelector){
+ var c=charOf();if(!c.decorPos)c.decorPos={};
+ c.decorPos[id]=zone;save();renderRoom();
+ if(focusSelector){var el=document.querySelector(focusSelector);if(el)el.focus();}}
+function zoneFromPct(pct){return pct<38?"izquierda":pct>62?"derecha":"centro";}
+function bindRoomDrag(room){
+ Array.prototype.forEach.call(room.querySelectorAll("[data-move-handle]"),function(handle){
+  var kind=handle.getAttribute("data-move-handle");
+  var decorId=handle.getAttribute("data-move-decor");
+  function currentZone(){return decorId?decorZoneOf(decorId):roomLayoutOf()[kind];}
+  function applyZone(zone,refocus){
+   var sel=decorId?'[data-move-handle="decor"][data-move-decor="'+decorId+'"]'
+    :'[data-move-handle="'+kind+'"]';
+   if(decorId)setDecorZone(decorId,zone,refocus?sel:"");
+   else setRoomZone(kind,zone,refocus?sel:"");}
+  handle.addEventListener("keydown",function(e){
+   var zones=["izquierda","centro","derecha"],idx=zones.indexOf(currentZone());
+   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    idx=Math.max(0,Math.min(2,idx+(e.key==="ArrowLeft"?-1:1)));
+    applyZone(zones[idx],true);}
+   else if(e.key==="Home"){e.preventDefault();applyZone("izquierda",true);}
+   else if(e.key==="End"){e.preventDefault();applyZone("derecha",true);}});
+  handle.addEventListener("pointerdown",function(e){
+   var target=handle.parentElement;if(!target)return;
+   e.preventDefault();e.stopPropagation();
+   var roomRect=room.getBoundingClientRect();
+   var targetRect=target.getBoundingClientRect();
+   var startX=e.clientX;
+   var startPct=((targetRect.left+targetRect.width/2)-roomRect.left)/roomRect.width*100;
+   var lastPct=startPct,moved=false;
+   target.classList.add("is-dragging");
+   try{handle.setPointerCapture(e.pointerId);}catch(err){}
+   function onMove(ev){
+    var dx=(ev.clientX-startX)/roomRect.width*100;
+    if(Math.abs(ev.clientX-startX)>4)moved=true;
+    lastPct=Math.max(8,Math.min(92,startPct+dx));
+    target.style.left=lastPct+"%";}
+   function onUp(){
+    handle.removeEventListener("pointermove",onMove);
+    handle.removeEventListener("pointerup",onUp);
+    handle.removeEventListener("pointercancel",onUp);
+    target.classList.remove("is-dragging");
+    target.style.left="";
+    if(moved)applyZone(zoneFromPct(lastPct),false);}
+   handle.addEventListener("pointermove",onMove);
+   handle.addEventListener("pointerup",onUp);
+   handle.addEventListener("pointercancel",onUp);});});}
 function renderRoom(){
  var room=$("room3d");if(!room)return;
  var c=charOf(),sc=sceneOf(),lvl=levelOf(state.xp);
+ var layout=roomLayoutOf(),st=roomStyleOf();
  room.dataset.scene=c.scene;
  room.dataset.desk=String(Math.min(3,c.upgrades.escritorio));
  room.dataset.trophies=String(Math.min(2,c.upgrades.trofeos));
+ applyRoomStyle(room);
  var earned=TROPHIES.filter(function(t){return state.trophies[t.id];})
   .sort(function(a,b){return state.trophies[a.id]-state.trophies[b.id];});
  var locked=TROPHIES.filter(function(t){return !state.trophies[t.id];});
@@ -3557,19 +4230,20 @@ function renderRoom(){
  var shelfTrophies=earned.slice(5,15);
  var shelfLocked=locked.slice(0,Math.max(0,5-shelfTrophies.length));
  var lightsCount=7+Math.min(5,c.upgrades.escenario*2);
- var lights="";for(var i=0;i<lightsCount;i++)
-  lights+="<span>"+["🔴","🟡","🟢","🔵","🟣"][i%5]+"</span>";
+ var poster=roomPosterOf(sc,st),windowView=roomWindowOf(sc,st);
  var decorHTML=DECOR.filter(function(d){return c.decor[d.id]&&c.decorPlaced[d.id]!==false;})
-  .map(function(d){return '<span class="decor-obj '+d.pos+'" title="'+esc(d.name)+'" aria-hidden="true">'+d.emo+"</span>";}).join("");
+  .map(function(d){return '<span class="decor-obj '+d.pos+'" data-zone="'+decorZoneOf(d.id)+
+   '" title="'+esc(d.name)+'">'+d.emo+moveHandleHTML("decor","la decoración "+d.name,d.id)+"</span>";}).join("");
  var extraShelf=shelfTrophies.length||shelfLocked.length;
  room.innerHTML=
-  '<div class="room-inner"><div class="room-wall"></div><div class="room-floor"></div>'+
-  '<div class="room-lights" aria-hidden="true">'+lights+"</div>"+
+  '<div class="room-inner"><div class="room-wall" data-wallpaper="'+esc(st.wallpaper)+'"></div><div class="room-floor"></div>'+
+  '<div class="room-lights'+(st.lights==="apagadas"?" is-off":"")+'" aria-hidden="true">'+roomLightsHTML(st,lightsCount)+"</div>"+
   '<div class="room-title-chip">'+esc(sc.title)+"</div>"+
-  '<div class="room-hint">👆 Toca los trofeos y a tu personaje</div>'+
-  '<div class="room-window" aria-hidden="true"><span>'+sc.window+"</span></div>"+
-  '<div class="room-poster" aria-hidden="true"><span class="p-emo">'+sc.poster+"</span><b>"+esc(sc.posterText)+"</b></div>"+
-  '<div class="room-shelf" aria-label="Estantería de trofeos">'+
+  '<div class="room-hint">↔ Arrastra para ordenar tu cuarto</div>'+
+  (windowView?'<div class="room-window" aria-hidden="true"><span>'+windowView+"</span></div>":"")+
+  (poster?'<div class="room-poster" aria-hidden="true"><span class="p-emo">'+poster[0]+"</span><b>"+esc(poster[1])+"</b></div>":"")+
+  '<div class="room-shelf" data-zone="'+layout.estanteria+'" aria-label="Estantería de trofeos">'+
+   moveHandleHTML("estanteria","la estantería")+
    '<div class="shelf-row">'+
     (shelfTrophies.slice(0,5).map(function(t){return trophyObjHTML(t,false);}).join("")+
      shelfLocked.map(function(t){return trophyObjHTML(t,true);}).join("")||
@@ -3578,8 +4252,9 @@ function renderRoom(){
    (extraShelf&&shelfTrophies.length>5?
     '<div class="shelf-row">'+shelfTrophies.slice(5,10).map(function(t){return trophyObjHTML(t,false);}).join("")+'</div><div class="shelf-plank"></div>':"")+
   "</div>"+
-  '<div class="room-rug" aria-hidden="true"></div>'+decorHTML+
-  '<div class="room-desk" aria-label="Escritorio con tus trofeos">'+
+  '<div class="room-rug" data-rug="'+esc(st.rug)+'" aria-hidden="true"></div>'+decorHTML+
+  '<div class="room-desk" data-zone="'+layout.escritorio+'" aria-label="Escritorio con tus trofeos">'+
+   moveHandleHTML("escritorio","el escritorio")+
    '<div class="desk-trophies">'+
     (deskTrophies.length?deskTrophies.map(function(t){return trophyObjHTML(t,false);}).join("")
      :'<span style="color:#fff;font-weight:900;font-size:.82rem;text-shadow:0 2px 6px rgba(0,0,0,.75);padding-bottom:6px">Aquí irán tus primeros trofeos ✨</span>')+
@@ -3588,16 +4263,20 @@ function renderRoom(){
    '<div class="desk-top"></div><div class="keyboard" aria-hidden="true"></div>'+
    '<div class="desk-front"><div class="desk-drawer"></div><div class="desk-drawer"></div><div class="desk-drawer"></div></div>'+
   "</div>"+
-  '<div class="room-char-wrap">'+
+  '<div class="room-char-wrap" data-zone="'+layout.personaje+'">'+
+   moveHandleHTML("personaje","tu personaje")+
    '<div class="char-speech" id="roomSpeech" aria-live="polite"></div>'+
    '<button type="button" class="room-char" id="roomChar" aria-label="Saludar a '+esc(charDisplayName())+'">'+charStageHTML()+"</button>"+
    '<span class="char-nameplate">'+charType().emo+" "+esc(charDisplayName())+" · Nv. "+lvl+"</span>"+
   "</div>"+
-  (petEmoji()?'<div class="room-pet" aria-label="Tu mascota '+esc(petDisplayName())+'"><span class="rp-emo">'+petEmoji()+'</span><small>'+esc(petDisplayName())+"</small></div>":"")+
+  (petEmoji()?'<div class="room-pet" data-zone="'+layout.mascota+'" aria-label="Tu mascota '+esc(petDisplayName())+'">'+
+   moveHandleHTML("mascota","tu mascota")+
+   '<span class="rp-emo">'+petEmoji()+'</span><small>'+esc(petDisplayName())+"</small></div>":"")+
   "</div>";
  Array.prototype.forEach.call(room.querySelectorAll("[data-room-trophy]"),function(b){
   b.addEventListener("click",function(){
    selectTrophy(b.getAttribute("data-room-trophy"),true);});});
+ bindRoomDrag(room);
  var rc=$("roomChar");
  if(rc)rc.addEventListener("click",function(){
   rc.classList.remove("jump");void rc.offsetWidth;rc.classList.add("jump");
@@ -3605,13 +4284,14 @@ function renderRoom(){
    "¡Mira todos nuestros trofeos! 🏆","¿Estudiamos un Pomodoro? 🍅",
    "Nivel "+lvl+"… ¡y subiendo! ⭐","Este cuarto es mi favorito 💖",
    "Toca un trofeo y te cuento cómo lo conseguimos ✨",
+   "Arrastra el círculo ↔ para cambiarme de sitio",
    petEmoji()?("Mi mascota "+petDisplayName()+" "+petEmoji()+" también estudia conmigo"):"¿Me pones una mascota en Personalizar? 🐾"];
   var sp=$("roomSpeech");
   if(sp){sp.textContent=phrases[Math.floor(Math.random()*phrases.length)];
    sp.classList.add("show");
    clearTimeout(sp._t);sp._t=setTimeout(function(){sp.classList.remove("show");},3200);}});
  renderTrophyDetail();renderAchStats();updateScenePicker();updateEditorSelection();
- renderUpgrades();renderDecor();}
+ renderUpgrades();renderDecor();renderRoomCustomizer();}
 function selectTrophy(id,pop){
  selectedTrophyId=id;
  Array.prototype.forEach.call(document.querySelectorAll("[data-room-trophy]"),function(b){
@@ -3648,20 +4328,84 @@ function renderAchStats(){
  box.innerHTML=cards.map(function(c){
   return '<div class="stat"><div class="ic">'+c[0]+"</div><div><b>"+c[1]+"</b><span>"+c[2]+"</span></div></div>";}).join("");}
 function renderScenePicker(){
- var box=$("scenePicker");if(!box||box.dataset.built)return;
- box.dataset.built="1";
- box.innerHTML=SCENES.map(function(s){
-  return '<button type="button" data-scene-pick="'+s.id+'" aria-pressed="false">'+s.emo+" "+esc(s.name)+"</button>";}).join("");
+ var box=$("scenePicker");if(!box)return;
+ var coins=$("sceneCoins");if(coins)coins.textContent=state.coins+" 🪙";
+ box.innerHTML=SCENES.map(function(sc){
+  var owned=sceneOwned(sc),on=charOf().scene===sc.id;
+  var stateTxt=on?"✔ En uso"+(sc.cost?" · comprado":" · gratis")
+   :owned?"✔ Comprado · toca para usarlo"
+   :state.coins>=sc.cost?"🔒 Comprar por "+sc.cost+" 🪙"
+   :"🔒 "+sc.cost+" 🪙 · te faltan "+(sc.cost-state.coins);
+  return '<button type="button" data-scene-pick="'+sc.id+'" class="'+(on?"on":"")+
+   (owned?"":" locked")+(owned||state.coins>=sc.cost?"":" cant")+
+   '" aria-pressed="'+on+'" aria-label="'+esc(sc.name+". "+stateTxt)+'">'+
+   '<span class="sc-emo" aria-hidden="true">'+(owned?sc.emo:"🔒")+"</span>"+
+   '<span class="sc-name">'+esc(sc.name)+"</span>"+
+   '<span class="sc-state">'+esc(sc.desc)+"<br>"+esc(stateTxt)+"</span></button>";}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-scene-pick]"),function(b){
   b.addEventListener("click",function(){
-   charOf().scene=b.getAttribute("data-scene-pick");save();renderRoom();
-   toast(sceneOf().emo+" Escenario: "+sceneOf().name);});});}
-function updateScenePicker(){
- renderScenePicker();
- var box=$("scenePicker");if(!box)return;
- Array.prototype.forEach.call(box.querySelectorAll("[data-scene-pick]"),function(b){
-  var on=b.getAttribute("data-scene-pick")===charOf().scene;
-  b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});}
+   var sc=sceneOf(b.getAttribute("data-scene-pick"));
+   if(charOf().scene===sc.id){toast(sc.emo+" Ya estás en "+sc.name);return;}
+   if(!sceneOwned(sc)){
+    if(state.coins<sc.cost){
+     toast("🔒 "+sc.name+" cuesta "+sc.cost+" 🪙 y te faltan "+(sc.cost-state.coins)+". Gana monedas completando tareas y misiones.");
+     return;}
+    state.coins-=sc.cost;state.owned["scene-"+sc.id]=true;state.shopBuys++;
+    charOf().scene=sc.id;save();confetti(80);checkTrophies();renderAll();
+    toast("🎉 ¡Escenario comprado! Bienvenido a "+sc.name+" "+sc.emo);
+    return;}
+   charOf().scene=sc.id;save();renderRoom();
+   toast(sc.emo+" Escenario: "+sc.name);});});}
+function updateScenePicker(){renderScenePicker();}
+function zonePickerHTML(kind,current,disabled){
+ return '<div class="zone-picker" role="group" aria-label="Posición">'+ROOM_ZONES.map(function(z){
+  return '<button type="button" data-zone-kind="'+kind+'" data-zone-value="'+z[0]+
+   '" class="'+(current===z[0]?"on":"")+'" aria-pressed="'+(current===z[0])+'"'+
+   (disabled?" disabled":"")+">"+z[1]+"</button>";}).join("")+"</div>";}
+function renderRoomCustomizer(){
+ var orderBox=$("roomOrderControls"),styleBox=$("roomStyleControls");
+ if(!orderBox||!styleBox)return;
+ var layout=roomLayoutOf(),st=roomStyleOf();
+ orderBox.innerHTML=ROOM_LAYOUT_ITEMS.map(function(item){
+  var noPet=item.id==="mascota"&&!petEmoji();
+  return '<div class="order-row"><div><b>'+item.emo+" "+esc(item.name)+"</b><small>"+
+   esc(noPet?"Elige una mascota abajo para poder moverla":item.desc)+"</small></div>"+
+   zonePickerHTML(item.id,layout[item.id],noPet)+"</div>";}).join("");
+ Array.prototype.forEach.call(orderBox.querySelectorAll("[data-zone-kind]"),function(b){
+  b.addEventListener("click",function(){
+   var kind=b.getAttribute("data-zone-kind"),zone=b.getAttribute("data-zone-value");
+   setRoomZone(kind,zone,'#roomOrderControls [data-zone-kind="'+kind+'"][data-zone-value="'+zone+'"]');
+   var item=ROOM_LAYOUT_ITEMS.filter(function(x){return x.id===kind;})[0];
+   toast(item.emo+" "+item.name+" a la "+(zone==="centro"?"zona central":zone));});});
+ styleBox.innerHTML=ROOM_STYLE_GROUPS.map(function(group){
+  var current=st[group.id];
+  var opts=group.options.map(function(o){
+   var on=current===o[0];
+   return '<button type="button" data-room-style="'+group.id+'" data-room-style-value="'+esc(o[0])+
+    '" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+
+    (o[2]?'<span class="style-swatch" style="background:'+o[2]+'" aria-hidden="true"></span>':"")+
+    esc(o[1])+"</button>";}).join("");
+  var custom=group.custom?'<label style="margin:0">🎨 Tu color <input type="color" data-room-style-color="'+group.id+
+   '" value="'+(validHex(current)?current:"#7c3aed")+'" aria-label="Color personalizado para '+esc(group.name)+'"></label>':"";
+  return '<div class="style-group"><label>'+group.emo+" "+esc(group.name)+
+   '</label><div class="style-options">'+opts+custom+"</div></div>";}).join("");
+ Array.prototype.forEach.call(styleBox.querySelectorAll("[data-room-style]"),function(b){
+  b.addEventListener("click",function(){
+   var kind=b.getAttribute("data-room-style"),value=b.getAttribute("data-room-style-value");
+   roomStyleOf()[kind]=value;save();renderRoom();
+   var again=document.querySelector('#roomStyleControls [data-room-style="'+kind+'"][data-room-style-value="'+value+'"]');
+   if(again)again.focus();});});
+ Array.prototype.forEach.call(styleBox.querySelectorAll("[data-room-style-color]"),function(inp){
+  inp.addEventListener("input",function(){
+   roomStyleOf()[inp.getAttribute("data-room-style-color")]=inp.value;save();
+   var room=$("room3d");if(room)applyRoomStyle(room);});
+  inp.addEventListener("change",function(){renderRoom();});});
+ var reset=$("roomResetBtn");
+ if(reset&&!reset.dataset.bound){reset.dataset.bound="1";
+  reset.addEventListener("click",function(){
+   var d=defaultCharacter(),c=charOf();
+   c.roomLayout=d.roomLayout;c.roomStyle=d.roomStyle;c.decorPos={};
+   save();renderRoom();toast("↺ Cuarto ordenado como al principio");});}}
 function swatchesHTML(kind,value){
  return '<div class="swatches" data-swatches="'+kind+'">'+
   CHAR_COLORS.map(function(col){
@@ -3675,8 +4419,13 @@ function buildCharEditor(){
  box.innerHTML=
   '<div class="editor-group"><label>1 · Elige tu personaje</label>'+
    '<div class="char-pick" id="charTypePick">'+CHAR_TYPES.map(function(t){
-     return '<button type="button" data-char-type="'+t.id+'" aria-pressed="false">'+
-      charStageHTML({type:t.id,aura:"ninguno",accessory:""})+"<span>"+t.emo+" "+t.name+"</span></button>";}).join("")+"</div></div>"+
+     var locked=!charUnlocked(t);
+     return '<button type="button" data-char-type="'+t.id+'" class="'+(locked?"locked":"")+'" aria-pressed="false"'+
+      (locked?' aria-label="'+esc(t.name+". Personaje épico bloqueado. "+reqLabel(t.req))+'"':"")+">"+
+      charStageHTML({type:t.id,aura:"ninguno",accessory:""})+"<span>"+(locked?"🔒 ":t.emo+" ")+esc(t.name)+"</span>"+
+      (t.epic?'<span class="epic-tag">⭐ ÉPICO</span>':"")+
+      (locked?'<span class="req" data-char-req>'+esc(reqLabel(t.req))+"</span>":"")+"</button>";}).join("")+"</div>"+
+   '<p class="empty" style="margin-top:8px;font-size:.88rem">Los personajes <b>épicos</b> están bloqueados hasta cumplir su requisito: muchas tareas, nivel alto o una racha larga.</p></div>'+
   '<div class="editor-group"><label for="charName">2 · Nombre de tu personaje</label>'+
    '<div class="name-row"><input id="charName" maxlength="24" placeholder="Ej.: Pixel, Nova, Capitán XP…">'+
    '<button class="btn ghost" type="button" id="charNameRandom" aria-label="Nombre al azar">🎲</button></div></div>'+
@@ -3689,13 +4438,14 @@ function buildCharEditor(){
    '<p class="empty" style="margin-top:8px;font-size:.88rem">La bufanda es gratis. Los demás se compran con monedas aquí o en la Tienda.</p></div>'+
   '<div class="editor-group"><label>7 · Fondo / aura</label><div class="pick-grid" id="auraPick">'+
    AURAS.map(function(a){return '<button type="button" data-aura="'+a.id+'" aria-pressed="false">'+a.emo+" "+a.name+"</button>";}).join("")+"</div></div>"+
-  '<div class="editor-group"><label>8 · Tu mascota acompañante</label><div class="pick-grid" id="petPick">'+
-   PETS.map(function(pt){return '<button type="button" data-pet="'+pt.id+'" aria-pressed="false">'+pt.emo+" "+pt.name+"</button>";}).join("")+"</div>"+
+  '<div class="editor-group"><label>8 · Tu mascota acompañante · se desbloquea haciendo tareas</label><div class="pick-grid" id="petPick"></div>'+
    '<div class="name-row" style="margin-top:10px"><input id="petName" maxlength="20" placeholder="Nombre de tu mascota, ej.: Rocky">'+
    '<button class="btn ghost" type="button" id="petNameRandom" aria-label="Nombre de mascota al azar">🎲</button></div></div>';
  Array.prototype.forEach.call(box.querySelectorAll("[data-char-type]"),function(b){
   b.addEventListener("click",function(){
-   charOf().type=b.getAttribute("data-char-type");
+   var t=charType(b.getAttribute("data-char-type"));
+   if(!charUnlocked(t)){toast("🔒 "+t.name+" es épico: "+reqLabel(t.req));return;}
+   charOf().type=t.id;
    if(state.profile)state.profile.avatar=charEmoji();
    save();refreshCharacter();toast(charType().emo+" Ahora eres un "+charType().name.toLowerCase());});});
  var nameInp=$("charName");
@@ -3724,10 +4474,6 @@ function buildCharEditor(){
  Array.prototype.forEach.call(box.querySelectorAll("[data-aura]"),function(b){
   b.addEventListener("click",function(){
    charOf().aura=b.getAttribute("data-aura");save();refreshCharacter();});});
- Array.prototype.forEach.call(box.querySelectorAll("[data-pet]"),function(b){
-  b.addEventListener("click",function(){
-   charOf().pet=b.getAttribute("data-pet");save();refreshCharacter();
-   toast(petEmoji()?petEmoji()+" "+petDisplayName()+" te acompaña":"🐾 Sin mascota por ahora");});});
  var petInp=$("petName");
  if(petInp)petInp.addEventListener("input",function(){
   charOf().petName=this.value.trim().slice(0,20);save();renderMascot();renderPanel();});
@@ -3751,8 +4497,12 @@ function updateEditorSelection(){
  var box=$("charEditor");if(!box)return;
  var c=charOf();
  Array.prototype.forEach.call(box.querySelectorAll("[data-char-type]"),function(b){
+  var t=charType(b.getAttribute("data-char-type")),locked=!charUnlocked(t);
   var on=b.getAttribute("data-char-type")===c.type;
-  b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+  b.classList.toggle("on",on);b.classList.toggle("locked",locked);
+  b.setAttribute("aria-pressed",String(on));
+  var reqEl=b.querySelector("[data-char-req]");
+  if(reqEl)reqEl.textContent=locked?reqLabel(t.req):"¡Desbloqueado! 🎉";
   var stage=b.querySelector(".char-stage");
   if(stage)stage.outerHTML=charStageHTML({type:b.getAttribute("data-char-type"),aura:"ninguno",accessory:""});});
  var nameInp=$("charName");
@@ -3770,9 +4520,20 @@ function updateEditorSelection(){
  Array.prototype.forEach.call(box.querySelectorAll("[data-aura]"),function(b){
   var on=b.getAttribute("data-aura")===c.aura;
   b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
- Array.prototype.forEach.call(box.querySelectorAll("[data-pet]"),function(b){
-  var on=b.getAttribute("data-pet")===c.pet;
-  b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+ var petBox=$("petPick");
+ if(petBox){
+  petBox.innerHTML=PETS.map(function(pt){
+   var locked=!petUnlocked(pt),on=pt.id===c.pet;
+   return '<button type="button" data-pet="'+pt.id+'" class="'+(on?"on":"")+(locked?" locked":"")+
+    '" aria-pressed="'+on+'"'+(locked?' aria-label="'+esc(pt.name+". Bloqueada. "+reqLabel(pt.req))+'"':"")+">"+
+    (locked?"🔒 ":pt.emo+" ")+esc(pt.name)+
+    (locked?'<span class="req">'+esc(reqLabel(pt.req))+"</span>":"")+"</button>";}).join("");
+  Array.prototype.forEach.call(petBox.querySelectorAll("[data-pet]"),function(b){
+   b.addEventListener("click",function(){
+    var pt=petOf(b.getAttribute("data-pet"));
+    if(!petUnlocked(pt)){toast("🔒 Mascota "+pt.name+": "+reqLabel(pt.req));return;}
+    charOf().pet=pt.id;save();refreshCharacter();
+    toast(petEmoji()?petEmoji()+" "+petDisplayName()+" te acompaña":"🐾 Sin mascota por ahora");});});}
  var petInp=$("petName");
  if(petInp&&document.activeElement!==petInp)petInp.value=c.petName||"";
  var accBox=$("accessoryPick");
@@ -3806,12 +4567,13 @@ function renderUpgrades(){
    ' <span class="count-chip">Nv. '+lvl+"</span></b><p>"+esc(u.desc)+"<br><b>Ahora:</b> "+esc(u.effect(lvl))+"</p>"+
    '<div class="pips" aria-label="Nivel de mejora '+lvl+' de 10">'+pips+"</div>"+
    (max?'<button class="btn mint" disabled>✔ Mejora máxima</button>'
-    :'<button class="btn sun" type="button" data-upgrade="'+u.id+'" '+(state.coins<cost?"disabled":"")+">Mejorar · "+cost+" 🪙</button>")+
+    :'<button class="btn sun'+(state.coins<cost?" cant":"")+'" type="button" data-upgrade="'+u.id+'">Mejorar · '+cost+" 🪙</button>")+
    "</div>";}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-upgrade]"),function(b){
   b.addEventListener("click",function(){
    var id=b.getAttribute("data-upgrade"),lvl=charOf().upgrades[id],cost=upgradeCost(lvl);
-   if(state.coins<cost||lvl>=10)return;
+   if(lvl>=10)return;
+   if(state.coins<cost){toast("🪙 Te faltan "+(cost-state.coins)+" monedas para esta mejora");return;}
    state.coins-=cost;applyUpgrade(id);confetti(70);renderAll();
    var u=UPGRADES.filter(function(x){return x.id===id;})[0];
    toast(u.emo+" ¡"+u.name+" mejorado al nivel "+charOf().upgrades[id]+"!");});});}
@@ -3820,16 +4582,24 @@ function renderDecor(){
  var c=charOf();
  box.innerHTML=DECOR.map(function(d){
   var owned=!!c.decor[d.id],placed=owned&&c.decorPlaced[d.id]!==false;
-  var btn=!owned?'<button class="btn sun" type="button" data-decor-buy="'+d.id+'" '+(state.coins<d.cost?"disabled":"")+">Comprar · "+d.cost+" 🪙</button>"
+  var btn=!owned?'<button class="btn sun'+(state.coins<d.cost?" cant":"")+'" type="button" data-decor-buy="'+d.id+'">🔒 Comprar · '+d.cost+" 🪙</button>"
    :'<button class="btn '+(placed?"mint":"")+'" type="button" data-decor-toggle="'+d.id+'">'+(placed?"✔ En tu cuarto · quitar":"Poner en mi cuarto")+"</button>";
-  return '<div class="shop-item"><div class="emo">'+d.emo+"</div><b>"+esc(d.name)+"</b><p>"+esc(d.desc)+"</p>"+btn+"</div>";}).join("");
+  var pos=owned?'<div class="decor-pos"><label>↔ Posición en el cuarto</label><div class="zone-picker" role="group" aria-label="Posición de '+esc(d.name)+'">'+
+   ROOM_ZONES.map(function(z){return '<button type="button" data-decor-zone="'+d.id+'" data-zone-value="'+z[0]+
+    '" class="'+(decorZoneOf(d.id)===z[0]?"on":"")+'" aria-pressed="'+(decorZoneOf(d.id)===z[0])+'">'+z[1]+"</button>";}).join("")+"</div></div>":"";
+  return '<div class="shop-item"><div class="emo">'+d.emo+"</div><b>"+esc(d.name)+"</b><p>"+esc(d.desc)+"</p>"+btn+pos+"</div>";}).join("");
  Array.prototype.forEach.call(box.querySelectorAll("[data-decor-buy]"),function(b){
   b.addEventListener("click",function(){
    var d=DECOR.filter(function(x){return x.id===b.getAttribute("data-decor-buy");})[0];
-   if(!d||state.coins<d.cost||charOf().decor[d.id])return;
+   if(!d||charOf().decor[d.id])return;
+   if(state.coins<d.cost){toast("🪙 Te faltan "+(d.cost-state.coins)+" monedas para "+d.name);return;}
    state.coins-=d.cost;charOf().decor[d.id]=true;charOf().decorPlaced[d.id]=true;
    state.shopBuys++;save();confetti(60);checkTrophies();renderAll();
    toast(d.emo+" ¡"+d.name+" colocado en tu cuarto!");});});
+ Array.prototype.forEach.call(box.querySelectorAll("[data-decor-zone]"),function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-decor-zone"),zone=b.getAttribute("data-zone-value");
+   setDecorZone(id,zone,'#decorGrid [data-decor-zone="'+id+'"][data-zone-value="'+zone+'"]');});});
  Array.prototype.forEach.call(box.querySelectorAll("[data-decor-toggle]"),function(b){
   b.addEventListener("click",function(){
    var id=b.getAttribute("data-decor-toggle"),c2=charOf();
@@ -3872,7 +4642,7 @@ var SPEECH=["¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?",
 var speechPick=SPEECH[Math.floor(Math.random()*SPEECH.length)];
 $("mascotSpeech").textContent=profileDisplayName()?
  ("¡Hola, "+profileDisplayName()+"! "+speechPick.replace(/^¡Hola! /,"")):speechPick;
-renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
+initUnlocksSeen();renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
 if(!state.profile)openOnboarding("new");
 </script>
 </body>
