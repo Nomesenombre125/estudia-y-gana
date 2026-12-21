@@ -616,7 +616,6 @@ button.trophy:active{transform:scale(.98)}
 body.parents-preview .userbar{display:none!important}
 .player-greet{font-size:1.7rem;margin-bottom:2px}
 .player-sub{color:var(--muted);font-weight:800;margin-bottom:12px}
-.player-subjects{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 #onboardBack{z-index:120;align-items:start;overflow:auto}
 .onboard-card{max-width:780px;text-align:left;margin:auto}
 .onboard-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
@@ -676,7 +675,6 @@ body.parents-preview .userbar{display:none!important}
 .goal-box .goal-top small{color:var(--muted);font-weight:900}
 .goal-bar{height:14px;background:var(--card);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
 .goal-fill{height:100%;background:linear-gradient(90deg,#22d3ee,#2563eb,#ec4899);border-radius:999px;transition:width .6s}
-.player-subjects .subj-chip.fav{outline:3px solid #7c3aed;outline-offset:1px;font-size:.85rem;padding:5px 12px}
 .subj-row.fav{background:color-mix(in srgb,var(--violet) 14%,transparent);border-radius:12px;padding-left:8px;padding-right:8px}
 .mascot-pet{position:absolute;right:-4px;top:88px;font-size:2.15rem;line-height:1;filter:drop-shadow(0 6px 8px rgba(15,12,41,.3));animation:float-y 2.6s ease-in-out infinite;z-index:2}
 .mascot-pet:empty{display:none}
@@ -1194,22 +1192,34 @@ input,select,textarea{background:var(--card2);border-color:var(--line);color:var
 #inicio .banner{margin-top:24px}
 .player-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .player-actions .btn{flex:0 1 auto}
-/* Barra fina de arriba fija al hacer scroll, con la navegación justo debajo.
-   El texto va en una línea para que la altura no cambie y nada se solape. */
+/* Solo la barra de pestañas (Inicio, Tema IA, etc.) queda fija al bajar.
+   La barra superior de «¡Hola, Juan!» se va con el resto de la página.
+   La de pestañas va en el flujo (sticky), así al entrar no tapa nada, y el
+   scroll-padding deja hueco para que tampoco tape el contenido al saltar
+   a una sección. */
+html{scroll-padding-top:132px}
 html,body{overflow-x:clip} /* clip, no hidden: hidden rompe el sticky de arriba */
-.userbar{position:sticky;top:10px;z-index:60;margin-top:10px}
+.userbar{position:relative;top:auto;z-index:40;margin-top:10px}
+/* con el menú de perfil abierto, la barra superior pasa por encima de las pestañas */
+.userbar:has(.profile-menu:not([hidden])){z-index:70}
 .userbar .user-meta b,.userbar .user-meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav{top:102px}
-main section{scroll-margin-top:215px}
-/* Línea de color de arriba del todo: exacta al marco, sin sobresalir.
-   Va por dentro del borde (top/left/right:0) y su radio es el del marco
-   menos el grosor del borde (28px − 2px), así sigue la curva al milímetro. */
-.userbar-banner{top:0;left:0;right:0;height:9px;border-radius:26px 26px 0 0}
+.nav{position:sticky;top:10px;z-index:50}
+main section{scroll-margin-top:132px}
+#soloExitBar{position:relative;top:auto}
+/* Línea de color de la barra superior, recortada exacta dentro del marco.
+   La caja mide 28px de alto con el radio interior del marco (28px − 2px de
+   borde = 26px), así su curva sigue la del marco al milímetro; la máscara
+   deja ver solo los 9px de arriba. Sin esto, una caja de 9px aplasta el
+   radio y las esquinas sobresalen por los lados del borde redondeado. */
+.userbar-banner{top:0;left:0;right:0;height:28px;border-radius:26px 26px 0 0;
+ -webkit-mask-image:linear-gradient(180deg,#000 0,#000 9px,transparent 9px);
+ mask-image:linear-gradient(180deg,#000 0,#000 9px,transparent 9px)}
 .player-banner{margin:0;border-radius:26px 26px 0 0}
 .preview-banner{margin:0;border-radius:20px 20px 0 0}
 @media(max-width:640px){
- .userbar{top:8px}
- .nav{top:95px}
+ html{scroll-padding-top:190px}
+ .nav{top:8px}
+ main section{scroll-margin-top:190px}
  .player-actions .btn{flex:1 1 150px}
 }
 </style>
@@ -1243,7 +1253,6 @@ main section{scroll-margin-top:215px}
 <div class="xp-row"><div class="xp-big"><span id="playerXpNum" style="font-size:inherit;color:inherit">0</span> <span>XP</span></div><div class="xp-next" id="playerXpNext"></div></div>
 <div class="xpbar" role="progressbar" aria-label="Progreso de XP hacia el siguiente nivel" aria-valuemin="0" aria-valuemax="100" id="playerXpBar"><div class="xpfill" id="playerXpFill"></div></div>
 <p class="xptext" id="playerXpToday"></p>
-<div class="player-subjects" id="playerSubjects"></div>
 <div class="goal-box"><div class="goal-top"><span id="playerGoalText"></span><small id="playerGoalHint"></small></div><div class="goal-bar"><div class="goal-fill" id="playerGoalFill"></div></div></div>
 <div class="player-actions"><button type="button" class="btn ghost" id="playerEditBtn">🎨 Personalizar mi perfil</button><button type="button" class="btn ghost" data-goto="cuarto">🏠 Editar mi cuarto</button></div>
 </div></div></div>
@@ -2088,10 +2097,6 @@ function renderPlayer(){
  $("playerXpBar").setAttribute("aria-valuenow",inLevel);
  var todayXp=(state.log[todayStr()]||{}).xp||0;
  $("playerXpToday").innerHTML=todayXp>0?"Hoy llevas <b>+"+todayXp+" XP</b>. ¡A por más!":"Hoy todavía no has sumado XP. ¡A por la primera tarea!";
- var names=(prof&&prof.subjects&&prof.subjects.length)?prof.subjects:
-  SUBJECTS.filter(function(s){return s.name!=="Otra";}).map(function(s){return s.name;});
- $("playerSubjects").innerHTML=names.map(function(n){var sc=subj(n);
-  return '<span class="subj-chip'+(prof&&prof.favoriteSubject===n?" fav":"")+'" style="background:'+sc.color+'26;color:'+sc.color+'"><i style="background:'+sc.color+'"></i>'+sc.icon+" "+esc(n)+"</span>";}).join("");
  var goal=dailyGoalMin(),mins=todayStudyMin();
  $("playerGoalText").textContent="🎯 Meta de hoy: "+mins+" / "+goal+" min de estudio";
  $("playerGoalHint").textContent=mins>=goal?"¡Meta conseguida! 🎉":
