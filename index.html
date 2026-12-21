@@ -279,6 +279,25 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 .modal h3{font-size:1.55rem;margin-bottom:8px}.modal p{color:var(--muted);font-weight:700;line-height:1.55}
 .modal .row{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .chest-emo{font-size:5rem;animation:wiggle .5s ease-in-out infinite}
+
+.home-class{margin-top:14px;border:2px solid var(--violet);border-radius:24px;padding:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--violet) 14%,var(--card)),color-mix(in srgb,var(--cyan) 10%,var(--card)));box-shadow:var(--shadow)}
+.home-class h3{font-size:1.45rem;margin:3px 0 4px}.home-class .hc-kicker{font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:var(--violet)}
+.home-class p{color:var(--muted);font-weight:800;line-height:1.5}.hc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button.slot{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .15s}
+button.slot:hover{border-color:var(--violet)}button.slot:active{transform:scale(.98)}
+.slot .slot-plus{flex:0 0 auto;font-weight:900;color:var(--violet);font-size:.78rem;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px 8px;margin-top:2px}
+.modal.wide{max-width:660px;text-align:left;max-height:calc(100vh - 36px);overflow:auto}
+.modal.wide h3{margin-bottom:2px}.panel-sub{color:var(--muted);font-weight:800;margin-bottom:14px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel-grid .wide{grid-column:1/-1}
+.panel-sec{border-top:2px dashed var(--line);margin-top:18px;padding-top:16px}.panel-sec h4{font-family:var(--display);font-size:1.15rem;margin:0 0 10px}
+.cal-classes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cal-class-btn{display:inline-flex;gap:7px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-weight:900;transition:transform .12s}
+.cal-class-btn:active{transform:scale(.96)}.cal-class-btn small{color:var(--muted);font-weight:900}
+.note-tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+.note-card{border:2px solid var(--line);background:var(--card2);border-radius:18px;padding:14px;margin-top:12px}
+.note-card .note-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.note-card textarea{background:var(--card)}
+@media(max-width:640px){.panel-grid,.note-tools{grid-template-columns:1fr}.hc-btns .btn{flex:1}}
 .footer{margin-top:40px;text-align:center;color:var(--muted);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:980px){.grid2{grid-template-columns:1fr}.task-form{grid-template-columns:1fr 1fr}.task-form .wide{grid-column:1/-1}
@@ -335,6 +354,7 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
 <span><b>Adjunta tu tema</b><span class="sub">Archivo o texto → resumen, preguntas, test y flashcards al momento.</span></span>
 </button>
+<div class="home-class" id="homeClass"></div>
 <button type="button" class="now-strip" data-goto="horario"><span class="ns-ic" id="nowStripIcon">🕐</span><span class="ns-txt" id="nowStripText">Tu horario</span><span class="ns-arrow">Ver horario →</span></button>
 <div class="grid2">
 <div class="card"><div class="sec-head"><h2>Misiones de hoy</h2><span class="count-chip" id="missionsCount">0/4</span></div>
@@ -388,7 +408,7 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <button type="button" data-group="fecha" class="on">📅 Por fecha</button><button type="button" data-group="asignatura">📚 Por asignatura</button><button type="button" data-group="prioridad">🚦 Por prioridad</button>
 </div>
 <div id="taskList"></div><p class="empty" id="taskEmpty" style="margin-top:14px;display:none"></p>
-</div></section><section class="tabpanel" id="calendario"><div class="sec-head"><div><h2>Calendario</h2><p>Toca un día para ver sus tareas, exámenes y entregas, o para añadir algo nuevo ese día. Hoy va destacado.</p></div></div>
+</div></section><section class="tabpanel" id="calendario"><div class="sec-head"><div><h2>Calendario</h2><p>Toca un día para ver sus clases según tu horario, sus tareas y apuntes, y añadir una tarea de la asignatura que quieras. Hoy va destacado.</p></div></div>
 <div class="card">
 <div class="cal-head">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -461,12 +481,21 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <div><label for="newDeck">Nombre del mazo</label><input id="newDeck" required maxlength="50" placeholder="Ej.: Historia · Tema 4"></div>
 <button class="btn pink" type="submit">Crear mazo</button></form>
 <button class="btn ghost" id="deleteDeck" type="button" style="margin-top:12px">🗑 Borrar mazo actual</button></div>
-</div></div></section><section class="tabpanel" id="notas"><div class="sec-head"><div><h2>Notas rápidas</h2><p>Apunta lo importante. Se guarda automáticamente en este navegador.</p></div></div>
+</div></div></section><section class="tabpanel" id="notas"><div class="sec-head"><div><h2>Notas y apuntes</h2><p>Apuntes de cada clase y notas rápidas. Todo se guarda automáticamente en este navegador.</p></div></div>
 <div class="card" style="margin-bottom:18px">
-<label for="notes">Mis notas</label>
+<h3 style="font-size:1.3rem;margin-bottom:6px">📝 Apuntes de clase</h3>
+<p class="card-sub">Guardados por fecha, asignatura y hora. Búscalos o fíltralos por asignatura y edítalos aquí.</p>
+<div class="note-tools">
+<div><label for="noteSearch">Buscar en mis apuntes</label><input id="noteSearch" placeholder="Ej.: ecuaciones, examen, vocabulario…"></div>
+<div><label for="noteSubjectFilter">Asignatura</label><select id="noteSubjectFilter"><option value="">Todas</option></select></div>
+</div>
+<div id="classNotesList"></div>
+</div>
+<div class="card" style="margin-bottom:18px">
+<label for="notes">Mis notas rápidas</label>
 <textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
 <p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
-</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu semana de clase, de lunes a viernes, con recreos. Hoy va destacado y la clase de ahora se marca sola.</p></div>
+</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu semana de clase, de lunes a viernes, con recreos. <b>Toca cualquier clase</b> (por ejemplo, miércoles Educación Física a 2ª hora) para añadir apuntes o una tarea de ese día.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="schedResetBtn" type="button" style="display:none">↺ Restaurar horario</button><button class="btn ghost" id="schedEditBtn" type="button">✏️ Editar horario</button></div></div>
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
@@ -504,6 +533,33 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <div class="row"><button class="btn ghost" id="modalCancel" type="button">Cancelar</button>
 <button class="btn danger" id="modalConfirm" type="button">Sí, reiniciar</button></div></div></div>
 
+
+<div class="modal-back" id="classPanelBack" role="dialog" aria-modal="true" aria-labelledby="classPanelTitle">
+<div class="modal wide">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+<div><h3 id="classPanelTitle">Clase</h3><p class="panel-sub" id="classPanelSub"></p></div>
+<button class="btn ghost" type="button" id="classPanelClose" aria-label="Cerrar">✕</button></div>
+<div class="panel-grid">
+<div><label for="panelSubject">Asignatura</label><select id="panelSubject"></select></div>
+<div><label for="panelDate">Día de la clase</label><input type="date" id="panelDate"></div>
+</div>
+<div class="panel-sec"><h4>📝 Apuntes de esta clase</h4>
+<label for="panelNotes">Lo que ha explicado el profe, deberes que ha mandado, dudas…</label>
+<textarea id="panelNotes" rows="5" placeholder="Escribe aquí los apuntes de esta hora…"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
+<button class="btn mint" type="button" id="panelSaveNotes">💾 Guardar apuntes (+10 XP la primera vez)</button>
+<span class="empty" id="panelNotesInfo"></span></div></div>
+<div class="panel-sec"><h4>✅ Añadir tarea de esta asignatura</h4>
+<div class="panel-grid">
+<div class="wide"><label for="panelTaskTitle">¿Qué hay que hacer?</label><input id="panelTaskTitle" maxlength="90" placeholder="Ej.: Traer ropa de deporte / ejercicios 1-5"></div>
+<div><label for="panelTaskType">Tipo</label><select id="panelTaskType"><option value="tarea">✅ Tarea</option><option value="examen">📝 Examen</option><option value="entrega">📦 Entrega</option></select></div>
+<div><label for="panelTaskDate">Para el día</label><input type="date" id="panelTaskDate"></div>
+<div><label for="panelTaskPriority">Prioridad</label><select id="panelTaskPriority"><option value="baja">🟢 Baja</option><option value="media" selected>🟠 Media</option><option value="alta">🔴 Alta</option></select></div>
+<div><label for="panelTaskPoints">Dificultad</label><select id="panelTaskPoints"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
+</div>
+<button class="btn" type="button" id="panelSaveTask" style="margin-top:12px">➕ Añadir al calendario (+5 XP)</button>
+<div id="panelDayTasks" style="margin-top:6px"></div></div>
+</div></div>
 <script>
 "use strict";
 var KEY="estudia-y-gana-v1";
@@ -567,7 +623,7 @@ function seed(){return{
    {id:uid(),q:"¿Qué orgánulo hace la fotosíntesis?",a:"El cloroplasto",known:false},
    {id:uid(),q:"¿Qué función tiene la membrana celular?",a:"Controla qué entra y sale de la célula",known:false},
    {id:uid(),q:"¿Cómo se llaman las células sin núcleo?",a:"Procariotas (como las bacterias)",known:false}]}],
- notes:"",schedule:{Lunes:"",Martes:"",Miércoles:"",Jueves:"",Viernes:""},timetable:defaultTimetable(),
+ notes:"",classNotes:[],schedule:{Lunes:"",Martes:"",Miércoles:"",Jueves:"",Viernes:""},timetable:defaultTimetable(),
  trophies:{},owned:{},equipped:{theme:"defecto",bg:"defecto",acc:""},
  log:{},pomoProfiles:[],pomoProfile:"clasico",daily:{date:todayStr(),tasks:0,pomodoros:0,flashcards:0,claimed:{}}};}
 
@@ -576,6 +632,7 @@ function load(){
  if(!s||!s.tasks||!s.decks)return seed();
  var d=seed();for(var k in d)if(s[k]===undefined)s[k]=d[k];
  s.tasks.forEach(function(t){if(!t.type)t.type="tarea";});
+ if(!Array.isArray(s.classNotes))s.classNotes=[];
  var dt=defaultTimetable();
  if(!s.timetable||typeof s.timetable!=="object")s.timetable=dt;
  DAYS.forEach(function(day){
@@ -673,7 +730,9 @@ var TROPHIES=[
  ["shop-1","🛍️","Primera compra","Compra algo en la tienda",function(){return state.shopBuys>=1;}],
  ["shop-5","👑","Coleccionista","Compra 5 cosas en la tienda",function(){return state.shopBuys>=5;}],
  ["chest-1","🎁","Cazacofres","Abre tu primer cofre de nivel",function(){return state.chestsOpened>=1;}],
- ["decks-3","🗂️","Bibliotecario/a","Ten 3 mazos de flashcards",function(){return state.decks.length>=3;}]
+ ["decks-3","🗂️","Bibliotecario/a","Ten 3 mazos de flashcards",function(){return state.decks.length>=3;}],
+ ["notes-1","📝","Primeros apuntes","Guarda apuntes de una clase",function(){return (state.classNotes||[]).length>=1;}],
+ ["notes-10","📓","Cuaderno lleno","Guarda apuntes de 10 clases",function(){return (state.classNotes||[]).length>=10;}]
 ].map(function(a){return{id:a[0],icon:a[1],name:a[2],desc:a[3],test:a[4]};});
 
 function toast(msg){var el=document.createElement("div");el.className="toast";el.textContent=msg;$("toasts").appendChild(el);
@@ -906,17 +965,34 @@ function renderCalendar(){
   return "<span><i style=\"background:"+s.color+'"></i>'+s.icon+" "+esc(s.name)+"</span>";}).join("");
  renderDayDetail();}
 function renderDayDetail(){
- var d=parseDate(selDate),ts=tasksOn(selDate);
+ var d=parseDate(selDate),ts=tasksOn(selDate),dow=d.getDay();
+ var dayIdx=(dow>=1&&dow<=5)?dow-1:-1;
+ var classes=dayIdx===-1?[]:daySlots(DAYS[dayIdx]).filter(function(x){return x[2]!=="Recreo";});
+ var dayNotes=classNotes().filter(function(n){return n.date===selDate;});
  var title=d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
  $("dayDetail").innerHTML='<h3 style="font-size:1.25rem;text-transform:capitalize">📌 '+esc(title)+
   (selDate===todayStr()?" (hoy)":"")+"</h3>"+
-  (ts.length?ts.map(taskHTML).join(""):'<p class="empty" style="margin-top:10px">Nada este día. 🎈</p>')+
-  '<button class="btn" type="button" id="addThatDay" style="margin-top:14px">➕ Añadir algo este día</button>';
+  (classes.length?'<p class="empty" style="margin-top:10px">🎒 Clases de este día según tu horario. Toca una para añadir apuntes o una tarea de esa asignatura:</p>'+
+   '<div class="cal-classes">'+classes.map(function(x,i){
+    var meta=schedSubj(x[2]),has=!!noteFor(selDate,x[2],x[0]);
+    return '<button type="button" class="cal-class-btn" data-cal-class="'+i+'">'+meta.icon+" "+esc(x[2])+
+     " <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+(has?" · 📝":"")+"</small></button>";}).join("")+"</div>"
+   :'<p class="empty" style="margin-top:10px">Sin clases este día según tu horario 🎈</p>')+
+  (dayNotes.length?'<p style="font-weight:900;margin-top:8px">📝 Apuntes de este día: '+
+   dayNotes.map(function(n){return esc(n.subject);}).join(" · ")+
+   ' <button class="btn ghost" type="button" id="dayNotesBtn" style="padding:6px 12px">Ver en Notas</button></p>':"")+
+  (ts.length?ts.map(taskHTML).join(""):'<p class="empty" style="margin-top:10px">Sin tareas este día. 🎈</p>')+
+  '<button class="btn" type="button" id="addThatDay" style="margin-top:14px">➕ Añadir tarea este día</button>';
  bindTaskButtons($("dayDetail"));
+ Array.prototype.forEach.call($("dayDetail").querySelectorAll("[data-cal-class]"),function(b){
+  b.addEventListener("click",function(){
+   var x=classes[+b.getAttribute("data-cal-class")];if(!x)return;
+   openClassPanel({date:selDate,dayName:DAYS[dayIdx],subject:x[2],start:x[0],end:x[1]},"task");});});
+ var nb=$("dayNotesBtn");if(nb)nb.addEventListener("click",function(){goTo("notas");});
  $("addThatDay").addEventListener("click",function(){
-  $("taskDate").value=selDate;
-  goTo("tareas");
-  setTimeout(function(){$("taskTitle").focus();},350);});}
+  var first=classes[0]||["08:15","09:10","Otra"];
+  openClassPanel({date:selDate,dayName:dayIdx===-1?"":DAYS[dayIdx],
+   subject:first[2],start:first[0],end:first[1]},"task");});}
 $("calPrev").addEventListener("click",function(){
  if(calView==="mes")calCursor.setMonth(calCursor.getMonth()-1);else calCursor.setDate(calCursor.getDate()-7);
  renderCalendar();});
@@ -1090,8 +1166,161 @@ $("deleteDeck").addEventListener("click",function(){
  if(state.decks.length<=1){toast("Tiene que quedar al menos un mazo 📚");return;}
  state.decks.splice(deckIdx,1);deckIdx=0;cardIdx=0;save();renderDecks();renderCard();toast("Mazo borrado 🗑");});
 
+
+/* ---------- Apuntes y tareas por clase (horario) ---------- */
+var SUBJ_MAP={"Lengua Castellana y Literatura":"Lengua","Biología y Geología":"Biología",
+ "Geografía e Historia":"Historia","Tecnología y Digitalización":"Tecnología","Tutoría":"Otra","Recreo":"Otra"};
+function taskSubjectOf(name){return SUBJ_MAP[name]||name;}
+function classNotes(){if(!Array.isArray(state.classNotes))state.classNotes=[];return state.classNotes;}
+function noteFor(date,subject,start){
+ return classNotes().filter(function(n){return n.date===date&&n.subject===subject&&n.start===start;})[0]||null;}
+function nextDateForWeekday(di){
+ var now=new Date(),dow=now.getDay(),todayIdx=(dow>=1&&dow<=5)?dow-1:-1,diff;
+ if(todayIdx===-1)diff=(dow===6?2:1)+di;
+ else{diff=di-todayIdx;if(diff<0)diff+=7;}
+ return addDaysStr(diff);}
+function focusClass(){
+ var now=new Date(),dow=now.getDay(),nowMin=now.getHours()*60+now.getMinutes();
+ var todayIdx=(dow>=1&&dow<=5)?dow-1:-1;
+ function pack(di,date,slot,label,isNow){
+  return{dayIdx:di,dayName:DAYS[di],date:date,start:slot[0],end:slot[1],subject:slot[2],label:label,isNow:!!isNow};}
+ function nextSchoolDay(fromIdx){
+  for(var k=1;k<=7;k++){var di=(fromIdx+k)%5;
+   var slots=daySlots(DAYS[di]).filter(function(x){return x[2]!=="Recreo";});
+   if(slots.length)return pack(di,di===fromIdx&&todayIdx!==-1?addDaysStr(7):nextDateForWeekday(di),slots[0],
+    di===0&&fromIdx>=4?"El lunes empieza":"Siguiente clase",false);}
+  return null;}
+ if(todayIdx===-1){var wk=nextSchoolDay(4);if(wk)wk.label="El lunes empiezas con";return wk;}
+ var slots=daySlots(DAYS[todayIdx]),cur=null,next=null;
+ slots.forEach(function(x){
+  if(toMin(x[0])<=nowMin&&nowMin<toMin(x[1]))cur=x;
+  if(!next&&x[2]!=="Recreo"&&toMin(x[0])>nowMin)next=x;});
+ if(cur&&cur[2]!=="Recreo")return pack(todayIdx,todayStr(),cur,"Ahora estás en",true);
+ if(next)return pack(todayIdx,todayStr(),next,cur?"Recreo · después toca":"Siguiente clase",false);
+ return nextSchoolDay(todayIdx);}
+function renderHomeClass(){
+ var box=$("homeClass");if(!box)return;
+ var f=focusClass();
+ if(!f){box.innerHTML='<p class="hc-kicker">Tu horario</p><h3>Sin clases apuntadas</h3><p>Edita tu horario para ver aquí tu clase actual.</p>';return;}
+ var meta=schedSubj(f.subject),note=noteFor(f.date,f.subject,f.start);
+ var pending=state.tasks.filter(function(t){return !t.done&&t.subject===taskSubjectOf(f.subject);}).length;
+ var when=f.date===todayStr()?"hoy":fmtDate(f.date);
+ box.innerHTML='<p class="hc-kicker">'+meta.icon+" "+esc(f.label)+"</p>"+
+  "<h3>"+esc(f.subject)+"</h3>"+
+  "<p>"+esc(f.dayName)+" ("+esc(when)+") · "+fmtTime(f.start)+"–"+fmtTime(f.end)+
+  (note?" · 📝 Ya tienes apuntes de esta clase":"")+
+  (pending?" · ✅ "+pending+(pending===1?" tarea pendiente":" tareas pendientes")+" de esta asignatura":"")+"</p>"+
+  '<div class="hc-btns">'+
+  '<button class="btn mint" type="button" id="homeNotesBtn">📝 '+(note?"Ver / editar apuntes":"Añadir apuntes de esta hora")+"</button>"+
+  '<button class="btn" type="button" id="homeTaskBtn">✅ Añadir tarea de '+esc(taskSubjectOf(f.subject))+"</button>"+
+  '<button class="btn ghost" type="button" data-goto="horario">Ver horario</button></div>';
+ bindGoto(box);
+ $("homeNotesBtn").addEventListener("click",function(){openClassPanel(f,"notes");});
+ $("homeTaskBtn").addEventListener("click",function(){openClassPanel(f,"task");});}
+var panelCtx=null;
+function panelNote(){return panelCtx?noteFor(panelCtx.date,panelCtx.subject,panelCtx.start):null;}
+function renderPanelTasks(){
+ if(!panelCtx)return;
+ var ts=state.tasks.filter(function(t){return t.date===$("panelTaskDate").value&&t.subject===taskSubjectOf(panelCtx.subject);});
+ $("panelDayTasks").innerHTML=ts.length?'<p class="empty" style="margin-top:10px">Ya tienes esto ese día:</p>'+ts.map(taskHTML).join(""):"";
+ bindTaskButtons($("panelDayTasks"));}
+function fillPanelNote(){
+ var n=panelNote();
+ $("panelNotes").value=n?n.text:"";
+ $("panelNotesInfo").textContent=n?"Guardados · se pueden editar aquí o en Notas":"Todavía sin apuntes de esta clase";
+ $("classPanelSub").textContent=panelCtx.dayName+" · "+fmtDate(panelCtx.date)+" ("+panelCtx.date+") · "+
+  fmtTime(panelCtx.start)+"–"+fmtTime(panelCtx.end);
+ $("classPanelTitle").textContent=schedSubj(panelCtx.subject).icon+" "+panelCtx.subject;
+ renderPanelTasks();}
+function openClassPanel(ctx,focus){
+ panelCtx={date:ctx.date,dayName:ctx.dayName||DAYS[(parseDate(ctx.date).getDay()+6)%7]||"",
+  subject:ctx.subject,start:ctx.start||"08:15",end:ctx.end||"09:10"};
+ if(panelCtx.subject==="Recreo")panelCtx.subject="Otra";
+ $("panelSubject").innerHTML=SCHED_NAMES.filter(function(n){return n!=="Recreo";}).map(function(n){
+  return "<option"+(n===panelCtx.subject?" selected":"")+">"+esc(n)+"</option>";}).join("");
+ if(SCHED_NAMES.indexOf(panelCtx.subject)===-1)
+  $("panelSubject").innerHTML="<option selected>"+esc(panelCtx.subject)+"</option>"+$("panelSubject").innerHTML;
+ $("panelDate").value=panelCtx.date;
+ $("panelTaskDate").value=panelCtx.date;
+ $("panelTaskTitle").value="";
+ fillPanelNote();
+ $("classPanelBack").classList.add("open");
+ setTimeout(function(){$(focus==="task"?"panelTaskTitle":"panelNotes").focus();},80);}
+function closeClassPanel(){$("classPanelBack").classList.remove("open");}
+$("classPanelClose").addEventListener("click",closeClassPanel);
+$("classPanelBack").addEventListener("click",function(e){if(e.target===this)closeClassPanel();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeClassPanel();});
+$("panelSubject").addEventListener("change",function(){if(panelCtx){panelCtx.subject=this.value;fillPanelNote();}});
+$("panelDate").addEventListener("change",function(){
+ if(!panelCtx||!this.value)return;panelCtx.date=this.value;
+ var dow=parseDate(this.value).getDay();
+ panelCtx.dayName=(dow>=1&&dow<=5)?DAYS[dow-1]:parseDate(this.value).toLocaleDateString("es-ES",{weekday:"long"});
+ $("panelTaskDate").value=this.value;fillPanelNote();});
+$("panelTaskDate").addEventListener("change",renderPanelTasks);
+$("panelSaveNotes").addEventListener("click",function(){
+ if(!panelCtx)return;
+ var text=$("panelNotes").value.trim(),existing=panelNote();
+ if(!text){toast("✏️ Escribe algo primero y luego guarda los apuntes");return;}
+ if(existing){existing.text=text;existing.updated=Date.now();save();fillPanelNote();renderAll();
+  toast("📝 Apuntes actualizados");return;}
+ classNotes().push({id:uid(),date:panelCtx.date,dayName:panelCtx.dayName,subject:panelCtx.subject,
+  start:panelCtx.start,end:panelCtx.end,text:text,created:Date.now(),updated:Date.now()});
+ save();fillPanelNote();
+ $("mascotSpeech").textContent="¡Apuntes guardados! Eso es estudiar como un pro 📝";
+ gainXP(10,"apuntes de "+taskSubjectOf(panelCtx.subject)+" 📝");});
+$("panelSaveTask").addEventListener("click",function(){
+ if(!panelCtx)return;
+ var title=$("panelTaskTitle").value.trim();
+ if(!title){toast("✏️ Escribe qué hay que hacer");$("panelTaskTitle").focus();return;}
+ var date=$("panelTaskDate").value||panelCtx.date;
+ state.tasks.push({id:uid(),title:title,type:$("panelTaskType").value,
+  subject:taskSubjectOf(panelCtx.subject),date:date,priority:$("panelTaskPriority").value,
+  points:parseInt($("panelTaskPoints").value,10),done:false});
+ save();$("panelTaskTitle").value="";checkTrophies();renderPanelTasks();
+ gainXP(5,"tarea añadida para el "+fmtDate(date)+" ✅");});
+function renderClassNotesList(){
+ var list=$("classNotesList");if(!list)return;
+ var sel=$("noteSubjectFilter"),cur=sel.value;
+ var subjects=[];classNotes().forEach(function(n){if(subjects.indexOf(n.subject)===-1)subjects.push(n.subject);});
+ sel.innerHTML='<option value="">Todas</option>'+subjects.sort().map(function(n){
+  return "<option"+(n===cur?" selected":"")+">"+esc(n)+"</option>";}).join("");
+ var q=($("noteSearch").value||"").toLowerCase().trim(),filterSubj=sel.value;
+ var notes=classNotes().filter(function(n){
+  return(!filterSubj||n.subject===filterSubj)&&
+   (!q||(n.subject+" "+n.text+" "+n.date).toLowerCase().indexOf(q)>-1);})
+  .sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.start<b.start?-1:1);});
+ if(document.activeElement&&list.contains(document.activeElement)&&document.activeElement.tagName==="TEXTAREA")return;
+ list.innerHTML=notes.length?notes.map(function(n){
+  var meta=schedSubj(n.subject);
+  return '<div class="note-card"><div class="note-head">'+
+   '<span class="subj-chip" style="background:'+meta.color+'26;color:'+meta.color+'"><i style="background:'+meta.color+'"></i>'+meta.icon+" "+esc(n.subject)+"</span>"+
+   '<span class="badge">📅 '+esc(n.dayName||"")+" · "+fmtDate(n.date)+" · "+fmtTime(n.start)+"–"+fmtTime(n.end)+"</span></div>"+
+   '<textarea rows="4" data-note-text="'+n.id+'" aria-label="Apuntes de '+esc(n.subject)+' del '+esc(n.date)+'">'+esc(n.text)+"</textarea>"+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'+
+   '<button class="btn mint" type="button" data-note-save="'+n.id+'">💾 Guardar cambios</button>'+
+   '<button class="btn ghost" type="button" data-note-task="'+n.id+'">✅ Añadir tarea de esta asignatura</button>'+
+   '<button class="btn ghost" type="button" data-note-del="'+n.id+'">🗑 Borrar apuntes</button></div></div>';}).join("")
+  :'<p class="empty">Todavía no hay apuntes'+(q||filterSubj?" con ese filtro":"")+
+   '. En Inicio pulsa «Añadir apuntes de esta hora» o toca una clase en Horario. 📝</p>';
+ Array.prototype.forEach.call(list.querySelectorAll("[data-note-save]"),function(b){
+  b.addEventListener("click",function(){
+   var n=classNotes().filter(function(x){return x.id===b.getAttribute("data-note-save");})[0];if(!n)return;
+   var ta=list.querySelector('[data-note-text="'+n.id+'"]');
+   n.text=ta.value.trim();n.updated=Date.now();save();toast("📝 Apuntes guardados");renderHomeClass();});});
+ Array.prototype.forEach.call(list.querySelectorAll("[data-note-del]"),function(b){
+  b.addEventListener("click",function(){
+   state.classNotes=classNotes().filter(function(x){return x.id!==b.getAttribute("data-note-del");});
+   save();renderAll();toast("Apuntes borrados 🗑");});});
+ Array.prototype.forEach.call(list.querySelectorAll("[data-note-task]"),function(b){
+  b.addEventListener("click",function(){
+   var n=classNotes().filter(function(x){return x.id===b.getAttribute("data-note-task");})[0];if(!n)return;
+   openClassPanel({date:n.date,dayName:n.dayName,subject:n.subject,start:n.start,end:n.end},"task");});});}
+$("noteSearch").addEventListener("input",renderClassNotesList);
+$("noteSubjectFilter").addEventListener("change",renderClassNotesList);
+
 /* ---------- Notas y horario ---------- */
 function renderNotes(){
+ renderClassNotesList();
  if(document.activeElement!==$("notes"))$("notes").value=state.notes||"";
  $("notesInfo").textContent=state.notes?("Guardado automáticamente · "+state.notes.trim().split(/\s+/).filter(Boolean).length+" palabras"):"";}
 
@@ -1157,6 +1386,7 @@ function renderNow(){
   (chips.length?'<div class="tomorrow"><span class="lbl">🎒 '+esc(info.nextLabel)+" toca:</span>"+chips.join("")+"</div>":"");
  $("nowStripIcon").textContent=info.icon;
  $("nowStripText").innerHTML=esc(info.strip)+"<small>"+esc(info.stripSub)+"</small>";
+ renderHomeClass();
  return info;}
 function renderSchedule(){
  var info=renderNow();
@@ -1176,10 +1406,16 @@ function renderSchedule(){
      "<span>–</span>"+
      '<input type="time" value="'+x[1]+'" data-sched-field="end" data-sched-day="'+day+'" data-sched-idx="'+i+'" aria-label="Hora de fin">'+
      '<button type="button" class="del" data-sched-del="'+day+":"+i+'" aria-label="Borrar esta clase del '+day+'">🗑</button></div></div>';}
-   return '<div class="slot'+(x[2]==="Recreo"?" break":"")+(isNow?" now":"")+'" style="background:'+meta.color+'1f">'+
+   if(x[2]==="Recreo")return '<div class="slot break" style="background:'+meta.color+'1f">'+
     '<span class="slot-ic" aria-hidden="true">'+meta.icon+"</span>"+
-    '<span class="slot-main"><b>'+esc(x[2])+"</b><small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+"</small></span>"+
-    (isNow?'<span class="now-chip">AHORA</span>':"")+"</div>";}).join("");
+    '<span class="slot-main"><b>'+esc(x[2])+"</b><small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+"</small></span></div>";
+   var nCount=classNotes().filter(function(n){return n.subject===x[2]&&n.start===x[0]&&n.dayName===day;}).length;
+   return '<button type="button" class="slot'+(isNow?" now":"")+'" data-slot-day="'+di+'" data-slot-idx="'+i+
+    '" style="background:'+meta.color+'1f" aria-label="Añadir apuntes o tarea de '+esc(x[2])+" el "+day+" de "+fmtTime(x[0])+" a "+fmtTime(x[1])+'">'+
+    '<span class="slot-ic" aria-hidden="true">'+meta.icon+"</span>"+
+    '<span class="slot-main"><b>'+esc(x[2])+"</b><small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+
+    (nCount?" · 📝 "+nCount+(nCount===1?" apunte":" apuntes"):"")+"</small></span>"+
+    (isNow?'<span class="now-chip">AHORA</span>':'<span class="slot-plus">＋ Apuntes / tarea</span>')+"</button>";}).join("");
   if(!slots.length)body='<p class="empty" style="margin-top:8px">Sin clases 🎉</p>';
   if(schedEditing)body+='<button type="button" class="add-slot" data-sched-add="'+day+'">➕ Añadir clase</button>';
   else if(slots.length)body+='<p class="day-end">🏠 A casa a las '+fmtTime(slots[slots.length-1][1])+"</p>";
@@ -1213,7 +1449,12 @@ function renderSchedule(){
    var end=pad(Math.floor(endMin/60))+":"+pad(endMin%60);
    arr.push([start,end,"Otra"]);
    arr.sort(function(a,b2){return a[0]<b2[0]?-1:1;});
-   save();renderSchedule();toast("Clase añadida el "+day+" ➕");});});}
+   save();renderSchedule();toast("Clase añadida el "+day+" ➕");});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-slot-day]"),function(b){
+  b.addEventListener("click",function(){
+   var di=+b.getAttribute("data-slot-day"),idx=+b.getAttribute("data-slot-idx");
+   var slot=daySlots(DAYS[di])[idx];if(!slot)return;
+   openClassPanel({date:nextDateForWeekday(di),dayName:DAYS[di],subject:slot[2],start:slot[0],end:slot[1]},"notes");});});}
 $("schedEditBtn").addEventListener("click",function(){
  schedEditing=!schedEditing;schedResetArmed=false;
  this.textContent=schedEditing?"✔ Listo":"✏️ Editar horario";
