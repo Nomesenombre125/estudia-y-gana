@@ -256,6 +256,12 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 .edit-times .del{width:36px;height:36px;flex:0 0 auto}
 .add-slot{width:100%;margin-top:9px;border:2px dashed var(--line);background:transparent;color:var(--muted);border-radius:14px;padding:9px;font-family:var(--display);font-weight:700}
 .add-slot:hover{border-color:var(--violet);color:var(--violet)}
+.slot.edit label{margin:0;font-size:.78rem}
+.edit-color{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.82rem;color:var(--muted)}
+.edit-color input[type=color],.ob-slot input[type=color]{width:46px;height:36px;min-height:36px;padding:3px;border-radius:12px;cursor:pointer;background:var(--card);flex:0 0 auto}
+.edit-color .del{width:32px;height:32px;font-size:.95rem}
+.ob-slot .ob-custom{grid-column:1/4}
+.ob-slot .ob-color{display:flex;align-items:center;gap:7px;font-weight:900;font-size:.82rem;color:var(--muted)}
 .shop,.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
 .shop-item,.trophy{border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:24px;padding:18px;text-align:center}
 .shop-item .emo{font-size:2.6rem}.shop-item b{display:block;margin:8px 0 4px;font-family:var(--display);font-size:1.08rem}
@@ -420,7 +426,7 @@ body.parents-preview .userbar{display:none!important}
 .ob-slot{display:grid;grid-template-columns:118px 118px 1fr auto;gap:9px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px;margin-top:9px}
 .ob-slot input,.ob-slot select{background:var(--card);padding:8px 10px;border-radius:12px;min-height:40px}
 @media(max-width:640px){.ob-grid{grid-template-columns:1fr}.onboard-head h3{font-size:1.55rem}
-.ob-slot{grid-template-columns:1fr 1fr auto}.ob-slot select{grid-column:1/-1;order:4}.userbar .btn{flex:1}}
+.ob-slot{grid-template-columns:1fr 1fr auto}.ob-slot select{grid-column:1/-1;order:4}.ob-slot .ob-custom{grid-column:1/-1;order:5}.ob-slot .ob-color{grid-column:1/-1;order:6}.userbar .btn{flex:1}}
 @media print{body{background:#fff}.schedule{width:auto;margin-left:0}.nav,.footer,#toasts,#confetti,.no-print,#soloExitBar,.parents-actions,.userbar,#onboardBack{display:none!important}
 .tabpanel{display:none!important}#padres{display:block!important}.card,.stat,.parents-hero{box-shadow:none}.wrap{padding:0}}
 </style>
@@ -622,7 +628,7 @@ body.parents-preview .userbar{display:none!important}
 <label for="notes">Mis notas rápidas</label>
 <textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
 <p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
-</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu semana de clase, de lunes a viernes, con recreos. <b>Toca cualquier clase</b> (por ejemplo, miércoles Educación Física a 2ª hora) para añadir apuntes o una tarea de ese día.</p></div>
+</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu semana de clase, de lunes a viernes, con recreos. <b>Toca cualquier clase</b> (por ejemplo, miércoles Educación Física a 2ª hora) para añadir apuntes o una tarea de ese día. Con <b>✏️ Editar horario</b> puedes añadir clases y ponerles un <b>nombre personalizado</b> (ej.: Taller de robótica) y su color.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="schedResetBtn" type="button" style="display:none">↺ Restaurar horario</button><button class="btn ghost" id="schedEditBtn" type="button">✏️ Editar horario</button></div></div>
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
@@ -746,7 +752,7 @@ body.parents-preview .userbar{display:none!important}
 </div>
 </div>
 <div id="obStep2" style="display:none">
-<p class="panel-sub">Este es tu horario semanal, ya precargado. Cambia asignaturas y horas si hace falta: en la vista de tus padres aparecerá con tu nombre y tu curso.</p>
+<p class="panel-sub">Este es tu horario semanal, ya precargado. Cambia asignaturas y horas si hace falta, o elige «✏️ Nombre personalizado» para poner el tuyo (ej.: Taller de robótica) y su color: en la vista de tus padres aparecerá con tu nombre y tu curso.</p>
 <div class="ob-day-tabs" id="obDayTabs" role="group" aria-label="Día de la semana"></div>
 <div id="obSlots"></div>
 <button class="add-slot" type="button" id="obAddSlot">➕ Añadir clase a este día</button>
@@ -778,7 +784,7 @@ var SUBJECTS=[
  {name:"Tecnología",icon:"💻",color:"#0891b2"},{name:"Educación Física",icon:"⚽",color:"#ea580c"},
  {name:"Historia",icon:"🏛️",color:"#b45309"},{name:"Física y Química",icon:"🧪",color:"#0d9488"},
  {name:"Geografía",icon:"🌍",color:"#65a30d"},{name:"Otra",icon:"📌",color:"#64748b"}];
-function subj(name){for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].name===name)return SUBJECTS[i];return SUBJECTS[SUBJECTS.length-1];}
+function subj(name){for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].name===name)return SUBJECTS[i];var m=schedSubj(name);return{name:name,icon:m.icon,color:m.color};}
 var DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes"];
 /* Horario semanal por defecto (solo asignaturas y horas). Editable en la pestaña Horario. */
 var SCHED_SUBJECTS={
@@ -794,7 +800,24 @@ var SCHED_SUBJECTS={
  "Recreo":{icon:"🥪",color:"#94a3b8"},
  "Otra":{icon:"📌",color:"#64748b"}};
 var SCHED_NAMES=Object.keys(SCHED_SUBJECTS);
-function schedSubj(name){return SCHED_SUBJECTS[name]||SCHED_SUBJECTS["Otra"];}
+function validHex(c){return /^#[0-9a-f]{6}$/i.test(c||"");}
+function isCustomName(name){return SCHED_NAMES.indexOf(name)===-1;}
+function slotBase(x){if(x&&SCHED_NAMES.indexOf(x[4])>-1)return x[4];
+ return (x&&SCHED_NAMES.indexOf(x[2])>-1)?x[2]:"Otra";}
+function schedSubj(name,slot){
+ var base=SCHED_SUBJECTS[name]||{icon:"✏️",color:"#7c3aed"};
+ var color=base.color,own=slot?(Array.isArray(slot)?slot[3]:slot.color):"";
+ if(validHex(own))color=own;
+ else if(typeof state!=="undefined"&&state&&state.timetable){
+  for(var di=0;di<DAYS.length;di++){var arr=state.timetable[DAYS[di]]||[];
+   for(var i=0;i<arr.length;i++)if(arr[i][2]===name&&validHex(arr[i][3])){color=arr[i][3];di=DAYS.length;break;}}}
+ return{icon:base.icon,color:color};}
+function customSubjectNames(){
+ var out=[];
+ if(typeof state!=="undefined"&&state&&state.timetable)DAYS.forEach(function(day){
+  (state.timetable[day]||[]).forEach(function(x){
+   if(isCustomName(x[2])&&out.indexOf(x[2])===-1)out.push(x[2]);});});
+ return out;}
 function defaultTimetable(){return{
  "Lunes":[["08:15","09:10","Lengua Castellana y Literatura"],["09:10","10:05","Inglés"],["10:05","10:30","Recreo"],["10:30","11:25","Física y Química"],["11:25","12:20","Geografía e Historia"],["12:20","12:40","Recreo"],["12:40","13:35","Matemáticas"],["13:35","14:30","Biología y Geología"],["14:30","15:25","Tutoría"]],
  "Martes":[["08:15","09:10","Física y Química"],["09:10","10:05","Inglés"]],
@@ -846,7 +869,10 @@ function load(){
   var arr=s.timetable[day];
   if(!Array.isArray(arr)){s.timetable[day]=dt[day];return;}
   s.timetable[day]=arr.filter(function(x){return Array.isArray(x)&&x.length>=3&&/^\d{2}:\d{2}$/.test(x[0])&&/^\d{2}:\d{2}$/.test(x[1]);})
-   .map(function(x){return [x[0],x[1],String(x[2])];})
+   .map(function(x){var row=[x[0],x[1],String(x[2]).trim().slice(0,60)||"Otra"];
+    if(validHex(x[3]))row[3]=String(x[3]).toLowerCase();
+    if(SCHED_NAMES.indexOf(x[4])>-1)row[4]=x[4];
+    return row;})
    .sort(function(a,b){return a[0]<b[0]?-1:1;});});
  if(s.flashcardsReviewed!==undefined&&s.flashReviewed===0)s.flashReviewed=s.flashcardsReviewed;
  return s;}
@@ -1201,6 +1227,7 @@ function bindTaskButtons(root){
    if(editingTimeId===b.getAttribute("data-del"))editingTimeId=null;state.tasks=state.tasks.filter(function(x){return x.id!==b.getAttribute("data-del");});
    save();renderAll();toast("Borrado 🗑");});});}
 function renderTasks(){
+ fillTaskSubjects();
  var list=state.tasks.filter(function(t){
   if(filter==="hoy")return t.date===todayStr();
   if(filter==="semana")return t.date>=todayStr()&&t.date<=addDaysStr(6);
@@ -1225,7 +1252,11 @@ function renderTasks(){
   if(g!==lastGroup){html+='<h3 class="group-title">'+esc(g)+"</h3>";lastGroup=g;}
   html+=taskHTML(t);});
  $("taskList").innerHTML=html;bindTaskButtons($("taskList"));}
-$("taskSubject").innerHTML=SUBJECTS.map(function(s){return "<option>"+esc(s.name)+"</option>";}).join("");
+function fillTaskSubjects(){
+ var sel=$("taskSubject"),cur=sel.value;
+ var names=SUBJECTS.map(function(s){return s.name;}).concat(customSubjectNames());
+ sel.innerHTML=names.map(function(n){return "<option"+(n===cur?" selected":"")+">"+esc(n)+"</option>";}).join("");}
+fillTaskSubjects();
 $("taskDate").value=todayStr();
 $("taskForm").addEventListener("submit",function(e){e.preventDefault();
  var title=$("taskTitle").value.trim();if(!title)return;
@@ -1289,7 +1320,9 @@ function renderCalendar(){
  Array.prototype.forEach.call(body.querySelectorAll("[data-day]"),function(b){
   b.addEventListener("click",function(){selDate=b.getAttribute("data-day");renderCalendar();});});
  $("calLegend").innerHTML=SUBJECTS.map(function(s){
-  return "<span><i style=\"background:"+s.color+'"></i>'+s.icon+" "+esc(s.name)+"</span>";}).join("");
+  return "<span><i style=\"background:"+s.color+'"></i>'+s.icon+" "+esc(s.name)+"</span>";}).join("")+
+  customSubjectNames().map(function(n){var m=schedSubj(n);
+   return "<span><i style=\"background:"+m.color+'"></i>'+m.icon+" "+esc(n)+"</span>";}).join("");
  renderDayDetail();}
 function renderDayDetail(){
  var d=parseDate(selDate),ts=tasksOn(selDate),dow=d.getDay();
@@ -1301,8 +1334,8 @@ function renderDayDetail(){
   (selDate===todayStr()?" (hoy)":"")+"</h3>"+
   (classes.length?'<p class="empty" style="margin-top:10px">🎒 Clases de este día según tu horario. Toca una para añadir apuntes o una tarea de esa asignatura:</p>'+
    '<div class="cal-classes">'+classes.map(function(x,i){
-    var meta=schedSubj(x[2]),has=!!noteFor(selDate,x[2],x[0]);
-    return '<button type="button" class="cal-class-btn" data-cal-class="'+i+'">'+meta.icon+" "+esc(x[2])+
+    var meta=schedSubj(x[2],x),has=!!noteFor(selDate,x[2],x[0]);
+    return '<button type="button" class="cal-class-btn" data-cal-class="'+i+'" style="border-color:'+meta.color+';background:'+meta.color+'1f">'+meta.icon+" "+esc(x[2])+
      " <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+(has?" · 📝":"")+"</small></button>";}).join("")+"</div>"
    :'<p class="empty" style="margin-top:10px">Sin clases este día según tu horario 🎈</p>')+
   (dayNotes.length?'<p style="font-weight:900;margin-top:8px">📝 Apuntes de este día: '+
@@ -1314,7 +1347,7 @@ function renderDayDetail(){
  Array.prototype.forEach.call($("dayDetail").querySelectorAll("[data-cal-class]"),function(b){
   b.addEventListener("click",function(){
    var x=classes[+b.getAttribute("data-cal-class")];if(!x)return;
-   openClassPanel({date:selDate,dayName:DAYS[dayIdx],subject:x[2],start:x[0],end:x[1]},"task");});});
+   openClassPanel({date:selDate,dayName:DAYS[dayIdx],subject:x[2],start:x[0],end:x[1],color:x[3]||""},"task");});});
  var nb=$("dayNotesBtn");if(nb)nb.addEventListener("click",function(){goTo("notas");});
  $("addThatDay").addEventListener("click",function(){
   var first=classes[0]||["08:15","09:10","Otra"];
@@ -1510,7 +1543,7 @@ function focusClass(){
  var now=new Date(),dow=now.getDay(),nowMin=now.getHours()*60+now.getMinutes();
  var todayIdx=(dow>=1&&dow<=5)?dow-1:-1;
  function pack(di,date,slot,label,isNow){
-  return{dayIdx:di,dayName:DAYS[di],date:date,start:slot[0],end:slot[1],subject:slot[2],label:label,isNow:!!isNow};}
+  return{dayIdx:di,dayName:DAYS[di],date:date,start:slot[0],end:slot[1],subject:slot[2],color:slot[3]||"",label:label,isNow:!!isNow};}
  function nextSchoolDay(fromIdx){
   for(var k=1;k<=7;k++){var di=(fromIdx+k)%5;
    var slots=daySlots(DAYS[di]).filter(function(x){return x[2]!=="Recreo";});
@@ -1529,7 +1562,7 @@ function renderHomeClass(){
  var box=$("homeClass");if(!box)return;
  var f=focusClass();
  if(!f){box.innerHTML='<p class="hc-kicker">Tu horario</p><h3>Sin clases apuntadas</h3><p>Edita tu horario para ver aquí tu clase actual.</p>';return;}
- var meta=schedSubj(f.subject),note=noteFor(f.date,f.subject,f.start);
+ var meta=schedSubj(f.subject,f),note=noteFor(f.date,f.subject,f.start);
  var pending=state.tasks.filter(function(t){return !t.done&&t.subject===taskSubjectOf(f.subject);}).length;
  var when=f.date===todayStr()?"hoy":fmtDate(f.date);
  box.innerHTML='<p class="hc-kicker">'+meta.icon+" "+esc(f.label)+"</p>"+
@@ -1557,11 +1590,11 @@ function fillPanelNote(){
  $("panelNotesInfo").textContent=n?"Guardados · se pueden editar aquí o en Notas":"Todavía sin apuntes de esta clase";
  $("classPanelSub").textContent=panelCtx.dayName+" · "+fmtDate(panelCtx.date)+" ("+panelCtx.date+") · "+
   fmtTime(panelCtx.start)+"–"+fmtTime(panelCtx.end);
- $("classPanelTitle").textContent=schedSubj(panelCtx.subject).icon+" "+panelCtx.subject;
+ $("classPanelTitle").textContent=schedSubj(panelCtx.subject,panelCtx).icon+" "+panelCtx.subject;
  renderPanelTasks();}
 function openClassPanel(ctx,focus){
  panelCtx={date:ctx.date,dayName:ctx.dayName||DAYS[(parseDate(ctx.date).getDay()+6)%7]||"",
-  subject:ctx.subject,start:ctx.start||"08:15",end:ctx.end||"09:10"};
+  subject:ctx.subject,start:ctx.start||"08:15",end:ctx.end||"09:10",color:ctx.color||""};
  if(panelCtx.subject==="Recreo")panelCtx.subject="Otra";
  $("panelSubject").innerHTML=SCHED_NAMES.filter(function(n){return n!=="Recreo";}).map(function(n){
   return "<option"+(n===panelCtx.subject?" selected":"")+">"+esc(n)+"</option>";}).join("");
@@ -1689,7 +1722,7 @@ function nowInfo(){
  info.kicker=DAYS[todayIdx]+" · "+pad(now.getHours())+":"+pad(now.getMinutes());
  if(cur){
   var left=toMin(cur[1])-nowMin,isBreak=cur[2]==="Recreo";
-  info.icon=isBreak?"🥪":schedSubj(cur[2]).icon;
+  info.icon=isBreak?"🥪":schedSubj(cur[2],cur).icon;
   info.title=isBreak?"¡Recreo! 🥪":"Ahora toca: "+cur[2];
   info.sub=fmtTime(cur[0])+"–"+fmtTime(cur[1])+" · quedan "+left+" min"+
    (next?". Después: "+next[2]+" a las "+fmtTime(next[0])+".":". Es lo último de hoy, ¡casi a casa! 🏠");
@@ -1697,7 +1730,7 @@ function nowInfo(){
   info.stripSub=next?("Después: "+next[2]+" a las "+fmtTime(next[0])):"Lo último de hoy 🏠";
  }else if(next){
   var wait=toMin(next[0])-nowMin,started=slots.length&&nowMin>=toMin(slots[0][0]);
-  info.icon=schedSubj(next[2]).icon;
+  info.icon=schedSubj(next[2],next).icon;
   info.title=(started?"Siguiente clase: ":"Hoy empiezas con ")+next[2];
   info.sub="A las "+fmtTime(next[0])+" ("+fmtWait(wait)+") · "+fmtTime(next[0])+"–"+fmtTime(next[1])+".";
   info.strip=(started?"Siguiente: ":"Hoy empiezas con ")+next[2]+" a las "+fmtTime(next[0]);
@@ -1712,13 +1745,24 @@ function renderNow(){
  var seen={},chips=[];
  daySlots(info.nextDay).forEach(function(x){
   if(x[2]==="Recreo"||seen[x[2]])return;seen[x[2]]=1;
-  chips.push('<span class="chip">'+schedSubj(x[2]).icon+" "+esc(x[2])+"</span>");});
+  chips.push('<span class="chip">'+schedSubj(x[2],x).icon+" "+esc(x[2])+"</span>");});
  $("nowHero").innerHTML='<div class="now-kicker">'+esc(info.kicker)+"</div><h3>"+esc(info.title)+"</h3><p>"+esc(info.sub)+"</p>"+
   (chips.length?'<div class="tomorrow"><span class="lbl">🎒 '+esc(info.nextLabel)+" toca:</span>"+chips.join("")+"</div>":"");
  $("nowStripIcon").textContent=info.icon;
  $("nowStripText").innerHTML=esc(info.strip)+"<small>"+esc(info.stripSub)+"</small>";
  renderHomeClass();
  return info;}
+function migrateClassName(day,slot,oldName,newName){
+ if(!oldName||!newName||oldName===newName)return;
+ classNotes().forEach(function(n){
+  if(n.subject===oldName&&n.dayName===day&&n.start===slot[0])n.subject=newName;});
+ if(isCustomName(oldName))state.tasks.forEach(function(t){
+  if(t.subject===oldName)t.subject=newName;});}
+function refreshAfterScheduleEdit(){
+ renderSchedule();renderCalendar();renderParents();renderClassNotesList();fillTaskSubjects();}
+function focusCustomName(day,idx){
+ var inp=document.querySelector('[data-sched-custom][data-sched-day="'+day+'"][data-sched-idx="'+idx+'"]');
+ if(inp){inp.focus();inp.select();}}
 function renderSchedule(){
  var info=renderNow();
  $("schedule").innerHTML=DAYS.map(function(day,di){
@@ -1726,17 +1770,24 @@ function renderSchedule(){
   var classes=slots.filter(function(x){return x[2]!=="Recreo";}).length;
   var sub=slots.length?(fmtTime(slots[0][0])+"–"+fmtTime(slots[slots.length-1][1])+" · "+classes+(classes===1?" clase":" clases")):"Sin clases";
   var body=slots.map(function(x,i){
-   var meta=schedSubj(x[2]),isNow=di===info.todayIdx&&i===info.nowIdx;
+   var meta=schedSubj(x[2],x),isNow=di===info.todayIdx&&i===info.nowIdx;
    if(schedEditing){
+    var base=slotBase(x),custom=isCustomName(x[2]);
     var opts=SCHED_NAMES.map(function(n){
-     return '<option'+(n===x[2]?" selected":"")+">"+esc(n)+"</option>";}).join("");
-    if(SCHED_NAMES.indexOf(x[2])===-1)opts='<option selected>'+esc(x[2])+"</option>"+opts;
+     return '<option value="'+esc(n)+'"'+(!custom&&n===x[2]?" selected":"")+">"+esc(n)+"</option>";}).join("")+
+     '<option value="__custom__"'+(custom?" selected":"")+'>✏️ Nombre personalizado…</option>';
     return '<div class="slot edit" style="background:'+meta.color+'1f">'+
      '<select data-sched-field="subject" data-sched-day="'+day+'" data-sched-idx="'+i+'" aria-label="Asignatura del '+day+' a las '+fmtTime(x[0])+'">'+opts+"</select>"+
+     (custom?'<label>Nombre personalizado</label>'+
+      '<input type="text" maxlength="60" value="'+esc(x[2])+'" placeholder="Ej.: Taller de robótica" data-sched-custom data-sched-day="'+day+'" data-sched-idx="'+i+'" data-old="'+esc(x[2])+'" aria-label="Nombre personalizado de la clase del '+day+'">':"")+
      '<div class="edit-times"><input type="time" value="'+x[0]+'" data-sched-field="start" data-sched-day="'+day+'" data-sched-idx="'+i+'" aria-label="Hora de inicio">'+
      "<span>–</span>"+
      '<input type="time" value="'+x[1]+'" data-sched-field="end" data-sched-day="'+day+'" data-sched-idx="'+i+'" aria-label="Hora de fin">'+
-     '<button type="button" class="del" data-sched-del="'+day+":"+i+'" aria-label="Borrar esta clase del '+day+'">🗑</button></div></div>';}
+     '<button type="button" class="del" data-sched-del="'+day+":"+i+'" aria-label="Borrar esta clase del '+day+'">🗑</button></div>'+
+     '<div class="edit-color"><span>🎨 Color</span>'+
+     '<input type="color" value="'+meta.color+'" data-sched-color data-sched-day="'+day+'" data-sched-idx="'+i+'" aria-label="Color de '+esc(x[2])+'">'+
+     (validHex(x[3])?'<button type="button" class="del" data-sched-color-reset="'+day+":"+i+'" aria-label="Quitar el color personalizado de '+esc(x[2])+'" title="Color por defecto">↺</button>':"")+
+     "</div></div>";}
    if(x[2]==="Recreo")return '<div class="slot break" style="background:'+meta.color+'1f">'+
     '<span class="slot-ic" aria-hidden="true">'+meta.icon+"</span>"+
     '<span class="slot-main"><b>'+esc(x[2])+"</b><small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+"</small></span></div>";
@@ -1762,44 +1813,77 @@ function renderSchedule(){
   el.addEventListener("change",function(){
    var day=el.getAttribute("data-sched-day"),idx=+el.getAttribute("data-sched-idx"),field=el.getAttribute("data-sched-field");
    var slot=state.timetable[day][idx];if(!slot)return;
-   if(field==="subject")slot[2]=el.value;
+   if(field==="subject"&&el.value==="__custom__"){
+    slot[4]=slotBase(slot);
+    if(!isCustomName(slot[2]))slot[2]="Clase personalizada";
+    save();refreshAfterScheduleEdit();
+    focusCustomName(day,state.timetable[day].indexOf(slot));return;}
+   if(field==="subject"){
+    var oldName=slot[2];slot[2]=el.value;slot[4]=el.value;
+    migrateClassName(day,slot,oldName,el.value);}
    else if(el.value)slot[field==="start"?0:1]=el.value;
    state.timetable[day].sort(function(a,b){return a[0]<b[0]?-1:1;});
-   save();renderSchedule();
-   var again=document.querySelector('[data-sched-day="'+day+'"][data-sched-idx="'+idx+'"][data-sched-field="'+field+'"]');
+   save();refreshAfterScheduleEdit();
+   var again=document.querySelector('[data-sched-day="'+day+'"][data-sched-idx="'+state.timetable[day].indexOf(slot)+'"][data-sched-field="'+field+'"]');
    if(again)again.focus();});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-sched-custom]"),function(inp){
+  function slotOf(){return state.timetable[inp.getAttribute("data-sched-day")][+inp.getAttribute("data-sched-idx")];}
+  inp.addEventListener("input",function(){
+   var slot=slotOf();if(!slot)return;
+   slot[2]=inp.value.trim().slice(0,60)||"Clase personalizada";save();});
+  inp.addEventListener("change",function(){
+   var day=inp.getAttribute("data-sched-day"),slot=slotOf();if(!slot)return;
+   var name=inp.value.trim().slice(0,60);
+   if(!name){slot[2]=slotBase(slot);}
+   else{slot[2]=name;migrateClassName(day,slot,inp.getAttribute("data-old"),name);}
+   save();refreshAfterScheduleEdit();
+   toast(name?("✏️ Clase guardada como «"+name+"»"):"Nombre personalizado quitado");});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-sched-color]"),function(inp){
+  inp.addEventListener("input",function(){
+   var slot=state.timetable[inp.getAttribute("data-sched-day")][+inp.getAttribute("data-sched-idx")];
+   if(!slot)return;slot[3]=inp.value;save();
+   var box=inp.closest(".slot");if(box)box.style.background=inp.value+"1f";});
+  inp.addEventListener("change",function(){refreshAfterScheduleEdit();});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-sched-color-reset]"),function(b){
+  b.addEventListener("click",function(){
+   var parts=b.getAttribute("data-sched-color-reset").split(":");
+   var slot=state.timetable[parts[0]][+parts[1]];if(!slot)return;
+   slot[3]="";save();refreshAfterScheduleEdit();toast("Color por defecto ↺");});});
  Array.prototype.forEach.call(document.querySelectorAll("[data-sched-del]"),function(b){
   b.addEventListener("click",function(){
    var parts=b.getAttribute("data-sched-del").split(":");
-   state.timetable[parts[0]].splice(+parts[1],1);save();renderSchedule();toast("Clase borrada 🗑");});});
+   state.timetable[parts[0]].splice(+parts[1],1);save();refreshAfterScheduleEdit();toast("Clase borrada 🗑");});});
  Array.prototype.forEach.call(document.querySelectorAll("[data-sched-add]"),function(b){
   b.addEventListener("click",function(){
    var day=b.getAttribute("data-sched-add"),arr=state.timetable[day];
    var start=arr.length?arr[arr.length-1][1]:"08:15";
    var endMin=Math.min(toMin(start)+55,23*60+59);
    var end=pad(Math.floor(endMin/60))+":"+pad(endMin%60);
-   arr.push([start,end,"Otra"]);
+   var row=[start,end,"Clase personalizada","","Otra"];
+   arr.push(row);
    arr.sort(function(a,b2){return a[0]<b2[0]?-1:1;});
-   save();renderSchedule();toast("Clase añadida el "+day+" ➕");});});
+   save();refreshAfterScheduleEdit();
+   focusCustomName(day,arr.indexOf(row));
+   toast("Clase añadida el "+day+": escribe su nombre ✏️");});});
  Array.prototype.forEach.call(document.querySelectorAll("[data-slot-day]"),function(b){
   b.addEventListener("click",function(){
    var di=+b.getAttribute("data-slot-day"),idx=+b.getAttribute("data-slot-idx");
    var slot=daySlots(DAYS[di])[idx];if(!slot)return;
-   openClassPanel({date:nextDateForWeekday(di),dayName:DAYS[di],subject:slot[2],start:slot[0],end:slot[1]},"notes");});});}
+   openClassPanel({date:nextDateForWeekday(di),dayName:DAYS[di],subject:slot[2],start:slot[0],end:slot[1],color:slot[3]||""},"notes");});});}
 $("schedEditBtn").addEventListener("click",function(){
  schedEditing=!schedEditing;schedResetArmed=false;
  this.textContent=schedEditing?"✔ Listo":"✏️ Editar horario";
  $("schedResetBtn").style.display=schedEditing?"":"none";
  $("schedResetBtn").textContent="↺ Restaurar horario";
  renderSchedule();
- if(schedEditing)toast("Edita asignaturas y horas; se guarda solo 💾");});
+ if(schedEditing)toast("Edita asignaturas y horas, o elige «Nombre personalizado»; se guarda solo 💾");});
 $("schedResetBtn").addEventListener("click",function(){
  if(!schedResetArmed){
   schedResetArmed=true;this.textContent="¿Seguro? Pulsa otra vez";
   var btn=this;setTimeout(function(){schedResetArmed=false;btn.textContent="↺ Restaurar horario";},3500);
   return;}
  schedResetArmed=false;this.textContent="↺ Restaurar horario";
- state.timetable=defaultTimetable();save();renderSchedule();toast("Horario restaurado ↺");});
+ state.timetable=defaultTimetable();save();refreshAfterScheduleEdit();toast("Horario restaurado ↺");});
 setInterval(function(){if(schedEditing)renderNow();else renderSchedule();},30000);
 $("notes").addEventListener("input",function(){state.notes=this.value;save();
  $("notesInfo").textContent="Guardado automáticamente · "+this.value.trim().split(/\s+/).filter(Boolean).length+" palabras";});
@@ -1861,7 +1945,7 @@ function renderParentWeek(){
   var classes=slots.filter(function(x){return x[2]!=="Recreo";}).length;
   var sub=slots.length?(fmtTime(slots[0][0])+"–"+fmtTime(slots[slots.length-1][1])+" · "+classes+(classes===1?" clase":" clases")):"Sin clases";
   var body=slots.map(function(x){
-   var meta=schedSubj(x[2]);
+   var meta=schedSubj(x[2],x);
    var isNow=di===todayIdx&&toMin(x[0])<=nowMin&&nowMin<toMin(x[1]);
    var nCount=x[2]==="Recreo"?0:classNotes().filter(function(n){
     return n.subject===x[2]&&n.start===x[0]&&n.dayName===day;}).length;
@@ -1925,8 +2009,8 @@ function renderParentDay(){
  var title=d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});title=title.charAt(0).toUpperCase()+title.slice(1);
  var html="<h4>📌 "+esc(title)+(parentSelDate===todayStr()?" (hoy)":"")+"</h4>";
  html+=slots.length?'<p class="empty">Clases de este día según el horario semanal:</p><div class="ro-classes">'+
-   slots.map(function(x){var meta=schedSubj(x[2]);
-    return '<span class="ro-class">'+meta.icon+" "+esc(x[2])+" <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+"</small></span>";}).join("")+"</div>"
+   slots.map(function(x){var meta=schedSubj(x[2],x);
+    return '<span class="ro-class" style="border-color:'+meta.color+';background:'+meta.color+'1f">'+meta.icon+" "+esc(x[2])+" <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+"</small></span>";}).join("")+"</div>"
   :'<p class="empty">Sin clases este día según el horario (fin de semana o día sin horario). 🎈</p>';
  html+='<h4 style="font-size:1.05rem;margin-top:14px">📝 Apuntes de este día</h4>'+
   (notes.length?notes.map(function(n){var meta=schedSubj(n.subject);
@@ -2007,7 +2091,11 @@ function renderParents(){
  $("weekBars").innerHTML=days.map(function(d){
   var name=parseDate(d.ds).toLocaleDateString("es-ES",{weekday:"short"});
   return '<div class="bar-col"><b>'+d.min+' min</b><div class="bar" style="height:'+Math.max(3,d.min/max*105)+'px"></div><small>'+name+(d.ds===todayStr()?" · hoy":"")+"</small></div>";}).join("");
- $("subjProgress").innerHTML=SUBJECTS.map(function(s){
+ var subjRows=SUBJECTS.map(function(s){return{name:s.name,icon:s.icon,color:s.color};});
+ customSubjectNames().forEach(function(n){
+  if(state.tasks.some(function(t){return t.subject===n;})){
+   var m=schedSubj(n);subjRows.push({name:n,icon:m.icon,color:m.color});}});
+ $("subjProgress").innerHTML=subjRows.map(function(s){
   var all=state.tasks.filter(function(t){return t.subject===s.name;});
   var done=all.filter(function(t){return t.done;}).length;
   var pct=all.length?Math.round(done/all.length*100):0;
@@ -2111,19 +2199,49 @@ function renderObSchedule(){
   b.addEventListener("click",function(){obDay=b.getAttribute("data-ob-day");renderObSchedule();});});
  var slots=obTimetable[obDay]||[];
  $("obSlots").innerHTML=slots.length?slots.map(function(x,i){
+  var custom=isCustomName(x[2]),meta=schedSubj(x[2],x);
   return '<div class="ob-slot">'+
    '<input type="time" data-ob-start="'+i+'" value="'+esc(x[0])+'" aria-label="Hora de inicio">'+
    '<input type="time" data-ob-end="'+i+'" value="'+esc(x[1])+'" aria-label="Hora de fin">'+
    '<select data-ob-subj="'+i+'" aria-label="Asignatura">'+SCHED_NAMES.map(function(n){
-     return '<option'+(n===x[2]?" selected":"")+">"+esc(n)+"</option>";}).join("")+"</select>"+
-   '<button class="del" type="button" data-ob-del="'+i+'" aria-label="Borrar esta clase">🗑</button></div>';}).join("")
+     return '<option value="'+esc(n)+'"'+(!custom&&n===x[2]?" selected":"")+">"+esc(n)+"</option>";}).join("")+
+     '<option value="__custom__"'+(custom?" selected":"")+'>✏️ Nombre personalizado…</option></select>'+
+   '<button class="del" type="button" data-ob-del="'+i+'" aria-label="Borrar esta clase">🗑</button>'+
+   (custom?'<input type="text" class="ob-custom" maxlength="60" data-ob-custom="'+i+'" value="'+esc(x[2])+'" placeholder="Nombre personalizado, ej.: Taller de robótica" aria-label="Nombre personalizado de la clase">':"")+
+   '<span class="ob-color">🎨 Color <input type="color" data-ob-color="'+i+'" value="'+meta.color+'" aria-label="Color de '+esc(x[2])+'">'+
+   (validHex(x[3])?'<button class="del" type="button" data-ob-color-reset="'+i+'" aria-label="Quitar el color personalizado" title="Color por defecto">↺</button>':"")+
+   "</span></div>";}).join("")
   :'<p class="empty">Sin clases este día. Añade la primera con el botón de abajo. 🎈</p>';
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-start]"),function(inp){
   inp.addEventListener("change",function(){obTimetable[obDay][+inp.getAttribute("data-ob-start")][0]=inp.value;});});
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-end]"),function(inp){
   inp.addEventListener("change",function(){obTimetable[obDay][+inp.getAttribute("data-ob-end")][1]=inp.value;});});
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-subj]"),function(sel){
-  sel.addEventListener("change",function(){obTimetable[obDay][+sel.getAttribute("data-ob-subj")][2]=sel.value;});});
+  sel.addEventListener("change",function(){
+   var i=+sel.getAttribute("data-ob-subj"),x=obTimetable[obDay][i];if(!x)return;
+   if(sel.value==="__custom__"){
+    x[4]=slotBase(x);if(!isCustomName(x[2]))x[2]="Clase personalizada";
+    renderObSchedule();
+    var inp=$("obSlots").querySelector('[data-ob-custom="'+i+'"]');
+    if(inp){inp.focus();inp.select();}return;}
+   x[2]=sel.value;x[4]=sel.value;renderObSchedule();
+   var again=$("obSlots").querySelector('[data-ob-subj="'+i+'"]');if(again)again.focus();});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-custom]"),function(inp){
+  inp.addEventListener("input",function(){
+   var x=obTimetable[obDay][+inp.getAttribute("data-ob-custom")];if(!x)return;
+   x[2]=inp.value.trim().slice(0,60)||"Clase personalizada";});
+  inp.addEventListener("change",function(){
+   var x=obTimetable[obDay][+inp.getAttribute("data-ob-custom")];if(!x)return;
+   var name=inp.value.trim().slice(0,60);
+   x[2]=name||slotBase(x);renderObSchedule();});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-color]"),function(inp){
+  inp.addEventListener("input",function(){
+   var x=obTimetable[obDay][+inp.getAttribute("data-ob-color")];if(x)x[3]=inp.value;});
+  inp.addEventListener("change",function(){renderObSchedule();});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-color-reset]"),function(b){
+  b.addEventListener("click",function(){
+   var x=obTimetable[obDay][+b.getAttribute("data-ob-color-reset")];
+   if(x)x[3]="";renderObSchedule();});});
  Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-del]"),function(b){
   b.addEventListener("click",function(){
    obTimetable[obDay].splice(+b.getAttribute("data-ob-del"),1);renderObSchedule();});});}
@@ -2162,6 +2280,10 @@ function finishOnboarding(){
     obDay=DAYS[di];renderObSchedule();
     obError("Revisa las horas del "+DAYS[di]+": la hora de fin tiene que ser después de la de inicio.");
     return;}}
+  slots.forEach(function(x){
+   x[2]=String(x[2]||"").trim().slice(0,60)||slotBase(x);
+   if(!isCustomName(x[2]))x[4]=x[2];
+   if(!validHex(x[3]))x[3]="";});
   slots.sort(function(a,b){return a[0]<b[0]?-1:1;});}
  state.profile={name:name,course:$("obCourse").value,group:$("obGroup").value.trim(),
   avatar:obAvatar,color:obColor,subjects:obSubjects.slice()};
@@ -2185,7 +2307,9 @@ $("obAddSlot").addEventListener("click",function(){
   var mins=(+last[0])*60+(+last[1]);
   start=pad(Math.floor(mins/60)%24)+":"+pad(mins%60);
   mins+=55;end=pad(Math.floor(mins/60)%24)+":"+pad(mins%60);}
- slots.push([start,end,"Matemáticas"]);renderObSchedule();});
+ slots.push([start,end,"Clase personalizada","","Otra"]);renderObSchedule();
+ var inp=$("obSlots").querySelector('[data-ob-custom="'+(slots.length-1)+'"]');
+ if(inp){inp.focus();inp.select();}});
 
 /* ---------- Menú del círculo de perfil ---------- */
 function closeProfileMenu(){
