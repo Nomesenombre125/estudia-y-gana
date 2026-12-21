@@ -372,13 +372,73 @@ body.parents-preview .preview-hide{display:none!important}
 #parentsLinkBack .modal .row{position:sticky;bottom:-26px;background:var(--card);padding:14px 0 6px;margin-top:16px;z-index:1}
 @media(max-width:980px){.ro-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}.ro-schedule .day:last-child{grid-column:span 2}}
 @media(max-width:640px){.ro-schedule{grid-template-columns:minmax(0,1fr)}.ro-schedule .day:last-child{grid-column:auto}.mini-day{min-height:36px}.task-ro{flex-wrap:wrap}.task-ro .when{text-align:left}}
-@media print{body{background:#fff}.schedule{width:auto;margin-left:0}.nav,.footer,#toasts,#confetti,.no-print,#soloExitBar,.parents-actions{display:none!important}
+/* perfil / inicio sin contraseña */
+.userbar{position:relative;z-index:55;display:flex;align-items:center;gap:12px;margin:14px 0 2px;padding:10px 14px;border:2px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--shadow)}
+.userbar .user-meta{flex:1;min-width:0;line-height:1.25}
+.userbar .user-meta b{font-family:var(--display);font-size:1.15rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userbar .user-meta small{color:var(--muted);font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-menu-wrap{position:relative;flex:0 0 auto;margin-left:auto}
+.profile-circle{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.75);display:grid;place-items:center;font-size:1.6rem;line-height:1;color:#fff;font-family:var(--display);font-weight:800;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 10px 22px color-mix(in srgb,var(--violet) 38%,transparent);transition:transform .12s;padding:0}
+.profile-circle:active{transform:scale(.93)}
+.profile-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 32px));background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 26px 55px rgba(15,12,41,.3);padding:12px;z-index:70;animation:pop-in .18s ease both}
+.profile-menu[hidden]{display:none}
+.pm-head{display:flex;align-items:center;gap:12px;padding:6px 8px 12px;border-bottom:2px dashed var(--line);margin-bottom:8px;min-width:0}
+.pm-head .pm-ava{width:50px;height:50px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.55rem;color:#fff;font-family:var(--display);font-weight:800;background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.pm-head b{font-family:var(--display);font-size:1.18rem;display:block;line-height:1.2;overflow-wrap:anywhere}
+.pm-head small{color:var(--muted);font-weight:800;display:block}
+.pm-item{display:flex;width:100%;align-items:center;gap:11px;border:0;background:transparent;border-radius:14px;padding:11px 12px;text-align:left;font-weight:900;font-size:.98rem}
+.pm-item:hover,.pm-item:focus-visible{background:var(--card2)}
+.pm-item .pm-ic{font-size:1.15rem;width:26px;text-align:center;flex:0 0 auto}
+.pm-item small{display:block;color:var(--muted);font-weight:800;font-size:.78rem}
+.pm-item.danger{color:#dc2626}
+@media(max-width:640px){.profile-circle{width:48px;height:48px;font-size:1.45rem}.userbar{padding:9px 12px}}
+body.parents-preview .userbar{display:none!important}
+.player-greet{font-size:1.7rem;margin-bottom:2px}
+.player-sub{color:var(--muted);font-weight:800;margin-bottom:12px}
+.player-subjects{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#onboardBack{z-index:120;align-items:start;overflow:auto}
+.onboard-card{max-width:780px;text-align:left;margin:auto}
+.onboard-head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.onboard-head .ob-ava{width:64px;height:64px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:2.1rem;background:linear-gradient(135deg,var(--violet),var(--blue))}
+.onboard-head h3{font-size:1.9rem}
+.ob-steps{display:flex;gap:8px;margin:14px 0 18px;flex-wrap:wrap}
+.ob-steps span{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:900;color:var(--muted);background:var(--card2)}
+.ob-steps span.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
+.ob-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ob-grid .wide{grid-column:1/-1}
+.pick-grid{display:flex;gap:8px;flex-wrap:wrap}
+.pick-grid button{border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:9px 13px;font-weight:900;transition:transform .12s}
+.pick-grid button:active{transform:scale(.95)}
+.pick-grid button.on{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 16%,var(--card));box-shadow:0 0 0 2px var(--violet) inset}
+.pick-grid.avatars button{font-size:1.5rem;width:54px;height:54px;padding:0;border-radius:50%}
+.pick-grid .swatch{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:-7px;margin-right:8px;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ob-error{color:#dc2626;font-weight:900;margin-top:12px;min-height:1.4em}
+.ob-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:space-between}
+.ob-actions .right{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.ob-day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ob-day-tabs button{border:2px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:8px 15px;font-family:var(--display);font-weight:700}
+.ob-day-tabs button.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
+.ob-slot{display:grid;grid-template-columns:118px 118px 1fr auto;gap:9px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:10px;margin-top:9px}
+.ob-slot input,.ob-slot select{background:var(--card);padding:8px 10px;border-radius:12px;min-height:40px}
+@media(max-width:640px){.ob-grid{grid-template-columns:1fr}.onboard-head h3{font-size:1.55rem}
+.ob-slot{grid-template-columns:1fr 1fr auto}.ob-slot select{grid-column:1/-1;order:4}.userbar .btn{flex:1}}
+@media print{body{background:#fff}.schedule{width:auto;margin-left:0}.nav,.footer,#toasts,#confetti,.no-print,#soloExitBar,.parents-actions,.userbar,#onboardBack{display:none!important}
 .tabpanel{display:none!important}#padres{display:block!important}.card,.stat,.parents-hero{box-shadow:none}.wrap{padding:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div id="soloExitBar"><span aria-hidden="true">👀</span><span class="grow">Vista previa: así verán tus padres solo esta parte, sin poder modificar nada.</span><button class="btn ghost" type="button" id="soloExitBtn">Salir de la vista previa</button></div>
+<div id="soloExitBar"><span aria-hidden="true">👀</span><span class="grow" id="soloExitText">Vista previa: así verán tus padres solo esta parte, sin poder modificar nada.</span><button class="btn ghost" type="button" id="soloExitBtn">Salir de la vista previa</button></div>
+<div class="userbar" id="userBar"><span class="user-meta"><b id="userName">Tu perfil</b><small id="userCourse">Sin contraseña · se guarda en este navegador</small></span>
+<div class="profile-menu-wrap" id="profileMenuWrap">
+<button class="profile-circle" type="button" id="profileCircle" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="Abrir menú de perfil"><span id="profileCircleFace" aria-hidden="true">🦉</span></button>
+<div class="profile-menu" id="profileMenu" role="menu" aria-label="Menú de perfil" hidden>
+<div class="pm-head"><span class="pm-ava" id="pmAvatar" aria-hidden="true">🦉</span><span style="min-width:0"><b id="pmName">Tu perfil</b><small id="pmCourse">Sin contraseña</small></span></div>
+<button class="pm-item" type="button" role="menuitem" id="editProfileBtn"><span class="pm-ic">✏️</span><span>Editar perfil<small>Nombre, curso, avatar, color y horario</small></span></button>
+<button class="pm-item" type="button" role="menuitem" id="changeUserBtn"><span class="pm-ic">🔄</span><span>Cambiar de usuario<small>Entra con otro nombre, sin contraseña</small></span></button>
+<button class="pm-item" type="button" role="menuitem" id="menuParentsBtn"><span class="pm-ic">❤️</span><span>Vista de padres<small>Tu nombre, curso, horario y apuntes</small></span></button>
+<button class="pm-item" type="button" role="menuitem" id="menuNotifyBtn"><span class="pm-ic">🔔</span><span>Avisos<small id="menuNotifyState">Aviso 1 hora antes de cada tarea con hora</small></span></button>
+<button class="pm-item danger" type="button" role="menuitem" id="menuResetBtn"><span class="pm-ic">↺</span><span>Reiniciar progreso<small>Borra XP, tareas, apuntes y trofeos</small></span></button>
+</div></div></div>
 <nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
 <section class="tabpanel on" id="inicio">
 <div class="player"><div class="player-in">
@@ -401,6 +461,8 @@ body.parents-preview .preview-hide{display:none!important}
 <div class="mascot-name" id="mascotEvo"></div>
 <div class="speech" id="mascotSpeech">¡Hola! Soy tu búho de Misión Aprueba. ¿Empezamos con una tarea?</div></div>
 <div class="player-info">
+<h2 class="player-greet" id="playerGreeting">¡Hola! 👋</h2>
+<p class="player-sub" id="playerSub">Tu misión de estudio de hoy te espera.</p>
 <div class="chips">
 <span class="chip-lvl">Nivel <span id="levelNum">1</span> · <span id="levelTitle">Novato</span></span>
 <span class="chip-stat chip-fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="statStreak">1</span>&nbsp;días de racha</span>
@@ -411,6 +473,7 @@ body.parents-preview .preview-hide{display:none!important}
 <p class="xp-next" id="xpNext"></p></div>
 <div class="xpbar" role="progressbar" aria-label="Progreso de nivel" aria-valuemin="0" aria-valuemax="100" id="xpBarWrap"><div class="xpfill" id="xpFill"></div></div>
 <p class="xptext" id="xpText"></p>
+<div class="player-subjects" id="playerSubjects" aria-label="Tus asignaturas favoritas"></div>
 </div></div></div>
 <button type="button" class="banner" data-goto="tema">
 <span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
@@ -577,7 +640,7 @@ body.parents-preview .preview-hide{display:none!important}
 <div class="bars" id="weekBars"></div></div>
 <div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">📚 Progreso por asignatura</h3><div id="subjProgress"></div></div>
 </div>
-<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem">🗓️ Horario de todo el curso</h3><p id="parentYearSub">El horario semanal se repite cada semana de clase. Debajo está el curso completo, mes a mes y por trimestres: toca cualquier día para ver sus clases, apuntes y tareas.</p></div><span class="readonly-chip">🔒 Sin edición</span></div>
+<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentScheduleTitle">🗓️ Horario de todo el curso</h3><p id="parentYearSub">El horario semanal se repite cada semana de clase. Debajo está el curso completo, mes a mes y por trimestres: toca cualquier día para ver sus clases, apuntes y tareas.</p></div><span class="readonly-chip">🔒 Sin edición</span></div>
 <h4 style="font-family:var(--display);font-size:1.12rem;margin:14px 0 2px">Horario semanal</h4>
 <div class="ro-schedule" id="parentWeekSchedule"></div>
 <div class="filters" role="group" aria-label="Filtrar el curso por trimestre" style="margin-top:20px">
@@ -589,7 +652,7 @@ body.parents-preview .preview-hide{display:none!important}
 </div>
 <div class="parent-day" id="parentDayDetail"></div>
 </div>
-<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem">📝 Apuntes por asignatura</h3><p>Todos los apuntes guardados, agrupados por asignatura y ordenados por fecha. Se pueden leer y buscar, pero no editar ni borrar desde aquí.</p></div><span class="readonly-chip">🔒 Solo lectura</span></div>
+<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentNotesTitle">📝 Apuntes por asignatura</h3><p>Todos los apuntes guardados, agrupados por asignatura y ordenados por fecha. Se pueden leer y buscar, pero no editar ni borrar desde aquí.</p></div><span class="readonly-chip">🔒 Solo lectura</span></div>
 <div class="note-tools" style="margin-top:12px">
 <div><label for="parentNoteSearch">Buscar en los apuntes</label><input id="parentNoteSearch" placeholder="Ej.: ecuaciones, examen, vocabulario…"></div>
 <div><label for="parentNoteSubject">Asignatura</label><select id="parentNoteSubject"><option value="">Todas</option></select></div>
@@ -662,6 +725,42 @@ body.parents-preview .preview-hide{display:none!important}
 </div>
 <p class="empty" id="parentsCopyInfo" style="margin-top:12px"></p>
 </div></div>
+<div class="modal-back" id="onboardBack" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+<div class="modal wide onboard-card">
+<div class="onboard-head"><span class="ob-ava" id="obAvatarPreview" aria-hidden="true">🦉</span>
+<div><h3 id="onboardTitle">¿Cómo te llamas? 👋</h3>
+<p class="panel-sub" style="margin:2px 0 0">Inicia sesión sin contraseña: solo tu nombre y tu perfil. Se guarda en este navegador y tu progreso no se borra.</p></div></div>
+<div class="ob-steps" aria-label="Pasos del perfil"><span id="obStepChip1" class="on">1 · Tu perfil</span><span id="obStepChip2">2 · Tu horario</span></div>
+<form id="onboardForm" novalidate>
+<div id="obStep1">
+<div class="ob-grid">
+<div><label for="obName">Tu nombre</label><input id="obName" maxlength="30" autocomplete="name" placeholder="Ej.: Juan"></div>
+<div><label for="obCourse">Curso</label><select id="obCourse">
+<option>1.º de Primaria</option><option>2.º de Primaria</option><option>3.º de Primaria</option><option>4.º de Primaria</option><option>5.º de Primaria</option><option>6.º de Primaria</option>
+<option>1.º de ESO</option><option>2.º de ESO</option><option selected>3.º de ESO</option><option>4.º de ESO</option>
+<option>1.º de Bachillerato</option><option>2.º de Bachillerato</option><option>FP</option><option>Otro</option></select></div>
+<div><label for="obGroup">Clase o grupo (opcional)</label><input id="obGroup" maxlength="20" placeholder="Ej.: 3.º A"></div>
+<div><label>Color favorito</label><div class="pick-grid" id="obColors" role="group" aria-label="Color favorito"></div></div>
+<div class="wide"><label>Tu avatar</label><div class="pick-grid avatars" id="obAvatars" role="group" aria-label="Elige tu avatar"></div></div>
+<div class="wide"><label>Tus asignaturas favoritas</label><div class="pick-grid" id="obSubjects" role="group" aria-label="Elige tus asignaturas favoritas"></div></div>
+</div>
+</div>
+<div id="obStep2" style="display:none">
+<p class="panel-sub">Este es tu horario semanal, ya precargado. Cambia asignaturas y horas si hace falta: en la vista de tus padres aparecerá con tu nombre y tu curso.</p>
+<div class="ob-day-tabs" id="obDayTabs" role="group" aria-label="Día de la semana"></div>
+<div id="obSlots"></div>
+<button class="add-slot" type="button" id="obAddSlot">➕ Añadir clase a este día</button>
+</div>
+<p class="ob-error" id="obError" role="alert"></p>
+<div class="ob-actions">
+<button class="btn ghost" type="button" id="obCancel" style="display:none">Cancelar</button>
+<span class="right">
+<button class="btn ghost" type="button" id="obBack" style="display:none">← Atrás</button>
+<button class="btn" type="submit" id="obNext">Siguiente: mi horario →</button>
+<button class="btn mint" type="submit" id="obFinish" style="display:none">🚀 ¡Empezar la misión!</button>
+</span></div>
+</form>
+</div></div>
 <script>
 "use strict";
 var KEY="estudia-y-gana-v1";
@@ -705,6 +804,7 @@ function defaultTimetable(){return{
 var TYPE_LABEL={tarea:"✅ Tarea",examen:"📝 Examen",entrega:"📦 Entrega"};
 
 function seed(){return{
+ profile:null,
  xp:0,coins:0,streak:1,lastActive:todayStr(),studyMin:0,pomodoros:0,flashReviewed:0,tasksCompleted:0,
  earlyBird:false,nightOwl:false,summaries:0,quizzes:0,quizCorrect:0,quizPerfect:0,chestsOpened:0,shopBuys:0,
  tasks:[
@@ -735,6 +835,11 @@ function load(){
  var d=seed();for(var k in d)if(s[k]===undefined)s[k]=d[k];
  s.tasks.forEach(function(t){if(!t.type)t.type="tarea";if(!/^\d{2}:\d{2}$/.test(t.time||""))t.time="";if(typeof t.reminded!=="string")t.reminded="";});
  if(!Array.isArray(s.classNotes))s.classNotes=[];
+ if(!s.profile||typeof s.profile!=="object"||!String(s.profile.name||"").trim())s.profile=null;
+ else s.profile={name:String(s.profile.name).trim().slice(0,30),
+  course:String(s.profile.course||"").slice(0,30),group:String(s.profile.group||"").slice(0,20),
+  avatar:String(s.profile.avatar||"🦉").slice(0,4),color:String(s.profile.color||"defecto"),
+  subjects:Array.isArray(s.profile.subjects)?s.profile.subjects.filter(function(x){return typeof x==="string";}).slice(0,10):[]};
  var dt=defaultTimetable();
  if(!s.timetable||typeof s.timetable!=="object")s.timetable=dt;
  DAYS.forEach(function(day){
@@ -896,9 +1001,36 @@ bindGoto(document);
 (function(){var h=(location.hash||"").slice(1);
  if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("tabpanel"))goTo(h);})();
 
+/* ---------- Perfil (sin contraseña) ---------- */
+var PROFILE_COLORS=[
+ {value:"defecto",name:"Violeta",css:"linear-gradient(135deg,#7c3aed,#2563eb)"},
+ {value:"neon",name:"Verde neón",css:"linear-gradient(135deg,#047857,#0284c7)"},
+ {value:"atardecer",name:"Atardecer",css:"linear-gradient(135deg,#db2777,#f97316)"},
+ {value:"bosque",name:"Bosque",css:"linear-gradient(135deg,#166534,#0f766e)"},
+ {value:"galaxia",name:"Galaxia",css:"linear-gradient(135deg,#2e1065,#155e75)"}];
+function profileColorCss(v){for(var i=0;i<PROFILE_COLORS.length;i++)
+ if(PROFILE_COLORS[i].value===v)return PROFILE_COLORS[i].css;return PROFILE_COLORS[0].css;}
+function profileName(){return state.profile?state.profile.name:"";}
+
 /* ---------- Panel y misiones ---------- */
 function renderPanel(){
  var lvl=levelOf(state.xp),into=state.xp%100,m=mascotOf(lvl);
+ var prof=state.profile,nm=prof?prof.name:"";
+ var face=prof?(prof.avatar||nm.charAt(0).toUpperCase()):"🦉";
+ var faceBg=profileColorCss(prof?prof.color:"defecto");
+ $("profileCircleFace").textContent=face;
+ $("profileCircle").style.background=faceBg;
+ $("profileCircle").setAttribute("aria-label",nm?("Abrir menú de perfil de "+nm):"Abrir menú de perfil");
+ $("pmAvatar").textContent=face;$("pmAvatar").style.background=faceBg;
+ $("pmName").textContent=nm||"Tu perfil";
+ $("pmCourse").textContent=prof?([prof.course,prof.group].filter(Boolean).join(" · ")||"Perfil guardado en este navegador"):"Sin contraseña";
+ $("userName").textContent=nm?("¡Hola, "+nm+"!"):"Tu perfil";
+ $("userCourse").textContent=prof?([prof.course,prof.group].filter(Boolean).join(" · ")||"Perfil guardado en este navegador"):"Sin contraseña · se guarda en este navegador";
+ $("playerGreeting").textContent=nm?("¡Hola, "+nm+"! "+(prof.avatar||"👋")):"¡Hola! 👋";
+ $("playerSub").textContent=prof?("Misión de hoy"+(prof.course?" · "+prof.course:"")+(prof.group?" · "+prof.group:"")+". ¡A por el nivel "+(lvl+1)+"!")
+  :"Tu misión de estudio de hoy te espera.";
+ $("playerSubjects").innerHTML=(prof&&prof.subjects&&prof.subjects.length)?prof.subjects.map(function(n){
+  var s=subj(n);return '<span class="subj-chip" style="background:'+s.color+'26;color:'+s.color+'"><i style="background:'+s.color+'"></i>'+s.icon+" "+esc(n)+"</span>";}).join(""):"";
  $("levelNum").textContent=lvl;$("levelTitle").textContent=titleOf(lvl);
  $("xpBig").textContent=state.xp.toLocaleString("es-ES");
  $("xpNext").textContent="Te faltan "+(100-into)+" XP para ser "+nextTitleOf(lvl);
@@ -984,12 +1116,17 @@ function checkReminders(){
  if(changed)save();}
 setInterval(checkReminders,20000);
 function updateNotifyUI(){
- var btn=$("notifyBtn"),st=$("notifyState");if(!btn)return;
+ var btn=$("notifyBtn"),st=$("notifyState"),menu=$("menuNotifyState");if(!btn)return;
+ function menuText(t){if(menu)menu.textContent=t;}
  if(!("Notification" in window)){btn.disabled=true;
-  btn.textContent="🔔 Avisos no disponibles";st.textContent="";return;}
- if(Notification.permission==="granted"){btn.disabled=true;btn.textContent="✔ Avisos activados";st.textContent="";}
- else if(Notification.permission==="denied"){btn.disabled=true;btn.textContent="🔔 Avisos bloqueados";st.textContent="";}
- else{btn.disabled=false;btn.textContent="🔔 Avisos";st.textContent="";}}
+  btn.textContent="🔔 Avisos no disponibles";st.textContent="";
+  menuText("No disponibles en este navegador");return;}
+ if(Notification.permission==="granted"){btn.disabled=true;btn.textContent="✔ Avisos activados";st.textContent="";
+  menuText("✔ Activados · 1 hora antes de cada tarea con hora");}
+ else if(Notification.permission==="denied"){btn.disabled=true;btn.textContent="🔔 Avisos bloqueados";st.textContent="";
+  menuText("Bloqueados en el navegador");}
+ else{btn.disabled=false;btn.textContent="🔔 Avisos";st.textContent="";
+  menuText("Aviso 1 hora antes de cada tarea con hora");}}
 $("notifyBtn").addEventListener("click",function(){
  if(!("Notification" in window))return;
  try{Notification.requestPermission().then(function(perm){updateNotifyUI();
@@ -1850,8 +1987,12 @@ function renderParents(){
  var pending=state.tasks.filter(function(t){return !t.done;}).length;
  var nextExam=state.tasks.filter(function(t){return !t.done&&t.type==="examen"&&t.date>=todayStr();})
   .sort(byDateTime)[0];
- $("parentsTitle").textContent="Mi progreso de estudio · Nivel "+lvl+" "+titleOf(lvl);
- $("parentsSub").textContent="Racha de "+state.streak+" días · "+state.xp+" XP en total"+
+ var prof=state.profile,nm=prof?prof.name:"";
+ $("parentsTitle").textContent=(nm?((prof.avatar||"🦉")+" Progreso de "+nm):"Mi progreso de estudio")+" · Nivel "+lvl+" "+titleOf(lvl);
+ $("parentScheduleTitle").textContent="🗓️ Horario de todo el curso"+(nm?" de "+nm:"");
+ $("parentNotesTitle").textContent="📝 Apuntes por asignatura"+(nm?" de "+nm:"");
+ $("parentsSub").textContent=(prof?([prof.course,prof.group].filter(Boolean).join(" · ")+(prof.course||prof.group?" · ":"")):"")+
+  "Racha de "+state.streak+" días · "+state.xp+" XP en total"+
   (nextExam?" · Próximo examen: "+nextExam.title+" ("+fmtDate(nextExam.date)+(validTime(nextExam.time)?" · 🕐 "+fmtHM(nextExam.time):"")+")":" · Sin exámenes próximos apuntados");
  var mins=state.studyMin,mtime=mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min";
  var cards=[["⏱️",mtime,"tiempo de enfoque (Pomodoro)"],["✅",state.tasksCompleted,"tareas y exámenes completados"],
@@ -1891,8 +2032,10 @@ $("parentNoteSubject").addEventListener("change",function(){
 function setParentsSolo(on){
  document.body.classList.toggle("parents-preview",!!on);
  if(on){
-  $("parentsHeading").textContent="Progreso, horario y apuntes";
-  $("parentsIntro").innerHTML="Vista para la familia, de <b>solo lectura</b>: progreso, horario de todo el curso, apuntes por asignatura, tareas, exámenes y trofeos. Desde aquí no se puede modificar nada.";
+  var nm=profileName();
+  $("parentsHeading").textContent="Progreso, horario y apuntes"+(nm?" de "+nm:"");
+  $("soloExitText").textContent="Vista previa: así verán tus padres solo esta parte"+(nm?", con el nombre, el curso y el horario de "+nm:"")+", sin poder modificar nada.";
+  $("parentsIntro").innerHTML="Vista para la familia, de <b>solo lectura</b>: "+(nm?"el progreso, el horario de todo el curso y los apuntes de <b>"+esc(nm)+"</b>":"progreso, horario de todo el curso, apuntes por asignatura")+", tareas, exámenes y trofeos. Desde aquí no se puede modificar nada.";
   Array.prototype.forEach.call(document.querySelectorAll(".tabpanel"),function(sec){
    sec.classList.toggle("on",sec.id==="padres");});
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1908,7 +2051,10 @@ $("parentsLinkClose").addEventListener("click",closeParentsLink);
 $("parentsLinkBack").addEventListener("click",function(e){if(e.target===this)closeParentsLink();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeParentsLink();});
 $("parentsCopyAsk").addEventListener("click",function(){
- var msg="Quillo, prepárame el enlace para mis padres: solo la vista de Padres de Misión Aprueba, en solo lectura, con mi progreso, el horario de todo el curso, mis apuntes, tareas y trofeos.";
+ var prof=state.profile;
+ var msg="Quillo, prepárame el enlace para mis padres: solo la vista de Padres de Misión Aprueba, en solo lectura"+
+  (prof?", con mi nombre ("+prof.name+")"+(prof.course?", mi curso ("+prof.course+(prof.group?" · "+prof.group:"")+")":""):"")+
+  ", mi progreso, mi horario de todo el curso, mis apuntes, tareas y trofeos.";
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(msg).then(function(){
    $("parentsCopyInfo").textContent="✅ Mensaje copiado. Pégalo en el chat con Quillo y te prepara el enlace.";
@@ -1920,6 +2066,152 @@ $("parentsPreviewBtn").addEventListener("click",function(){
 $("soloExitBtn").addEventListener("click",function(){
  setParentsSolo(false);goTo("padres");});
 
+
+/* ---------- Inicio de sesión sin contraseña y personalización ---------- */
+var OB_AVATARS=["🦉","🦊","🐼","🐱","🦁","🚀","🎮","⚽","🎧","🌟","🤖","🍀"];
+var obMode="new",obStep=1,obAvatar="🦉",obColor="defecto",obSubjects=[],obTimetable=null,obDay="Lunes";
+function obError(msg){$("obError").textContent=msg||"";}
+function obShowStep(n){
+ obStep=n;obError("");
+ $("obStep1").style.display=n===1?"block":"none";
+ $("obStep2").style.display=n===2?"block":"none";
+ $("obStepChip1").classList.toggle("on",n===1);
+ $("obStepChip2").classList.toggle("on",n===2);
+ $("obBack").style.display=n===2?"inline-flex":"none";
+ $("obNext").style.display=n===1?"inline-flex":"none";
+ $("obFinish").style.display=n===2?"inline-flex":"none";
+ if(n===2)renderObSchedule();}
+function renderObPickers(){
+ $("obAvatarPreview").textContent=obAvatar;
+ $("obAvatarPreview").style.background=profileColorCss(obColor);
+ $("obAvatars").innerHTML=OB_AVATARS.map(function(a){
+  return '<button type="button" data-ob-avatar="'+a+'" class="'+(a===obAvatar?"on":"")+
+   '" aria-pressed="'+(a===obAvatar)+'" aria-label="Avatar '+a+'">'+a+"</button>";}).join("");
+ $("obColors").innerHTML=PROFILE_COLORS.map(function(c){
+  return '<button type="button" data-ob-color="'+c.value+'" class="'+(c.value===obColor?"on":"")+
+   '" aria-pressed="'+(c.value===obColor)+'"><span class="swatch" style="background:'+c.css+'"></span>'+esc(c.name)+"</button>";}).join("");
+ $("obSubjects").innerHTML=SUBJECTS.filter(function(s){return s.name!=="Otra";}).map(function(s){
+  var on=obSubjects.indexOf(s.name)>-1;
+  return '<button type="button" data-ob-subject="'+esc(s.name)+'" class="'+(on?"on":"")+
+   '" aria-pressed="'+on+'">'+s.icon+" "+esc(s.name)+"</button>";}).join("");
+ Array.prototype.forEach.call($("obAvatars").querySelectorAll("[data-ob-avatar]"),function(b){
+  b.addEventListener("click",function(){obAvatar=b.getAttribute("data-ob-avatar");renderObPickers();});});
+ Array.prototype.forEach.call($("obColors").querySelectorAll("[data-ob-color]"),function(b){
+  b.addEventListener("click",function(){obColor=b.getAttribute("data-ob-color");renderObPickers();});});
+ Array.prototype.forEach.call($("obSubjects").querySelectorAll("[data-ob-subject]"),function(b){
+  b.addEventListener("click",function(){
+   var n=b.getAttribute("data-ob-subject"),i=obSubjects.indexOf(n);
+   if(i>-1)obSubjects.splice(i,1);else obSubjects.push(n);
+   renderObPickers();});});}
+function renderObSchedule(){
+ $("obDayTabs").innerHTML=DAYS.map(function(d){
+  return '<button type="button" data-ob-day="'+d+'" class="'+(d===obDay?"on":"")+
+   '" aria-pressed="'+(d===obDay)+'">'+d+"</button>";}).join("");
+ Array.prototype.forEach.call($("obDayTabs").querySelectorAll("[data-ob-day]"),function(b){
+  b.addEventListener("click",function(){obDay=b.getAttribute("data-ob-day");renderObSchedule();});});
+ var slots=obTimetable[obDay]||[];
+ $("obSlots").innerHTML=slots.length?slots.map(function(x,i){
+  return '<div class="ob-slot">'+
+   '<input type="time" data-ob-start="'+i+'" value="'+esc(x[0])+'" aria-label="Hora de inicio">'+
+   '<input type="time" data-ob-end="'+i+'" value="'+esc(x[1])+'" aria-label="Hora de fin">'+
+   '<select data-ob-subj="'+i+'" aria-label="Asignatura">'+SCHED_NAMES.map(function(n){
+     return '<option'+(n===x[2]?" selected":"")+">"+esc(n)+"</option>";}).join("")+"</select>"+
+   '<button class="del" type="button" data-ob-del="'+i+'" aria-label="Borrar esta clase">🗑</button></div>';}).join("")
+  :'<p class="empty">Sin clases este día. Añade la primera con el botón de abajo. 🎈</p>';
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-start]"),function(inp){
+  inp.addEventListener("change",function(){obTimetable[obDay][+inp.getAttribute("data-ob-start")][0]=inp.value;});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-end]"),function(inp){
+  inp.addEventListener("change",function(){obTimetable[obDay][+inp.getAttribute("data-ob-end")][1]=inp.value;});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-subj]"),function(sel){
+  sel.addEventListener("change",function(){obTimetable[obDay][+sel.getAttribute("data-ob-subj")][2]=sel.value;});});
+ Array.prototype.forEach.call($("obSlots").querySelectorAll("[data-ob-del]"),function(b){
+  b.addEventListener("click",function(){
+   obTimetable[obDay].splice(+b.getAttribute("data-ob-del"),1);renderObSchedule();});});}
+function openOnboarding(mode){
+ obMode=mode||(state.profile?"edit":"new");
+ var prof=(obMode==="edit"&&state.profile)?state.profile:null;
+ $("onboardTitle").textContent=obMode==="change"?"¿Quién entra ahora? 👋":
+  prof?("Editar perfil de "+prof.name+" ✏️"):"¿Cómo te llamas? 👋";
+ $("obName").value=prof?prof.name:"";
+ $("obCourse").value=prof&&prof.course?prof.course:"3.º de ESO";
+ if($("obCourse").value!==((prof&&prof.course)||"3.º de ESO"))$("obCourse").value="Otro";
+ $("obGroup").value=prof?(prof.group||""):"";
+ obAvatar=prof?(prof.avatar||"🦉"):"🦉";
+ obColor=prof?(prof.color||"defecto"):"defecto";
+ obSubjects=prof&&prof.subjects?prof.subjects.slice():[];
+ obTimetable=JSON.parse(JSON.stringify(state.timetable||defaultTimetable()));
+ DAYS.forEach(function(d){if(!Array.isArray(obTimetable[d]))obTimetable[d]=[];});
+ obDay=DAYS[Math.min(4,Math.max(0,(new Date().getDay()+6)%7))]||"Lunes";
+ $("obCancel").style.display=state.profile?"inline-flex":"none";
+ $("obFinish").textContent=prof?"💾 Guardar perfil":"🚀 ¡Empezar la misión!";
+ renderObPickers();obShowStep(1);
+ $("onboardBack").classList.add("open");
+ setTimeout(function(){$("obName").focus();},60);}
+function closeOnboarding(){$("onboardBack").classList.remove("open");}
+function obValidName(){
+ var name=$("obName").value.trim();
+ if(!name){obError("Escribe tu nombre para entrar. Sin contraseña, solo tu nombre. 🙂");
+  $("obName").focus();return null;}
+ return name;}
+function finishOnboarding(){
+ var name=obValidName();if(!name)return;
+ for(var di=0;di<DAYS.length;di++){
+  var slots=obTimetable[DAYS[di]];
+  for(var i=0;i<slots.length;i++){
+   if(!/^\d{2}:\d{2}$/.test(slots[i][0])||!/^\d{2}:\d{2}$/.test(slots[i][1])||slots[i][1]<=slots[i][0]){
+    obDay=DAYS[di];renderObSchedule();
+    obError("Revisa las horas del "+DAYS[di]+": la hora de fin tiene que ser después de la de inicio.");
+    return;}}
+  slots.sort(function(a,b){return a[0]<b[0]?-1:1;});}
+ state.profile={name:name,course:$("obCourse").value,group:$("obGroup").value.trim(),
+  avatar:obAvatar,color:obColor,subjects:obSubjects.slice()};
+ state.timetable=obTimetable;
+ state.equipped.theme=obColor;
+ SHOP.forEach(function(it){if(it.kind==="theme"&&it.value===obColor)state.owned[it.id]=true;});
+ save();closeOnboarding();renderAll();confetti(70);
+ $("mascotSpeech").textContent="¡Hola, "+name+"! Tu perfil y tu horario ya están guardados. ¿Empezamos? 🎯";
+ toast("👋 ¡Hola, "+name+"! Perfil guardado sin contraseña");
+ if(obMode!=="edit")goTo("inicio");}
+$("onboardForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(obStep===1){if(obValidName())obShowStep(2);}
+ else finishOnboarding();});
+$("obBack").addEventListener("click",function(){obShowStep(1);});
+$("obCancel").addEventListener("click",closeOnboarding);
+$("obAddSlot").addEventListener("click",function(){
+ var slots=obTimetable[obDay],start="08:15",end="09:10";
+ if(slots.length){
+  var last=slots[slots.length-1][1].split(":");
+  var mins=(+last[0])*60+(+last[1]);
+  start=pad(Math.floor(mins/60)%24)+":"+pad(mins%60);
+  mins+=55;end=pad(Math.floor(mins/60)%24)+":"+pad(mins%60);}
+ slots.push([start,end,"Matemáticas"]);renderObSchedule();});
+
+/* ---------- Menú del círculo de perfil ---------- */
+function closeProfileMenu(){
+ $("profileMenu").hidden=true;
+ $("profileCircle").setAttribute("aria-expanded","false");}
+function toggleProfileMenu(){
+ var open=$("profileMenu").hidden;
+ $("profileMenu").hidden=!open;
+ $("profileCircle").setAttribute("aria-expanded",String(open));}
+$("profileCircle").addEventListener("click",function(e){e.stopPropagation();toggleProfileMenu();});
+document.addEventListener("click",function(e){
+ if(!$("profileMenuWrap").contains(e.target))closeProfileMenu();});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")closeProfileMenu();});
+$("editProfileBtn").addEventListener("click",function(){closeProfileMenu();openOnboarding("edit");});
+$("changeUserBtn").addEventListener("click",function(){closeProfileMenu();openOnboarding("change");});
+$("menuParentsBtn").addEventListener("click",function(){closeProfileMenu();setParentsSolo(true);});
+$("menuResetBtn").addEventListener("click",function(){closeProfileMenu();$("modalBack").classList.add("open");});
+$("menuNotifyBtn").addEventListener("click",function(){
+ closeProfileMenu();
+ if(!("Notification" in window)){toast("🔔 Este navegador no admite avisos; te avisaré dentro de la web.");return;}
+ if(Notification.permission==="granted"){toast("✔ Avisos activados: te aviso 1 hora antes de cada tarea con hora.");return;}
+ if(Notification.permission==="denied"){toast("🔔 Avisos bloqueados en el navegador; te avisaré dentro de la web.");return;}
+ try{Notification.requestPermission().then(function(perm){updateNotifyUI();
+  toast(perm==="granted"?"🔔 Avisos activados: te aviso 1 hora antes":"Sin permiso de notificaciones; te avisaré dentro de la web 🔔");
+  checkReminders();});}catch(e){updateNotifyUI();}});
 
 function renderAll(){renderPanel();renderMissions();renderTasks();renderCalendar();
  renderDecks();renderCard();renderNotes();renderSchedule();renderShop();renderTrophies();renderParents();pomoRender();}
@@ -2136,15 +2428,19 @@ $("modalConfirm").addEventListener("click",function(){
  try{localStorage.removeItem(KEY);}catch(e){}
  state=seed();deckIdx=0;cardIdx=0;selDate=todayStr();calCursor=new Date();pendingChests=0;
  save();$("modalBack").classList.remove("open");$("topicResult").innerHTML="";
- renderAll();toast("↺ Progreso reiniciado. ¡A empezar la aventura!");});
+ setParentsSolo(false);renderAll();toast("↺ Progreso reiniciado. ¡A empezar la aventura!");
+ openOnboarding("new");});
 var SPEECH=["¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?",
  "Un poquito cada día gana a un atracón el domingo 📅",
  "Repasar con flashcards es de lo que mejor funciona 🃏",
  "25 minutos sin móvil… ¡tú puedes! 🍅",
  "Adjúntame un tema y te hago resumen, test y flashcards 📚",
  "Cada XP cuenta. ¡A por el siguiente nivel! ⭐"];
-$("mascotSpeech").textContent=SPEECH[Math.floor(Math.random()*SPEECH.length)];
+var speechPick=SPEECH[Math.floor(Math.random()*SPEECH.length)];
+$("mascotSpeech").textContent=profileName()?
+ ("¡Hola, "+profileName()+"! "+speechPick.replace(/^¡Hola! /,"")):speechPick;
 renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
+if(!state.profile)openOnboarding("new");
 </script>
 </body>
 </html>
