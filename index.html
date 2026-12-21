@@ -8,243 +8,336 @@
 <title>Estudia y Gana — Tu aventura de estudio</title>
 <meta name="description" content="Organiza tus tareas, usa el calendario, gana XP, desbloquea trofeos y crea resúmenes y preguntas desde tus temas.">
 <style>
-:root{
-  --bg:#e9edff;--bg2:#fdf2ff;--card:#fff;--card2:#f4f6ff;--ink:#20204a;--muted:#5d608c;--line:#dfe3ff;
-  --violet:#6c3df4;--blue:#2563eb;--cyan:#06b6d4;--pink:#ec4899;--coral:#ff6b5e;--sun:#ffb800;--mint:#10b981;
-  --hero:linear-gradient(125deg,#5b2ee5,#2563eb 55%,#06b6d4);--shadow:0 14px 34px rgba(60,50,160,.14);--radius:22px;
-}
-@media (prefers-color-scheme:dark){:root{--bg:#11122b;--bg2:#1b1038;--card:#1e1f45;--card2:#26275a;--ink:#f4f4ff;--muted:#b9bce6;--line:#383a75;--shadow:0 14px 34px rgba(0,0,0,.35)}}
-body[data-theme="neon"]{--violet:#00c853;--blue:#00b0ff;--cyan:#00e5ff;--pink:#76ff03;--hero:linear-gradient(125deg,#003d1a,#00695c 55%,#00b0ff)}
-body[data-theme="atardecer"]{--violet:#e65100;--blue:#d81b60;--cyan:#ff8f00;--pink:#ff4081;--hero:linear-gradient(125deg,#7b1fa2,#d81b60 55%,#ff8f00)}
-body[data-theme="bosque"]{--violet:#2e7d32;--blue:#00897b;--cyan:#26a69a;--pink:#66bb6a;--hero:linear-gradient(125deg,#1b5e20,#2e7d32 55%,#00897b)}
-body[data-theme="galaxia"]{--violet:#7c4dff;--blue:#3d5afe;--cyan:#00e5ff;--pink:#ff4081;--hero:linear-gradient(125deg,#12002e,#4a148c 55%,#006064)}
+:root{color-scheme:light dark;--bg:#eceaff;--bg2:#ddd6fe;--card:#ffffff;--card2:#f3f1ff;--ink:#221c4d;--muted:#6d68a3;--line:#d9d3f7;
+--violet:#7c3aed;--blue:#2563eb;--cyan:#0891b2;--pink:#ec4899;--coral:#fb923c;--sun:#f59e0b;--gold:#d97706;--mint:#059669;
+--hero:linear-gradient(90deg,#7c3aed,#9333ea 55%,#2563eb);--radius:28px;
+--shadow:0 18px 40px rgba(76,29,149,.14);--display:"Baloo 2",ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0c29;--bg2:#1b1445;--card:#1e1b3a;--card2:#272155;--ink:#f4f3ff;--muted:#a5a3c7;--line:#38316b;--violet:#8b5cf6;--cyan:#22d3ee;--gold:#facc15;--mint:#34d399;--shadow:0 18px 40px rgba(0,0,0,.4)}}
+body[data-theme="neon"]{--violet:#059669;--blue:#0284c7;--cyan:#06b6d4;--hero:linear-gradient(90deg,#047857,#059669 55%,#0284c7)}
+body[data-theme="atardecer"]{--violet:#db2777;--blue:#ea580c;--cyan:#f59e0b;--hero:linear-gradient(90deg,#9333ea,#db2777 55%,#f97316)}
+body[data-theme="bosque"]{--violet:#15803d;--blue:#0f766e;--cyan:#14b8a6;--hero:linear-gradient(90deg,#166534,#15803d 55%,#0f766e)}
+body[data-theme="galaxia"]{--violet:#7c3aed;--blue:#1d4ed8;--cyan:#22d3ee;--hero:linear-gradient(90deg,#2e1065,#6d28d9 55%,#155e75)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;
- background:radial-gradient(560px 380px at 8% -60px,rgba(236,72,153,.25),transparent 65%),radial-gradient(640px 420px at 96% 120px,rgba(6,182,212,.28),transparent 65%),linear-gradient(160deg,var(--bg),var(--bg2));
- padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-body[data-bg="estrellas"]{background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,184,0,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 90px,rgba(108,61,244,.6) 50%,transparent 51%),radial-gradient(3px 3px at 70px 160px,rgba(6,182,212,.6) 50%,transparent 51%),linear-gradient(160deg,var(--bg),var(--bg2));background-size:190px 210px,190px 210px,190px 210px,cover}
-body[data-bg="olas"]{background-image:repeating-radial-gradient(circle at 0 50%,transparent 0 34px,rgba(6,182,212,.14) 34px 36px),linear-gradient(160deg,var(--bg),var(--bg2))}
-body[data-bg="puntos"]{background-image:radial-gradient(rgba(108,61,244,.18) 2.5px,transparent 3px),linear-gradient(160deg,var(--bg),var(--bg2));background-size:26px 26px,cover}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:42px}
+body{margin:0;font-family:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--violet) 32%,transparent),transparent 60%),radial-gradient(700px 450px at -10% 30%,color-mix(in srgb,var(--cyan) 22%,transparent),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));
+background-attachment:fixed;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body[data-bg="estrellas"]{background-image:radial-gradient(2px 2px at 12% 22%,rgba(255,255,255,.85),transparent),radial-gradient(2px 2px at 78% 14%,rgba(250,204,21,.85),transparent),radial-gradient(1.5px 1.5px at 42% 58%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 88% 66%,rgba(103,232,249,.85),transparent),radial-gradient(1.5px 1.5px at 25% 82%,rgba(240,171,252,.8),transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:520px 520px,520px 520px,520px 520px,520px 520px,520px 520px,cover}
+body[data-bg="olas"]{background-image:radial-gradient(circle at 18% 28%,rgba(34,211,238,.18) 0 42px,transparent 44px),radial-gradient(circle at 82% 62%,rgba(244,114,182,.18) 0 56px,transparent 58px),radial-gradient(circle at 58% 16%,rgba(250,204,21,.15) 0 30px,transparent 32px),linear-gradient(180deg,var(--bg),var(--bg2));background-size:640px 640px,640px 640px,640px 640px,cover}
+body[data-bg="puntos"]{background-image:repeating-conic-gradient(color-mix(in srgb,var(--violet) 12%,transparent) 0% 25%,transparent 0% 50%),linear-gradient(180deg,var(--bg),var(--bg2));background-size:34px 34px,cover}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:36px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1140px;margin:0 auto;padding:18px 16px 56px}
-h1,h2,h3{line-height:1.1;margin:0;font-weight:900}p{margin:0}
-.nav{position:sticky;top:10px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:26px;padding:8px;box-shadow:var(--shadow);margin-bottom:18px}
-.nav a{text-decoration:none;color:var(--ink);font-weight:900;font-size:.9rem;padding:9px 12px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px}
-.nav a:hover{background:var(--card2)}
-.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
-.hero-main{border-radius:28px;padding:26px;color:#fff;position:relative;overflow:hidden;background:var(--hero);box-shadow:var(--shadow)}
-.hero-main::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;background:rgba(255,255,255,.14)}
-.hero h1{font-size:clamp(2rem,5.4vw,3.3rem);max-width:14ch;position:relative;z-index:1}
-.hero .sub{margin-top:10px;font-weight:700;color:#eef0ff;max-width:48ch;position:relative;z-index:1}
-.level-row{display:flex;gap:16px;align-items:center;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
-.level-badge{width:92px;height:92px;border-radius:28px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;text-align:center;transform:rotate(-3deg)}
-.level-badge b{font-size:2.2rem;line-height:1;display:block}.level-badge span{font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.level-info{flex:1;min-width:220px}.level-info .title{font-size:1.55rem;font-weight:900}
-.xpbar{height:18px;background:rgba(10,10,60,.35);border-radius:999px;overflow:hidden;margin:8px 0 6px;border:1px solid rgba(255,255,255,.35)}
-.xpfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sun),#ffd93d,#7cfc9b);transition:width .8s cubic-bezier(.2,.9,.3,1.2)}
-.xptext{font-weight:900;font-size:.92rem;color:#eef0ff}
-.mascot-card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.mascot-stage{position:relative;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cyan) 35%,var(--card)),var(--card2));border:3px dashed var(--line)}
-.mascot{font-size:6.2rem;line-height:1;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(60,50,160,.3))}
-.mascot-acc{position:absolute;top:6px;right:14px;font-size:2.6rem;transform:rotate(12deg)}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-.speech{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800}
-.evo{color:var(--muted);font-weight:900;font-size:.88rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
-.stat .ic{width:48px;height:48px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:1.45rem}
-.stat b{font-size:1.45rem;display:block;line-height:1}.stat span{color:var(--muted);font-weight:800;font-size:.86rem}
-.ic-fire{background:#ffe4d6}.ic-coin{background:#fff1c2}.ic-star{background:#e3e7ff}.ic-trophy{background:#ffe0f1}
-section{margin-top:36px;scroll-margin-top:96px}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem)}.sec-head p{color:var(--muted);font-weight:700;margin-top:4px;max-width:70ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:900;color:#fff;background:linear-gradient(120deg,var(--violet),var(--blue));box-shadow:0 8px 18px rgba(80,60,220,.3);transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
-.btn.sun{background:linear-gradient(120deg,#ff9500,var(--sun));color:#4a2c00}.btn.mint{background:linear-gradient(120deg,#059669,var(--mint))}
-.btn.pink{background:linear-gradient(120deg,#db2777,var(--pink))}.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.danger{background:linear-gradient(120deg,#dc2626,#f43f5e)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-label{font-weight:900;font-size:.88rem;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;border:2px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 13px;font-weight:700;min-height:46px}
-textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--violet);outline:none}
-.mission{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}.mission:last-child{border-bottom:0}
-.mission .grow{flex:1;min-width:0}.mbar{height:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
-.mfill{height:100%;background:linear-gradient(90deg,var(--pink),var(--sun));transition:width .5s}.mission small{color:var(--muted);font-weight:900}
-.recent{display:flex;gap:10px;flex-wrap:wrap}.recent .chip{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 9px;font-weight:900}
-.recent .chip i{font-style:normal;font-size:1.25rem}.empty{color:var(--muted);font-weight:700}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px 56px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;font-weight:800}p{margin:0}
+@keyframes pop-in{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes float-y{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes toast-up{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+/* navegación por pestañas, como en Muse */
+.nav{position:sticky;top:0;z-index:30;margin:0 -20px;padding:10px 20px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav-inner{display:flex;flex-wrap:wrap;gap:6px}
+.nav button{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--muted);border-radius:999px;padding:8px 14px;font-family:var(--display);font-weight:700;font-size:.92rem;transition:transform .12s}
+.nav button:active{transform:scale(.95)}
+.nav button svg{width:16px;height:16px;flex:0 0 auto}
+.nav button.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent;box-shadow:0 10px 22px color-mix(in srgb,var(--violet) 40%,transparent)}
+main{padding-top:14px}
+.tabpanel{display:none}.tabpanel.on{display:block;animation:pop-in .25s ease both}
+/* panel del jugador */
+.player{overflow:hidden;border-radius:var(--radius);border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:var(--shadow)}
+.player-in{display:flex;align-items:center;gap:24px;padding:28px}
+.mascot-box{position:relative;flex:0 0 auto;text-align:center;width:150px}
+.mascot-box svg{animation:float-y 3s ease-in-out infinite}
+.mascot-acc{position:absolute;top:-4px;right:2px;font-size:2rem;transform:rotate(12deg)}
+.mascot-name{font-family:var(--display);font-weight:700;font-size:.92rem;color:var(--muted);margin-top:-4px}
+.speech{margin-top:8px;background:var(--card2);border:2px solid var(--line);border-radius:16px;padding:8px 10px;font-weight:800;font-size:.85rem;line-height:1.4}
+.player-info{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip-lvl{font-family:var(--display);border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;padding:5px 14px;font-size:.92rem;font-weight:700}
+.chip-stat{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 12px;font-size:.92rem;font-weight:900}
+.chip-stat svg{width:16px;height:16px}
+.chip-fire{background:rgba(249,115,22,.15);color:#f97316}.chip-coin{background:rgba(234,179,8,.16);color:var(--gold)}.chip-star{background:rgba(236,72,153,.15);color:#ec4899}
+.xp-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.xp-big{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1;white-space:nowrap}
+.xp-big span{font-size:1.1rem;color:var(--gold)}
+.xp-next{text-align:right;font-size:.92rem;font-weight:800;color:var(--muted)}
+.xpbar{height:20px;background:var(--card2);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+.xpfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#d946ef,#fbbf24);transition:width .7s ease}
+.xptext{margin-top:6px;font-size:.92rem;font-weight:800;color:var(--muted)}.xptext b{color:var(--gold)}
+/* banner función estrella */
+.banner{display:flex;width:100%;align-items:center;gap:16px;border:0;border-radius:var(--radius);background:var(--hero);padding:22px 24px;text-align:left;color:#fff;box-shadow:0 20px 40px color-mix(in srgb,var(--violet) 42%,transparent);margin-top:24px;transition:transform .12s}
+.banner:active{transform:scale(.99)}
+.banner .b-ic{border-radius:16px;background:rgba(255,255,255,.2);padding:12px;display:grid;place-items:center}
+.banner .b-ic svg{width:32px;height:32px}
+.banner b{font-family:var(--display);display:block;font-size:1.55rem;font-weight:800;line-height:1.15}
+.banner span.sub{display:block;font-weight:700;color:rgba(255,255,255,.88);margin-top:2px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}.grid2>*{min-width:0}
+.card{min-width:0;border-radius:var(--radius);border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);padding:20px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-size:1.55rem}.sec-head p{color:var(--muted);font-weight:700;margin-top:2px;max-width:72ch}
+.count-chip{border-radius:999px;background:var(--card2);padding:4px 12px;font-size:.9rem;font-weight:900;color:var(--muted)}
+.card-sub{color:var(--muted);font-weight:700;font-size:.92rem;margin:-4px 0 12px}
+.mission{display:flex;align-items:center;gap:12px;padding:7px 0;flex-wrap:wrap}
+.mission .m-ic{border-radius:999px;padding:7px;background:var(--card2);color:var(--muted);display:grid;place-items:center;flex:0 0 auto}
+.mission .m-ic svg{width:20px;height:20px}
+.mission.done .m-ic{background:var(--mint);color:#fff}
+.mission .grow{flex:1;min-width:150px}.mission b{font-weight:900}
+.mission.done b{color:var(--muted);text-decoration:line-through}
+.mbar{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;margin-top:4px}
+.mfill{height:100%;background:linear-gradient(90deg,#22d3ee,#34d399);border-radius:999px;transition:width .5s}
+.mission .m-num{font-family:var(--display);font-weight:700;color:var(--muted)}
+.mission .btn{padding:7px 13px;font-size:.85rem}
+.today-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+.today-row{display:flex;width:100%;min-width:0;max-width:100%;align-items:center;gap:12px;border:0;border-radius:16px;background:var(--card2);padding:10px 14px;text-align:left;font-weight:900;transition:transform .12s}
+.today-row:active{transform:scale(.99)}
+.today-row .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+.today-row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today-row .when{font-size:.78rem;font-weight:900;color:var(--muted);white-space:nowrap}
+.today-row .when.late{color:#dc2626}
+.subj-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:900;white-space:nowrap}
+.subj-chip i{width:8px;height:8px;border-radius:50%}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;text-align:center}
+.quick button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;font-family:var(--display);font-weight:700;font-size:.92rem;transition:transform .12s}
+.quick button:active{transform:scale(.95)}
+.quick svg{width:22px;height:22px;color:var(--violet);display:block;margin:0 auto 4px}
+.trophy-strip{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;background:rgba(251,191,36,.16);color:var(--gold);padding:10px 16px;font-family:var(--display);font-weight:700;margin-top:12px;transition:transform .12s}
+.trophy-strip:active{transform:scale(.99)}.trophy-strip svg{width:18px;height:18px}
+.recent{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recent .chip{display:flex;gap:7px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;font-weight:900;font-size:.88rem}
+.recent .chip i{font-style:normal;font-size:1.1rem}
+.empty{color:var(--muted);font-weight:700}
+/* botones y formularios */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:12px 20px;font-family:var(--display);font-weight:700;font-size:1rem;color:#fff;background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 10px 22px color-mix(in srgb,var(--violet) 32%,transparent);transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.sun{background:linear-gradient(90deg,#fbbf24,#f97316);box-shadow:0 10px 22px rgba(249,115,22,.35)}
+.btn.mint{background:linear-gradient(90deg,#059669,#10b981);box-shadow:0 10px 22px rgba(16,185,129,.3)}
+.btn.pink{background:linear-gradient(90deg,#d946ef,#ec4899);box-shadow:0 10px 22px rgba(217,70,239,.3)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;padding:10px 16px}
+.btn.danger{background:linear-gradient(90deg,#dc2626,#f43f5e)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+label{font-weight:900;font-size:.9rem;color:var(--muted);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:10px 14px;font-weight:700;min-height:44px;outline:none}
+textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--violet)}
+::placeholder{color:var(--muted)}
+/* tareas */
 .task-form{display:grid;grid-template-columns:2fr 1.15fr .95fr 1fr 1fr 1.05fr auto;gap:12px;align-items:end}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
-.filters button,.seg button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
-.filters button.on,.seg button.on{background:linear-gradient(120deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
-.group-title{margin:20px 0 4px;font-size:1.15rem;display:flex;gap:8px;align-items:center}
-.task{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:11px;box-shadow:0 6px 16px rgba(60,50,160,.08);border-left:8px solid var(--sc,#999)}
-.check{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:3px solid var(--violet);background:transparent;font-size:1.25rem;color:#fff;display:grid;place-items:center}
-.task.done .check{background:linear-gradient(135deg,var(--mint),#34d399);border-color:transparent}
-.task .grow{flex:1;min-width:0}.task .t{font-weight:900;font-size:1.05rem;overflow-wrap:anywhere}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.filters button,.seg button,.presets button,.deck-tabs button{border:2px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);color:var(--muted);border-radius:999px;padding:8px 15px;font-family:var(--display);font-weight:700;transition:transform .12s}
+.filters button:active,.seg button:active,.presets button:active,.deck-tabs button:active{transform:scale(.95)}
+.filters button.on,.seg button.on,.deck-tabs button.on{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-color:transparent;box-shadow:0 8px 18px color-mix(in srgb,var(--violet) 32%,transparent)}
+.presets button.on{background:linear-gradient(90deg,#d946ef,#f97316);color:#fff;border-color:transparent}
+.group-title{margin:18px 0 2px;font-size:1.15rem}
+.task{display:flex;gap:12px;align-items:center;background:var(--card2);border:2px solid transparent;border-radius:18px;padding:12px 14px;margin-top:10px}
+.check{width:40px;height:40px;flex:0 0 auto;border-radius:50%;border:3px solid var(--violet);background:transparent;font-size:1.1rem;color:#fff;display:grid;place-items:center;transition:transform .12s}
+.check:active{transform:scale(.9)}
+.task.done .check{background:var(--mint);border-color:transparent}
+.task .grow{flex:1;min-width:0}.task .t{font-weight:900;font-size:1.02rem;overflow-wrap:anywhere}
 .task.done .t{text-decoration:line-through;color:var(--muted)}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.badge{font-size:.76rem;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
-.badge.pts{background:#fff1c2;color:#7a5200}.badge.p-alta{background:#ffe0e0;color:#b91c1c}.badge.p-media{background:#ffedd5;color:#c2410c}
-.badge.p-baja{background:#dcfce7;color:#15803d}.badge.overdue{background:#dc2626;color:#fff}.badge.exam{background:#ede9fe;color:#5b21b6}.badge.deliv{background:#cffafe;color:#155e75}
-.del{border:0;background:transparent;font-size:1.1rem;width:42px;height:42px;border-radius:12px;color:var(--muted)}.del:hover{background:#ffe0e0;color:#dc2626}
+.badge{font-size:.74rem;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}
+.badge.pts{background:rgba(234,179,8,.16);color:var(--gold);border-color:transparent}
+.badge.p-alta{background:rgba(220,38,38,.13);color:#dc2626;border-color:transparent}
+.badge.p-media{background:rgba(249,115,22,.14);color:#ea580c;border-color:transparent}
+.badge.p-baja{background:rgba(5,150,105,.14);color:var(--mint);border-color:transparent}
+.badge.overdue{background:#dc2626;color:#fff;border-color:transparent}
+.badge.exam{background:rgba(124,58,237,.14);color:var(--violet);border-color:transparent}
+.badge.deliv{background:rgba(8,145,178,.14);color:var(--cyan);border-color:transparent}
+.del{border:0;background:transparent;font-size:1.05rem;width:40px;height:40px;border-radius:12px;color:var(--muted)}
+.del:hover{background:rgba(220,38,38,.12);color:#dc2626}
 /* calendario */
 .cal-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 .cal-head h3{font-size:1.4rem;text-transform:capitalize}.seg{display:flex;gap:8px;flex-wrap:wrap}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.cal-dow{text-align:center;font-weight:900;color:var(--muted);font-size:.82rem;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
-.cal-day{min-height:96px;border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch;overflow:hidden}
-.cal-day:hover{border-color:var(--violet)}.cal-day.other{opacity:.38}.cal-day.today{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 16%,var(--card));box-shadow:0 0 0 2px var(--sun) inset}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal-dow{text-align:center;font-weight:900;color:var(--muted);font-size:.8rem;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.cal-day{min-height:92px;border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch;overflow:hidden;transition:border-color .15s,transform .12s}
+.cal-day:active{transform:scale(.97)}
+.cal-day:hover{border-color:var(--violet)}.cal-day.other{opacity:.38}
+.cal-day.today{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--card))}
 .cal-day.sel{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
-.cal-num{font-weight:900;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
-.cal-num .hoy{font-size:.62rem;background:var(--sun);color:#4a2c00;border-radius:999px;padding:2px 7px;letter-spacing:.06em}
+.cal-num{font-family:var(--display);font-weight:800;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+.cal-num .hoy{font-size:.6rem;background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;border-radius:999px;padding:2px 7px;letter-spacing:.06em;font-family:Nunito,sans-serif;font-weight:900}
 .cal-chip{font-size:.7rem;font-weight:900;color:#fff;border-radius:8px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-chip.done{opacity:.45;text-decoration:line-through}.cal-more{font-size:.7rem;font-weight:900;color:var(--muted)}
 .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .week-day{border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:12px;min-height:150px;text-align:left;width:100%}
-.week-day.today{border-color:var(--sun)}.week-day.sel{border-color:var(--violet)}
-.week-day h4{margin:0 0 8px;font-size:.95rem;text-transform:capitalize}
+.week-day.today{border-color:var(--violet)}.week-day.sel{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.week-day h4{margin:0 0 8px;font-size:.95rem;text-transform:capitalize;font-family:var(--display)}
 .day-detail{margin-top:16px;border-top:2px dashed var(--line);padding-top:16px}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.legend span{font-size:.78rem;font-weight:900;display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.legend span{font-size:.78rem;font-weight:900;display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:2px solid var(--line);border-radius:999px;padding:4px 11px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.cal-day .dots{display:none}
 /* pomodoro */
 .pomo{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
 .ring-wrap{position:relative;width:250px;height:250px;margin:0 auto}.ring-wrap svg{transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:var(--card2);stroke-width:16}.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:16;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
 .ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring-center .time{font-size:3.4rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.ring-center .mode{font-weight:900;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.ring-center .time{font-family:var(--display);font-size:3.4rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ring-center .mode{font-weight:900;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.presets button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
-.presets button.on{background:linear-gradient(120deg,#db2777,var(--coral));color:#fff;border-color:transparent}
 .pomo-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.custom{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.profile-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profile-form .wide{grid-column:1/-1}
+.profile-chip{display:inline-flex;align-items:stretch;gap:0}
+.profile-chip .edit{border:2px solid var(--line);border-left:0;background:var(--card);color:var(--muted);border-radius:0 999px 999px 0;padding:8px 11px}
+.profile-chip>button:first-child{border-radius:999px 0 0 999px}
+.profile-chip.solo>button:first-child{border-radius:999px}
 .tomatoes{font-size:1.3rem;letter-spacing:4px;margin-top:8px;min-height:34px;overflow-wrap:anywhere}
 /* flashcards */
 .deck-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.deck-tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
-.deck-tabs button.on{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--violet),var(--pink))}
-.flip{perspective:1200px;height:270px;cursor:pointer}.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1.1);transform-style:preserve-3d}
+.flip{perspective:1200px;height:270px;cursor:pointer}.flip-inner{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.7,.3,1.2);transform-style:preserve-3d}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-content:center;text-align:center;padding:26px;color:#fff;box-shadow:var(--shadow)}
-.face.front{background:linear-gradient(135deg,var(--violet),var(--blue))}.face.back{background:linear-gradient(135deg,#db2777,#ff6b5e);transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);display:grid;place-content:center;text-align:center;padding:26px;color:#fff;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(135deg,var(--violet),var(--blue))}.face.back{background:linear-gradient(135deg,#d946ef,#f97316);transform:rotateY(180deg)}
 .face small{font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.face .big{font-size:clamp(1.35rem,4.2vw,2.1rem);font-weight:900;margin-top:8px;overflow-wrap:anywhere}
+.face .big{font-family:var(--display);font-size:clamp(1.35rem,4.2vw,2.1rem);font-weight:800;margin-top:8px;overflow-wrap:anywhere}
 .face .hint{margin-top:14px;font-weight:800;opacity:.85;font-size:.9rem}
 .study-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;align-items:center}
 .card-count{font-weight:900;color:var(--muted)}
-.known-bar{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
-.known-fill{height:100%;background:linear-gradient(90deg,var(--mint),#7cfc9b);transition:width .5s}
+.known-bar{height:12px;background:var(--card2);border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+.known-fill{height:100%;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width .5s}
 .mini-form{display:grid;gap:12px}
-/* tema / resumen */
-.notice{border:2px dashed var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--card));border-radius:16px;padding:14px 16px;font-weight:700;margin-bottom:16px}
-.drop{border:3px dashed var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--card2);font-weight:800}
+/* tema */
+.notice{border:2px dashed rgba(251,191,36,.7);background:rgba(251,191,36,.12);border-radius:18px;padding:14px 16px;font-weight:700;margin-bottom:16px}
+.drop{border:3px dashed var(--line);border-radius:20px;padding:22px;text-align:center;background:var(--card2);font-weight:800;transition:border-color .15s}
 .drop.over{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--card))}
-.summary h3{margin:18px 0 8px;font-size:1.25rem}.summary h3:first-child{margin-top:0}
+.summary h3{margin:18px 0 8px;font-size:1.3rem}.summary h3:first-child{margin-top:0}
 .summary li{margin:6px 0;line-height:1.55}.summary ul,.summary ol{padding-left:22px;margin:6px 0}
-.vocab{display:flex;gap:8px;flex-wrap:wrap}.vocab span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:900}
-.quiz-q{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:16px;margin-top:12px}
+.vocab{display:flex;gap:8px;flex-wrap:wrap}.vocab span{background:var(--card2);border:2px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:900}
+.quiz-q{border:2px solid var(--line);background:var(--card2);border-radius:18px;padding:16px;margin-top:12px}
 .quiz-q b{display:block;margin-bottom:10px;line-height:1.5}
-.quiz-opts{display:grid;gap:8px}.quiz-opts button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;font-weight:800}
-.quiz-opts button.right{border-color:var(--mint);background:#dcfce7;color:#14532d}.quiz-opts button.wrong{border-color:#dc2626;background:#ffe0e0;color:#7f1d1d}
-details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;background:var(--card2)}
+.quiz-opts{display:grid;gap:8px}.quiz-opts button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font-weight:800;transition:transform .12s}
+.quiz-opts button:active{transform:scale(.98)}
+.quiz-opts button.right{border-color:var(--mint);background:rgba(5,150,105,.14)}
+.quiz-opts button.wrong{border-color:#dc2626;background:rgba(220,38,38,.12)}
+details{border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:10px;background:var(--card2)}
 details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-top:8px;line-height:1.55}
 /* horario, tienda, trofeos, padres */
 .schedule{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.day{border-radius:18px;padding:14px;border:1px solid var(--line)}.day h3{font-size:1.05rem;margin-bottom:9px}
-.day textarea{min-height:118px;background:color-mix(in srgb,var(--card) 85%,transparent);border-color:transparent;font-size:.92rem}
-.day:nth-child(1){background:#e3e7ff}.day:nth-child(2){background:#ffe0f1}.day:nth-child(3){background:#d9fbe8}.day:nth-child(4){background:#fff1c2}.day:nth-child(5){background:#d6f3ff}
-@media (prefers-color-scheme:dark){.day:nth-child(1){background:#2b2d6b}.day:nth-child(2){background:#5a2148}.day:nth-child(3){background:#14532d}.day:nth-child(4){background:#574410}.day:nth-child(5){background:#164e63}}
-.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.shop-item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(60,50,160,.08)}
-.shop-item .emo{font-size:2.6rem}.shop-item b{display:block;margin:8px 0 4px}.shop-item p{color:var(--muted);font-weight:700;font-size:.88rem;margin-bottom:12px}
-.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
-.trophy{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(60,50,160,.08)}
-.trophy .medal{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 32% 28%,#ffe98a,var(--sun) 62%,#e08e00);box-shadow:0 8px 18px rgba(255,170,0,.4),inset 0 0 0 4px rgba(255,255,255,.45)}
+.day{border-radius:20px;padding:14px;border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent)}
+.day h3{font-size:1.1rem;margin-bottom:9px}
+.day textarea{min-height:118px;font-size:.92rem}
+.shop,.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.shop-item,.trophy{border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:24px;padding:18px;text-align:center}
+.shop-item .emo{font-size:2.6rem}.shop-item b{display:block;margin:8px 0 4px;font-family:var(--display);font-size:1.08rem}
+.shop-item p{color:var(--muted);font-weight:700;font-size:.88rem;margin-bottom:12px}
+.trophy .medal{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 32% 28%,#fde68a,#fbbf24 62%,#d97706);box-shadow:0 8px 18px rgba(251,191,36,.45),inset 0 0 0 4px rgba(255,255,255,.45)}
 .trophy.locked{opacity:.6}.trophy.locked .medal{background:var(--card2);filter:grayscale(1);box-shadow:none;border:2px dashed var(--line)}
-.trophy b{font-size:1.08rem;display:block}.trophy p{color:var(--muted);font-weight:700;font-size:.9rem;margin-top:4px}
+.trophy b{font-family:var(--display);font-size:1.1rem;display:block}.trophy p{color:var(--muted);font-weight:700;font-size:.9rem;margin-top:4px}
 .trophy .state{margin-top:10px;font-weight:900;font-size:.82rem}.trophy .state.ok{color:var(--mint)}.trophy .state.no{color:var(--muted)}
-.parents-hero{border-radius:24px;padding:24px;color:#fff;background:var(--hero);margin-bottom:18px}
-.parents-hero h3{font-size:1.7rem}.parents-hero p{font-weight:700;color:#eef0ff;margin-top:6px}
-.parent-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.parents-hero{border-radius:var(--radius);padding:24px;color:#fff;background:var(--hero);margin-bottom:20px;box-shadow:0 20px 40px color-mix(in srgb,var(--violet) 38%,transparent)}
+.parents-hero h3{font-size:1.7rem}.parents-hero p{font-weight:700;color:rgba(255,255,255,.9);margin-top:6px}
+.parent-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{border:2px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center}
+.stat .ic{width:48px;height:48px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:1.45rem;background:var(--card2)}
+.stat b{font-family:var(--display);font-size:1.35rem;display:block;line-height:1.05}.stat span{color:var(--muted);font-weight:800;font-size:.84rem}
 .bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
-.bar{width:min(46px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--cyan),var(--violet));min-height:4px;transition:height .6s}
+.bar{width:min(46px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#22d3ee,var(--violet));min-height:4px;transition:height .6s}
 .bar-col small{font-weight:900;color:var(--muted);text-transform:capitalize}.bar-col b{font-size:.85rem}
-.subj-row{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
-.subj-row:last-child{border-bottom:0}.subj-bar{height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.subj-row{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;padding:9px 0;border-bottom:2px dashed var(--line)}
+.subj-row:last-child{border-bottom:0}.subj-bar{height:14px;background:var(--card2);border:2px solid var(--line);border-radius:999px;overflow:hidden}
 .subj-fill{height:100%;border-radius:999px;transition:width .6s}
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
-.toast{background:var(--ink);color:var(--bg);font-weight:900;border-radius:999px;padding:12px 22px;box-shadow:var(--shadow);text-align:center;animation:toastIn .35s cubic-bezier(.2,.9,.3,1.3)}
-@media (prefers-color-scheme:dark){.toast{background:#f4f4ff;color:#20204a}}
-@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+/* avisos, confeti, modales */
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,460px);pointer-events:none}
+.toast{background:var(--card);color:var(--ink);border:2px solid rgba(251,191,36,.75);font-weight:900;border-radius:24px;padding:14px 20px;box-shadow:0 24px 50px rgba(0,0,0,.22);text-align:center;animation:toast-up .3s ease both}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .confetti-bit{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
-.float-xp{position:fixed;z-index:95;font-weight:900;font-size:1.5rem;color:var(--sun);text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none;animation:floatUp 1.4s ease-out forwards}
+.float-xp{position:fixed;z-index:95;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.18);pointer-events:none;animation:floatUp 1.4s ease-out forwards}
 @keyframes floatUp{from{opacity:0;transform:translateY(10px) scale(.8)}25%{opacity:1}to{opacity:0;transform:translateY(-90px) scale(1.15)}}
-.modal-back{position:fixed;inset:0;background:rgba(18,16,55,.58);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:18px}
-.modal-back.open{display:grid}.modal{background:var(--card);border-radius:24px;padding:26px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
-.modal h3{font-size:1.5rem;margin-bottom:8px}.modal p{color:var(--muted);font-weight:700;line-height:1.55}
+.modal-back{position:fixed;inset:0;background:rgba(15,12,41,.58);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}.modal{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:26px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow);animation:pop-in .25s ease both}
+.modal h3{font-size:1.55rem;margin-bottom:8px}.modal p{color:var(--muted);font-weight:700;line-height:1.55}
 .modal .row{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-.chest-emo{font-size:5rem;animation:bob 1.2s ease-in-out infinite}
-.footer{margin-top:44px;text-align:center;color:var(--muted);font-weight:700}
+.chest-emo{font-size:5rem;animation:wiggle .5s ease-in-out infinite}
+.footer{margin-top:40px;text-align:center;color:var(--muted);font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media (max-width:980px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.task-form{grid-template-columns:1fr 1fr}.task-form .wide{grid-column:1/-1}
+@media (max-width:980px){.grid2{grid-template-columns:1fr}.task-form{grid-template-columns:1fr 1fr}.task-form .wide{grid-column:1/-1}
 .schedule{grid-template-columns:repeat(2,1fr)}.pomo{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.parent-stats{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.wrap{padding:12px 12px 48px}.nav a{padding:8px 10px;font-size:.84rem}.hero-main{padding:22px}
-.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:13px;gap:9px}.stat .ic{width:40px;height:40px}.stat b{font-size:1.2rem}
-.task-form{grid-template-columns:1fr}.custom{grid-template-columns:1fr 1fr}.custom .btn{grid-column:1/-1}.schedule{grid-template-columns:1fr}
+@media (max-width:640px){.wrap{padding:0 12px 48px}.nav{margin:0 -12px;padding:8px 12px 6px}
+.nav-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nav button{flex-direction:column;gap:2px;border-radius:16px;padding:7px 2px;font-size:.68rem;line-height:1.1}
+.player-in{flex-direction:column;gap:14px;padding:20px}.xp-next{text-align:left}
+.task-form{grid-template-columns:1fr}.profile-form{grid-template-columns:1fr 1fr}.schedule{grid-template-columns:1fr}
 .flip{height:240px}.ring-wrap{width:230px;height:230px}.card{padding:16px}
-.cal-grid{gap:4px}.cal-day{min-height:64px;padding:5px;border-radius:12px}.cal-chip{display:none}
+.cal-grid{gap:4px}.cal-day{min-height:62px;padding:5px;border-radius:12px}.cal-chip{display:none}
 .cal-day .dots{display:flex;gap:3px;flex-wrap:wrap}.cal-day .dot{width:9px;height:9px;border-radius:50%}
-.week-grid{grid-template-columns:1fr}.subj-row{grid-template-columns:105px 1fr 70px}.parent-stats{grid-template-columns:1fr 1fr}}
-.cal-day .dots{display:none}
-@media print{body{background:#fff}.nav,.hero,.stats,section:not(#padres),.footer,#toasts,#confetti,.no-print{display:none!important}
-#padres{margin:0}.card,.stat{box-shadow:none;border:1px solid #ccc}.wrap{padding:0}}
+.week-grid{grid-template-columns:1fr}.subj-row{grid-template-columns:105px 1fr 70px}.quick button{font-size:.8rem}}
+@media print{body{background:#fff}.nav,.footer,#toasts,#confetti,.no-print{display:none!important}
+.tabpanel{display:none!important}#padres{display:block!important}.card,.stat,.parents-hero{box-shadow:none}.wrap{padding:0}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Secciones">
-<a href="#panel">⭐ Panel</a><a href="#tareas">✅ Tareas</a><a href="#calendario">📅 Calendario</a><a href="#tema">📚 Mi tema</a>
-<a href="#pomodoro">🍅 Pomodoro</a><a href="#flashcards">🃏 Flashcards</a><a href="#tienda">🛍️ Tienda</a><a href="#trofeos">🏆 Trofeos</a><a href="#padres">👨‍👩‍👦 Padres</a>
-</nav>
-
-<div class="hero" id="panel">
-<div class="hero-main">
-<h1>¡A por todas, crack! 🚀</h1>
-<p class="sub">Organiza tus tareas en el calendario, concentra tu mente, adjunta tu tema para resumirlo y gana XP, monedas, cofres y trofeos como en un videojuego.</p>
-<div class="level-row">
-<div class="level-badge"><div><span>Nivel</span><b id="levelNum">1</b></div></div>
-<div class="level-info"><div class="title" id="levelTitle">Novato</div>
+<nav class="nav" aria-label="Secciones de Estudia y Gana"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
+<section class="tabpanel on" id="inicio">
+<div class="player"><div class="player-in">
+<div class="mascot-box"><div id="mascot"><svg width="132" height="132" viewBox="0 0 140 140" role="img" aria-label="Búho mascota de Estudia y Gana">
+<defs><linearGradient id="owl-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+<linearGradient id="owl-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient></defs>
+<circle cx="70" cy="76" r="62" fill="#8b5cf6" opacity="0.14"/><circle cx="70" cy="76" r="54" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-dasharray="6 8" opacity="0.7"/>
+<ellipse cx="22" cy="88" rx="14" ry="24" fill="#6d28d9" transform="rotate(18 22 88)"/><ellipse cx="118" cy="88" rx="14" ry="24" fill="#6d28d9" transform="rotate(-18 118 88)"/>
+<ellipse cx="70" cy="82" rx="46" ry="50" fill="url(#owl-body)"/><ellipse cx="70" cy="98" rx="28" ry="30" fill="url(#owl-belly)"/>
+<path d="M38 44 L30 24 L52 34 Z" fill="#7c3aed"/><path d="M102 44 L110 24 L88 34 Z" fill="#7c3aed"/>
+<circle cx="52" cy="62" r="15" fill="#fff"/><circle cx="88" cy="62" r="15" fill="#fff"/>
+<circle cx="52" cy="62" r="7.5" fill="#1e1b3a"/><circle cx="88" cy="62" r="7.5" fill="#1e1b3a"/>
+<circle cx="54.5" cy="59.5" r="2.6" fill="#fff"/><circle cx="90.5" cy="59.5" r="2.6" fill="#fff"/>
+<circle cx="52" cy="62" r="17" fill="none" stroke="#facc15" stroke-width="3.5"/><circle cx="88" cy="62" r="17" fill="none" stroke="#facc15" stroke-width="3.5"/>
+<path d="M63 76 L77 76 L70 86 Z" fill="#fb923c"/>
+<circle cx="38" cy="80" r="6" fill="#f472b6" opacity="0.65"/><circle cx="102" cy="80" r="6" fill="#f472b6" opacity="0.65"/>
+<g transform="rotate(-8 70 30)"><rect x="52" y="26" width="36" height="12" rx="4" fill="#1e1b3a"/><polygon points="70,12 112,26 70,40 28,26" fill="#2e1065"/>
+<line x1="106" y1="28" x2="106" y2="44" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/><circle cx="106" cy="47" r="4" fill="#facc15"/></g>
+<path d="M52 130 h14 M74 130 h14" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/></svg></div><div class="mascot-acc" id="mascotAcc"></div>
+<div class="mascot-name" id="mascotEvo"></div>
+<div class="speech" id="mascotSpeech">¡Hola! Soy tu búho de estudio. ¿Empezamos con una tarea?</div></div>
+<div class="player-info">
+<div class="chips">
+<span class="chip-lvl">Nivel <span id="levelNum">1</span> · <span id="levelTitle">Novato</span></span>
+<span class="chip-stat chip-fire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span id="statStreak">1</span>&nbsp;días de racha</span>
+<span class="chip-stat chip-coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg> <span id="statCoins">0</span></span>
+<span class="chip-stat chip-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> <span id="statTasks">0</span>&nbsp;tareas</span>
+</div>
+<div class="xp-row"><p class="xp-big"><span id="xpBig" style="color:inherit;font-size:inherit">0</span> <span>XP</span></p>
+<p class="xp-next" id="xpNext"></p></div>
 <div class="xpbar" role="progressbar" aria-label="Progreso de nivel" aria-valuemin="0" aria-valuemax="100" id="xpBarWrap"><div class="xpfill" id="xpFill"></div></div>
-<div class="xptext" id="xpText">0 XP</div></div>
-</div></div>
-<div class="mascot-card">
-<div class="mascot-stage"><div class="mascot" id="mascot">🐣</div><div class="mascot-acc" id="mascotAcc"></div></div>
-<div class="evo" id="mascotEvo"></div>
-<div class="speech" id="mascotSpeech">¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?</div>
-</div></div>
-
-<div class="stats">
-<div class="stat"><div class="ic ic-fire">🔥</div><div><b id="statStreak">1</b><span>días de racha</span></div></div>
-<div class="stat"><div class="ic ic-coin">🪙</div><div><b id="statCoins">0</b><span>monedas</span></div></div>
-<div class="stat"><div class="ic ic-star">⭐</div><div><b id="statTasks">0</b><span>tareas completadas</span></div></div>
-<div class="stat"><div class="ic ic-trophy">🏆</div><div><b id="statTrophies">0</b><span>trofeos ganados</span></div></div>
+<p class="xptext" id="xpText"></p>
+</div></div></div>
+<button type="button" class="banner" data-goto="tema">
+<span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+<span><b>Adjunta tu tema</b><span class="sub">Archivo o texto → resumen, preguntas, test y flashcards al momento.</span></span>
+</button>
+<div class="grid2">
+<div class="card"><div class="sec-head"><h2>Misiones de hoy</h2><span class="count-chip" id="missionsCount">0/4</span></div>
+<p class="card-sub">Complétalas y reclama su XP extra.</p><div id="missions"></div></div>
+<div class="card"><div class="sec-head"><h2 id="todayTitle">Hoy</h2></div>
+<div class="today-list" id="todayList"></div>
+<div class="quick">
+<button type="button" data-goto="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button>
+<button type="button" data-goto="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button>
+<button type="button" data-goto="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button>
+<button type="button" data-goto="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button>
 </div>
-
-<div class="grid2" style="margin-top:18px">
-<div class="card"><h3 style="font-size:1.35rem">🎯 Misiones de hoy</h3><div id="missions"></div></div>
-<div class="card"><h3 style="font-size:1.35rem">🏅 Trofeos recientes</h3>
-<div class="recent" id="recentTrophies" style="margin-top:14px"></div>
-<p class="empty" id="recentEmpty" style="margin-top:10px">Todavía ninguno… ¡completa tu primera tarea y estrena la vitrina!</p></div>
-</div>
-
-<section id="tareas">
-<div class="sec-head"><div><h2>✅ Mis tareas y exámenes</h2><p>Organizadas por fecha, asignatura o prioridad. Los exámenes y entregas aparecen también en el calendario.</p></div></div>
+<button type="button" class="trophy-strip" data-goto="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span><span id="statTrophies">0</span> trofeos desbloqueados · ver vitrina</span></button>
+<div class="recent" id="recentTrophies"></div>
+<p class="empty" id="recentEmpty" style="margin-top:10px;font-size:.9rem">Todavía ninguno… ¡completa tu primera tarea y estrena la vitrina!</p>
+</div></div>
+</section><section class="tabpanel" id="tema"><div class="sec-head"><div><h2>Adjunta tu tema</h2><p>Pega el texto del tema o sube un archivo y consigue resumen, ideas clave, vocabulario, preguntas, un test y flashcards automáticas.</p></div></div>
+<div class="card">
+<div class="notice">🌐 <b>En esta web pública el resumen se genera en tu navegador</b>, analizando tu texto al momento, sin enviarlo a ningún servidor. La IA completa que redacta resúmenes y preguntas a medida está en la versión de Muse.</div>
+<form id="topicForm" class="mini-form">
+<div><label for="topicTitle">Título del tema</label><input id="topicTitle" maxlength="60" placeholder="Ej.: Biología · La célula"></div>
+<div class="drop" id="dropZone">
+<p style="font-size:1.6rem">📎</p>
+<p>Arrastra aquí un archivo <b>.txt</b>, <b>.md</b> o <b>.pdf</b> con texto, o</p>
+<button class="btn ghost" type="button" id="fileBtn" style="margin-top:10px">Elegir archivo</button>
+<input type="file" id="topicFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden>
+<p class="empty" id="fileInfo" style="margin-top:8px"></p></div>
+<div><label for="topicText">…o pega aquí el texto del tema</label>
+<textarea id="topicText" rows="9" placeholder="Pega los apuntes o el texto del libro. Cuanto más completo, mejor resumen: apartados, ideas principales y vocabulario salen de tu propio texto."></textarea></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn pink" type="submit">✨ Crear resumen y preguntas (+25 XP)</button>
+<button class="btn ghost" type="button" id="topicExample">Probar con un ejemplo</button>
+</div></form>
+<div id="topicResult" style="margin-top:22px"></div>
+</div></section><section class="tabpanel" id="tareas"><div class="sec-head"><div><h2>Mis tareas y exámenes</h2><p>Organizadas por fecha, asignatura o prioridad. Los exámenes y entregas aparecen también en el calendario.</p></div></div>
 <div class="card">
 <form class="task-form" id="taskForm">
 <div class="wide"><label for="taskTitle">¿Qué tienes que hacer?</label><input id="taskTitle" required maxlength="90" placeholder="Ej.: Examen del tema 3"></div>
@@ -263,10 +356,7 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <button type="button" data-group="fecha" class="on">📅 Por fecha</button><button type="button" data-group="asignatura">📚 Por asignatura</button><button type="button" data-group="prioridad">🚦 Por prioridad</button>
 </div>
 <div id="taskList"></div><p class="empty" id="taskEmpty" style="margin-top:14px;display:none"></p>
-</div></section>
-
-<section id="calendario">
-<div class="sec-head"><div><h2>📅 Calendario</h2><p>Toca un día para ver sus tareas, exámenes y entregas, o para añadir algo nuevo ese día. Hoy va destacado en dorado.</p></div></div>
+</div></section><section class="tabpanel" id="calendario"><div class="sec-head"><div><h2>Calendario</h2><p>Toca un día para ver sus tareas, exámenes y entregas, o para añadir algo nuevo ese día. Hoy va destacado.</p></div></div>
 <div class="card">
 <div class="cal-head">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -280,56 +370,37 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <div id="calBody"></div>
 <div class="legend" id="calLegend"></div>
 <div class="day-detail" id="dayDetail"></div>
-</div></section>
-
-<section id="tema">
-<div class="sec-head"><div><h2>📚 Adjunta tu tema</h2><p>Pega el texto del tema o sube un archivo y consigue resumen, ideas clave, vocabulario, preguntas, un test y flashcards automáticas.</p></div></div>
-<div class="card">
-<div class="notice">🌐 <b>En esta web pública el resumen se genera en tu navegador</b>, analizando tu texto al momento, sin enviarlo a ningún servidor. La IA completa que redacta resúmenes y preguntas a medida está en la versión de Muse.</div>
-<form id="topicForm" class="mini-form">
-<div><label for="topicTitle">Título del tema</label><input id="topicTitle" maxlength="60" placeholder="Ej.: Biología · La célula"></div>
-<div class="drop" id="dropZone">
-<p style="font-size:1.6rem">📎</p>
-<p>Arrastra aquí un archivo <b>.txt</b>, <b>.md</b> o <b>.pdf</b> con texto, o</p>
-<button class="btn ghost" type="button" id="fileBtn" style="margin-top:10px">Elegir archivo</button>
-<input type="file" id="topicFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden>
-<p class="empty" id="fileInfo" style="margin-top:8px"></p></div>
-<div><label for="topicText">…o pega aquí el texto del tema</label>
-<textarea id="topicText" rows="9" placeholder="Pega los apuntes o el texto del libro. Cuanto más completo, mejor resumen: apartados, ideas principales y vocabulario salen de tu propio texto."></textarea></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn pink" type="submit">✨ Crear resumen y preguntas (+25 XP)</button>
-<button class="btn ghost" type="button" id="topicExample">Probar con un ejemplo</button>
-</div></form>
-<div id="topicResult" style="margin-top:22px"></div>
-</div></section>
-
-<section id="pomodoro">
-<div class="sec-head"><div><h2>🍅 Pomodoro</h2><p>25 minutos de enfoque, 5 de descanso. Cada sesión completada da <b>30 XP</b> y suma tiempo de estudio.</p></div></div>
+</div></section><section class="tabpanel" id="pomodoro"><div class="sec-head"><div><h2>Pomodoro</h2><p>Elige un perfil de tiempos o crea el tuyo con nombre. Cada sesión de estudio completada da <b>30 XP</b>.</p></div></div>
 <div class="card pomo">
 <div class="ring-wrap">
 <svg width="250" height="250" viewBox="0 0 250 250" aria-hidden="true">
-<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs>
+<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
 <circle class="ring-bg" cx="125" cy="125" r="112"></circle><circle class="ring-fg" id="ringFg" cx="125" cy="125" r="112"></circle></svg>
 <div class="ring-center"><div class="mode" id="pomoMode">Enfoque</div><div class="time" id="pomoTime">25:00</div><div class="mode" id="pomoState">listo</div></div></div>
 <div>
-<div class="presets" role="group" aria-label="Duración">
-<button type="button" data-preset="25,5" class="on">🍅 25 / 5</button><button type="button" data-preset="15,3">⚡ Sprint 15 / 3</button>
-<button type="button" data-preset="50,10">💪 50 / 10</button><button type="button" id="breakBtn">☕ Solo descanso</button></div>
+<label>Perfiles de tiempos</label>
+<div class="presets" id="profileChips" role="group" aria-label="Perfiles de tiempos"></div>
+<p class="empty" id="pomoCycle" style="margin:-4px 0 6px"></p>
 <div class="pomo-controls">
 <button class="btn pink" id="pomoToggle" type="button">▶️ Empezar enfoque</button>
 <button class="btn ghost" id="pomoReset" type="button">↺ Reiniciar</button>
+<button class="btn ghost" id="breakBtn" type="button">☕ Solo descanso</button>
 <button class="btn ghost" id="soundToggle" type="button" aria-pressed="true">🔔 Sonido: sí</button></div>
-<form class="custom" id="customForm">
-<div><label for="customFocus">Enfoque (min)</label><input type="number" id="customFocus" min="1" max="120" value="25"></div>
-<div><label for="customBreak">Descanso (min)</label><input type="number" id="customBreak" min="1" max="60" value="5"></div>
-<button class="btn sun" type="submit">Usar estos tiempos</button></form>
+<form class="profile-form" id="profileForm">
+<div class="wide"><label for="profName">Nombre del perfil</label><input id="profName" maxlength="40" placeholder="Ej.: Repaso rápido"></div>
+<div><label for="profFocus">Estudio (min)</label><input type="number" id="profFocus" min="1" max="180" value="25" required></div>
+<div><label for="profBreak">Descanso corto (min)</label><input type="number" id="profBreak" min="1" max="60" value="5" required></div>
+<div><label for="profLong">Descanso largo (min)</label><input type="number" id="profLong" min="1" max="90" value="15" required></div>
+<div><label for="profEvery">Sesiones antes del descanso largo</label><input type="number" id="profEvery" min="1" max="12" value="4" required></div>
+<div class="wide" style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn sun" type="submit" id="profSave">💾 Guardar perfil</button>
+<button class="btn ghost" type="button" id="profCancel" style="display:none">Cancelar edición</button>
+<button class="btn danger" type="button" id="profDelete" style="display:none">🗑 Borrar perfil</button>
+</div></form>
 <p style="margin-top:16px;font-weight:900">Sesiones completadas: <span id="pomoCount">0</span> · Tiempo total de enfoque: <span id="studyTotal">0 min</span></p>
 <div class="tomatoes" id="tomatoes" aria-hidden="true"></div>
 <p class="empty">Consejo: deja el móvil lejos, ten agua cerca y elige UNA sola tarea para la sesión.</p>
-</div></div></section>
-
-<section id="flashcards">
-<div class="sec-head"><div><h2>🃏 Flashcards</h2><p>Toca la tarjeta para voltearla. Cada repaso suma <b>2 XP</b>. Los mazos de «Adjunta tu tema» aparecen aquí automáticamente.</p></div></div>
+</div></div></section><section class="tabpanel" id="flashcards"><div class="sec-head"><div><h2>Tarjetas</h2><p>Toca la tarjeta para voltearla. Cada repaso suma <b>2 XP</b>. Los mazos de «Adjunta tu tema» aparecen aquí automáticamente.</p></div></div>
 <div class="deck-tabs" id="deckTabs"></div>
 <div class="grid2"><div>
 <div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Tarjeta de estudio. Pulsa para voltearla">
@@ -358,29 +429,17 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 <div><label for="newDeck">Nombre del mazo</label><input id="newDeck" required maxlength="50" placeholder="Ej.: Historia · Tema 4"></div>
 <button class="btn pink" type="submit">Crear mazo</button></form>
 <button class="btn ghost" id="deleteDeck" type="button" style="margin-top:12px">🗑 Borrar mazo actual</button></div>
-</div></div></section>
-
-<section id="notas">
-<div class="sec-head"><div><h2>📝 Notas rápidas y horario</h2><p>Apunta lo importante y organiza tu semana. Se guarda automáticamente en este navegador.</p></div></div>
+</div></div></section><section class="tabpanel" id="notas"><div class="sec-head"><div><h2>Notas rápidas</h2><p>Apunta lo importante. Se guarda automáticamente en este navegador.</p></div></div>
 <div class="card" style="margin-bottom:18px">
 <label for="notes">Mis notas</label>
 <textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
 <p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
-<div class="schedule" id="schedule"></div>
-</section>
-
-<section id="tienda">
-<div class="sec-head"><div><h2>🛍️ Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios para tu mascota. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
-<div class="shop" id="shopGrid"></div>
-</section>
-
-<section id="trofeos">
-<div class="sec-head"><div><h2>🏆 Vitrina de trofeos</h2><p id="trophySummary"></p></div></div>
+</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Organiza tu semana de lunes a viernes. Se guarda automáticamente.</p></div></div><div class="schedule" id="schedule"></div>
+</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>Vitrina de trofeos</h2><p><span id="trophySummary"></span></p></div></div>
 <div class="trophies" id="trophyGrid"></div>
-</section>
-
-<section id="padres">
-<div class="sec-head"><div><h2>👨‍👩‍👦 Para enseñar a tus padres</h2><p>Tu progreso, bonito y claro, para enseñarlo en casa. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div></div>
+</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios para tu búho. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+<div class="shop" id="shopGrid"></div>
+</section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2>Para enseñar a tus padres</h2><p>Tu progreso, bonito y claro, para enseñarlo en casa. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div></div>
 <div class="parents-hero"><h3 id="parentsTitle">Mi progreso de estudio</h3><p id="parentsSub"></p></div>
 <div class="parent-stats" id="parentStats"></div>
 <div class="grid2">
@@ -390,14 +449,12 @@ details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-
 </div>
 <div class="card" style="margin-top:18px"><h3 style="font-size:1.25rem;margin-bottom:10px">🏅 Trofeos conseguidos</h3>
 <div class="recent" id="parentTrophies"></div><p class="empty" id="parentTrophiesEmpty"></p></div>
-</section>
-
+</section></main>
 <div class="footer">
 <p>Tu progreso, tareas, calendario, tarjetas y trofeos se guardan en este navegador. 💾</p>
 <button class="btn ghost" id="resetBtn" type="button" style="margin-top:14px">↺ Reiniciar todo mi progreso</button>
 </div>
 </div>
-
 <div id="confetti" aria-hidden="true"></div><div id="toasts" aria-live="polite"></div>
 
 <div class="modal-back" id="chestBack" role="dialog" aria-modal="true" aria-labelledby="chestTitle">
@@ -455,7 +512,7 @@ function seed(){return{
    {id:uid(),q:"¿Cómo se llaman las células sin núcleo?",a:"Procariotas (como las bacterias)",known:false}]}],
  notes:"",schedule:{Lunes:"",Martes:"",Miércoles:"",Jueves:"",Viernes:""},
  trophies:{},owned:{},equipped:{theme:"defecto",bg:"defecto",acc:""},
- log:{},daily:{date:todayStr(),tasks:0,pomodoros:0,flashcards:0,claimed:{}}};}
+ log:{},pomoProfiles:[],pomoProfile:"clasico",daily:{date:todayStr(),tasks:0,pomodoros:0,flashcards:0,claimed:{}}};}
 
 function load(){
  var s=null;try{var raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw);}catch(e){}
@@ -474,14 +531,17 @@ function logDay(){var t=todayStr();if(!state.log[t])state.log[t]={min:0,tasks:0,
  logDay();save();})();
 
 function levelOf(xp){return Math.floor(xp/100)+1;}
-function titleOf(l){return l>=15?"🌌 Leyenda cósmica":l>=10?"👑 Leyenda":l>=8?"🧠 Genio":l>=6?"⚙️ Máquina":l>=5?"🔥 Crack":l>=4?"💡 Cerebrito":l>=3?"📚 Estudiante":l>=2?"🌱 Aprendiz":"🐣 Novato";}
+function titleOf(l){return l>=15?"Leyenda cósmica":l>=10?"Leyenda":l>=8?"Genio":l>=6?"Máquina":l>=5?"Crack":l>=4?"Cerebrito":l>=3?"Estudiante":l>=2?"Aprendiz":"Novato";}
+function nextTitleOf(l){return titleOf(l+1);}
 function mascotOf(l){
- if(l>=10)return{emo:"🦉",name:"Búho Leyenda",next:"¡Evolución máxima! Eres una leyenda del estudio. 👑"};
- if(l>=7)return{emo:"🧙",name:"Búho Mago",next:"Evoluciona a Búho Leyenda en el nivel 10"};
- if(l>=5)return{emo:"🦉",name:"Búho Sabio",next:"Evoluciona a Búho Mago en el nivel 7"};
- if(l>=3)return{emo:"🦉",name:"Búho Estudiante",next:"Evoluciona a Búho Sabio en el nivel 5"};
- if(l>=2)return{emo:"🐥",name:"Pollito Curioso",next:"Evoluciona a Búho Estudiante en el nivel 3"};
- return{emo:"🐣",name:"Huevito Novato",next:"Evoluciona a Pollito Curioso en el nivel 2"};}
+ if(l>=10)return{name:"Búho Leyenda",next:"¡Evolución máxima! Eres una leyenda del estudio. 👑"};
+ if(l>=7)return{name:"Búho Mago",next:"Evoluciona a Búho Leyenda en el nivel 10"};
+ if(l>=5)return{name:"Búho Sabio",next:"Evoluciona a Búho Mago en el nivel 7"};
+ if(l>=3)return{name:"Búho Estudiante",next:"Evoluciona a Búho Sabio en el nivel 5"};
+ if(l>=2)return{name:"Búho Aprendiz",next:"Evoluciona a Búho Estudiante en el nivel 3"};
+ return{name:"Búho Novato",next:"Evoluciona a Búho Aprendiz en el nivel 2"};}
+var TARGET_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
 var MISSIONS=[
  {id:"m-tasks",icon:"✅",name:"Completa 2 tareas",goal:2,key:"tasks",reward:20},
  {id:"m-pomo",icon:"🍅",name:"Haz 1 sesión Pomodoro",goal:1,key:"pomodoros",reward:15},
@@ -553,7 +613,7 @@ var TROPHIES=[
 
 function toast(msg){var el=document.createElement("div");el.className="toast";el.textContent=msg;$("toasts").appendChild(el);
  setTimeout(function(){el.style.opacity="0";el.style.transition="opacity .4s";setTimeout(function(){el.remove();},420);},3400);}
-function confetti(n){var colors=["#6c3df4","#2563eb","#06b6d4","#ec4899","#ffb800","#10b981","#ff6b5e"],box=$("confetti");
+function confetti(n){var colors=["#8b5cf6","#22d3ee","#facc15","#34d399","#f472b6","#fb923c"],box=$("confetti");
  for(var i=0;i<(n||45);i++){var b=document.createElement("div");b.className="confetti-bit";
   b.style.left=(Math.random()*100)+"vw";b.style.background=colors[i%colors.length];
   b.style.animationDuration=(1.6+Math.random()*1.6)+"s";b.style.animationDelay=(Math.random()*0.35)+"s";
@@ -591,32 +651,71 @@ $("chestOpen").addEventListener("click",function(){
   checkTrophies();renderAll();return;}
  $("chestBack").classList.remove("open");});
 
+/* ---------- Navegación por pestañas ---------- */
+function goTo(tab){
+ Array.prototype.forEach.call(document.querySelectorAll(".tabpanel"),function(sec){
+  sec.classList.toggle("on",sec.id===tab);});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
+  var on=b.getAttribute("data-tab")===tab;b.classList.toggle("on",on);
+  if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ try{history.replaceState(null,"","#"+tab);}catch(e){}
+ window.scrollTo({top:0,behavior:"smooth"});}
+function bindGoto(root){
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-goto]"),function(b){
+  if(b.dataset.gotoBound)return;b.dataset.gotoBound="1";
+  b.addEventListener("click",function(){goTo(b.getAttribute("data-goto"));});});}
+Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
+ b.addEventListener("click",function(){goTo(b.getAttribute("data-tab"));});});
+bindGoto(document);
+(function(){var h=(location.hash||"").slice(1);
+ if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("tabpanel"))goTo(h);})();
+
 /* ---------- Panel y misiones ---------- */
 function renderPanel(){
  var lvl=levelOf(state.xp),into=state.xp%100,m=mascotOf(lvl);
  $("levelNum").textContent=lvl;$("levelTitle").textContent=titleOf(lvl);
- $("xpFill").style.width=into+"%";$("xpBarWrap").setAttribute("aria-valuenow",into);
- $("xpText").textContent=state.xp+" XP en total · te faltan "+(100-into)+" XP para el nivel "+(lvl+1);
- $("mascot").textContent=m.emo;$("mascotAcc").textContent=state.equipped.acc||"";
- $("mascotEvo").textContent=m.name+" · "+m.next;
+ $("xpBig").textContent=state.xp.toLocaleString("es-ES");
+ $("xpNext").textContent="Te faltan "+(100-into)+" XP para ser "+nextTitleOf(lvl);
+ $("xpFill").style.width=Math.max(3,into)+"%";$("xpBarWrap").setAttribute("aria-valuenow",into);
+ var xpToday=(state.log[todayStr()]||{}).xp||0;
+ $("xpText").innerHTML="Hoy llevas <b>+"+xpToday+" XP</b>. ¡A por más!";
+ $("mascotAcc").textContent=state.equipped.acc||"";
+ $("mascotEvo").textContent=m.name;
+ $("mascotEvo").title=m.next;
  $("statStreak").textContent=state.streak;$("statCoins").textContent=state.coins;
  $("statTasks").textContent=state.tasksCompleted;
- $("statTrophies").textContent=Object.keys(state.trophies).length+" / "+TROPHIES.length;
+ $("statTrophies").textContent=Object.keys(state.trophies).length;
  $("shopCoins").textContent=state.coins+" 🪙";
  document.body.dataset.theme=state.equipped.theme||"defecto";
  document.body.dataset.bg=state.equipped.bg||"defecto";
  var recent=TROPHIES.filter(function(t){return state.trophies[t.id];})
   .sort(function(a,b){return state.trophies[b.id]-state.trophies[a.id];}).slice(0,4);
  $("recentTrophies").innerHTML=recent.map(function(t){return '<span class="chip"><i>'+t.icon+"</i>"+esc(t.name)+"</span>";}).join("");
- $("recentEmpty").style.display=recent.length?"none":"block";}
+ $("recentEmpty").style.display=recent.length?"none":"block";
+ /* hoy y próximos, como en Muse */
+ var d=new Date();
+ $("todayTitle").textContent="Hoy, "+d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+ var items=state.tasks.filter(function(t){return !t.done&&t.date<=addDaysStr(6);})
+  .sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;}).slice(0,4);
+ $("todayList").innerHTML=items.length?items.map(function(t){
+   var sc=subj(t.subject),late=t.date<todayStr();
+   var when=late?"atrasada":t.date===todayStr()?"hoy":fmtDate(t.date);
+   var label=(t.type==="examen"?"Examen: ":t.type==="entrega"?"Entrega: ":"")+t.title;
+   return '<button type="button" class="today-row" data-goto="'+(t.type==="tarea"?"tareas":"calendario")+'">'+
+    '<span class="dot" style="background:'+sc.color+'"></span><span class="t">'+esc(label)+'</span>'+
+    '<span class="subj-chip" style="background:'+sc.color+'26;color:'+sc.color+'"><i style="background:'+sc.color+'"></i>'+esc(t.subject)+'</span>'+
+    '<span class="when'+(late?" late":"")+'">'+esc(when)+'</span></button>';}).join("")
+  :'<p class="empty">Nada urgente para hoy. Perfecto para repasar tarjetas o hacer un Pomodoro tranquilo.</p>';
+ bindGoto($("todayList"));}
 function renderMissions(){
  if(state.daily.summaries===undefined)state.daily.summaries=0;
  $("missions").innerHTML=MISSIONS.map(function(m){
   var prog=Math.min(state.daily[m.key]||0,m.goal),done=prog>=m.goal,claimed=!!state.daily.claimed[m.id];
   var btn=claimed?'<button class="btn ghost" disabled>✔ Reclamada</button>'
    :'<button class="btn sun" data-claim="'+m.id+'" '+(done?"":"disabled")+">Reclamar +"+m.reward+" XP</button>";
-  return '<div class="mission"><div style="font-size:1.6rem">'+m.icon+'</div><div class="grow"><b>'+m.name+
-   '</b><div class="mbar"><div class="mfill" style="width:'+(prog/m.goal*100)+'%"></div></div><small>'+prog+" / "+m.goal+"</small></div>"+btn+"</div>";}).join("");
+  return '<div class="mission'+(done?" done":"")+'"><div class="m-ic">'+(done?CHECK_SVG:TARGET_SVG)+'</div><div class="grow"><b>'+m.name+
+   '</b><div class="mbar"><div class="mfill" style="width:'+(prog/m.goal*100)+'%"></div></div></div><span class="m-num">'+prog+"/"+m.goal+"</span>"+btn+"</div>";}).join("");
+ $("missionsCount").textContent=MISSIONS.filter(function(m){return (state.daily[m.key]||0)>=m.goal;}).length+"/"+MISSIONS.length;
  Array.prototype.forEach.call(document.querySelectorAll("[data-claim]"),function(b){
   b.addEventListener("click",function(){
    var m=MISSIONS.filter(function(x){return x.id===b.getAttribute("data-claim");})[0];
@@ -751,8 +850,8 @@ function renderDayDetail(){
  bindTaskButtons($("dayDetail"));
  $("addThatDay").addEventListener("click",function(){
   $("taskDate").value=selDate;
-  document.getElementById("tareas").scrollIntoView({behavior:"smooth"});
-  setTimeout(function(){$("taskTitle").focus();},450);});}
+  goTo("tareas");
+  setTimeout(function(){$("taskTitle").focus();},350);});}
 $("calPrev").addEventListener("click",function(){
  if(calView==="mes")calCursor.setMonth(calCursor.getMonth()-1);else calCursor.setDate(calCursor.getDate()-7);
  renderCalendar();});
@@ -765,19 +864,88 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-calview]"),functio
   Array.prototype.forEach.call(document.querySelectorAll("[data-calview]"),function(x){x.classList.toggle("on",x===b);});
   renderCalendar();});});
 
-/* ---------- Pomodoro ---------- */
-var pomo={focusMin:25,breakMin:5,mode:"focus",total:25*60,left:25*60,timer:null,running:false,sound:true};
+/* ---------- Pomodoro con perfiles personalizables ---------- */
+var BUILTIN_PROFILES=[
+ {id:"clasico",name:"🍅 Clásico",focus:25,break:5,long:15,every:4},
+ {id:"repaso",name:"⚡ Repaso rápido",focus:15,break:3,long:10,every:4},
+ {id:"examen",name:"💪 Examen",focus:50,break:10,long:20,every:2}];
+function allProfiles(){return BUILTIN_PROFILES.concat(state.pomoProfiles||[]);}
+function activeProfile(){
+ var list=allProfiles();
+ for(var i=0;i<list.length;i++)if(list[i].id===state.pomoProfile)return list[i];
+ return BUILTIN_PROFILES[0];}
+var pomo={mode:"focus",total:25*60,left:25*60,timer:null,running:false,sound:true,cycle:0};
 var RING_C=2*Math.PI*112;$("ringFg").style.strokeDasharray=RING_C;
+function pomoMinutes(mode){var pr=activeProfile();
+ return mode==="focus"?pr.focus:mode==="long"?pr.long:pr.break;}
 function pomoRender(){
- var m=Math.floor(pomo.left/60),s=pomo.left%60;
- $("pomoTime").textContent=pad(m)+":"+pad(s);
- $("pomoMode").textContent=pomo.mode==="focus"?"🎯 Enfoque":"☕ Descanso";
+ var pr=activeProfile(),m=Math.floor(pomo.left/60),sec=pomo.left%60;
+ $("pomoTime").textContent=pad(m)+":"+pad(sec);
+ $("pomoMode").textContent=pomo.mode==="focus"?"🎯 Estudio":pomo.mode==="long"?"🌴 Descanso largo":"☕ Descanso corto";
  $("pomoState").textContent=pomo.running?"en marcha… ¡a concentrarse!":"en pausa";
- $("pomoToggle").textContent=pomo.running?"⏸ Pausar":(pomo.mode==="focus"?"▶️ Empezar enfoque":"▶️ Empezar descanso");
+ $("pomoToggle").textContent=pomo.running?"⏸ Pausar":(pomo.mode==="focus"?"▶️ Empezar estudio":"▶️ Empezar descanso");
  $("ringFg").style.strokeDashoffset=RING_C*(1-(pomo.total?pomo.left/pomo.total:0));
  $("pomoCount").textContent=state.pomodoros;
  $("studyTotal").textContent=state.studyMin>=60?Math.floor(state.studyMin/60)+" h "+(state.studyMin%60)+" min":state.studyMin+" min";
- var t="";for(var i=0;i<Math.min(state.pomodoros,14);i++)t+="🍅";$("tomatoes").textContent=t;}
+ var t="";for(var i=0;i<Math.min(state.pomodoros,14);i++)t+="🍅";$("tomatoes").textContent=t;
+ var inCycle=pomo.cycle%pr.every;
+ $("pomoCycle").textContent="Perfil «"+pr.name.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+\s*/,"")+"»: "+pr.focus+" min estudio · "+pr.break+
+  " descanso · "+pr.long+" descanso largo cada "+pr.every+" sesiones. Llevas "+inCycle+" de "+pr.every+" en este ciclo.";}
+function renderProfiles(){
+ $("profileChips").innerHTML=allProfiles().map(function(pr){
+  var custom=BUILTIN_PROFILES.every(function(b){return b.id!==pr.id;});
+  return '<span class="profile-chip'+(custom?"":" solo")+'">'+
+   '<button type="button" data-profile="'+pr.id+'" class="'+(pr.id===state.pomoProfile?"on":"")+'" title="'+
+   pr.focus+" estudio / "+pr.break+" descanso / "+pr.long+" largo cada "+pr.every+'">'+esc(pr.name)+" · "+pr.focus+"/"+pr.break+"</button>"+
+   (custom?'<button type="button" class="edit" data-edit-profile="'+pr.id+'" aria-label="Editar perfil '+esc(pr.name)+'">✏️</button>':"")+
+   "</span>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-profile]"),function(b){
+  b.addEventListener("click",function(){applyProfile(b.getAttribute("data-profile"));});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-edit-profile]"),function(b){
+  b.addEventListener("click",function(){editProfile(b.getAttribute("data-edit-profile"));});});}
+function applyProfile(id){
+ state.pomoProfile=id;save();pomo.cycle=0;renderProfiles();pomoSet("focus",pomoMinutes("focus"));
+ var pr=activeProfile();
+ toast("🍅 Perfil «"+pr.name.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+\s*/,"")+"»: "+pr.focus+" min de estudio");fillProfileForm(pr);}
+function fillProfileForm(pr){
+ $("profName").value=pr.name.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+\s*/,"");$("profFocus").value=pr.focus;
+ $("profBreak").value=pr.break;$("profLong").value=pr.long;$("profEvery").value=pr.every;}
+var editingProfile=null,deleteArmed=false;
+function editProfile(id){
+ var pr=(state.pomoProfiles||[]).filter(function(x){return x.id===id;})[0];if(!pr)return;
+ editingProfile=id;deleteArmed=false;fillProfileForm(pr);
+ $("profSave").textContent="💾 Guardar cambios";
+ $("profCancel").style.display="";$("profDelete").style.display="";
+ $("profDelete").textContent="🗑 Borrar perfil";$("profName").focus();}
+function endEdit(){
+ editingProfile=null;deleteArmed=false;
+ $("profSave").textContent="💾 Guardar perfil";
+ $("profCancel").style.display="none";$("profDelete").style.display="none";
+ fillProfileForm(activeProfile());}
+$("profCancel").addEventListener("click",endEdit);
+$("profDelete").addEventListener("click",function(){
+ if(!editingProfile)return;
+ if(!deleteArmed){deleteArmed=true;this.textContent="⚠ Pulsa otra vez para borrarlo";return;}
+ state.pomoProfiles=(state.pomoProfiles||[]).filter(function(x){return x.id!==editingProfile;});
+ if(state.pomoProfile===editingProfile)state.pomoProfile="clasico";
+ save();endEdit();renderProfiles();pomo.cycle=0;pomoSet("focus",pomoMinutes("focus"));
+ toast("🗑 Perfil borrado");});
+$("profileForm").addEventListener("submit",function(e){e.preventDefault();
+ function num(id,min,max,def){var v=parseInt($(id).value,10);if(isNaN(v))v=def;return Math.min(max,Math.max(min,v));}
+ var name=$("profName").value.trim()||"Mi perfil";
+ var data={name:name,focus:num("profFocus",1,180,25),break:num("profBreak",1,60,5),
+  long:num("profLong",1,90,15),every:num("profEvery",1,12,4)};
+ if(editingProfile){
+  state.pomoProfiles=(state.pomoProfiles||[]).map(function(x){
+   return x.id===editingProfile?{id:x.id,name:data.name,focus:data.focus,break:data.break,long:data.long,every:data.every}:x;});
+  save();var id=editingProfile;endEdit();applyProfile(id);
+  toast("💾 Perfil «"+name+"» actualizado");
+ }else{
+  var pr={id:"p-"+uid(),name:data.name,focus:data.focus,break:data.break,long:data.long,every:data.every};
+  if(!state.pomoProfiles)state.pomoProfiles=[];
+  state.pomoProfiles.push(pr);save();applyProfile(pr.id);
+  toast("💾 Perfil «"+name+"» guardado: "+data.focus+"/"+data.break+", largo de "+data.long+" cada "+data.every);
+ }});
 function beep(){if(!pomo.sound)return;
  try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
   [523.25,659.25,783.99].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();
@@ -788,35 +956,27 @@ function beep(){if(!pomo.sound)return;
 function pomoSet(mode,minutes){pomo.mode=mode;pomo.total=minutes*60;pomo.left=pomo.total;
  pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;pomoRender();}
 function pomoFinish(){beep();pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;
- if(pomo.mode==="focus"){state.pomodoros++;state.daily.pomodoros++;
-  state.studyMin+=pomo.focusMin;logDay().min+=pomo.focusMin;save();confetti(70);
-  $("mascotSpeech").textContent="¡Sesión completada! Descansa, te lo has ganado ☕";
-  pomoSet("break",pomo.breakMin);gainXP(30,"sesión Pomodoro 🍅");
-  toast("☕ ¡A descansar "+pomo.breakMin+" minutos!");}
- else{toast("🎯 Descanso terminado. ¿Otra sesión?");pomoSet("focus",pomo.focusMin);}
+ var pr=activeProfile();
+ if(pomo.mode==="focus"){state.pomodoros++;state.daily.pomodoros++;pomo.cycle++;
+  state.studyMin+=pr.focus;logDay().min+=pr.focus;save();confetti(70);
+  var isLong=pomo.cycle%pr.every===0;
+  $("mascotSpeech").textContent=isLong?"¡Ciclo completo! Te has ganado el descanso largo 🌴":"¡Sesión completada! Descansa, te lo has ganado ☕";
+  pomoSet(isLong?"long":"break",isLong?pr.long:pr.break);
+  gainXP(30,"sesión Pomodoro 🍅");
+  toast(isLong?"🌴 ¡Descanso largo de "+pr.long+" minutos!":"☕ ¡A descansar "+pr.break+" minutos!");}
+ else{toast("🎯 Descanso terminado. ¿Otra sesión?");pomoSet("focus",pr.focus);}
  pomoRender();}
 $("pomoToggle").addEventListener("click",function(){
  if(pomo.running){pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;pomoRender();return;}
  pomo.running=true;var endAt=Date.now()+pomo.left*1000;
  pomo.timer=setInterval(function(){pomo.left=Math.max(0,Math.round((endAt-Date.now())/1000));
   pomoRender();if(pomo.left<=0)pomoFinish();},250);pomoRender();});
-$("pomoReset").addEventListener("click",function(){pomoSet(pomo.mode,pomo.mode==="focus"?pomo.focusMin:pomo.breakMin);});
-$("breakBtn").addEventListener("click",function(){pomoSet("break",pomo.breakMin);});
-Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
- b.addEventListener("click",function(){var p=b.getAttribute("data-preset").split(",");
-  pomo.focusMin=+p[0];pomo.breakMin=+p[1];
-  $("customFocus").value=pomo.focusMin;$("customBreak").value=pomo.breakMin;
-  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(x){x.classList.toggle("on",x===b);});
-  pomoSet("focus",pomo.focusMin);});});
-$("customForm").addEventListener("submit",function(e){e.preventDefault();
- pomo.focusMin=Math.min(120,Math.max(1,parseInt($("customFocus").value,10)||25));
- pomo.breakMin=Math.min(60,Math.max(1,parseInt($("customBreak").value,10)||5));
- Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(x){x.classList.remove("on");});
- pomoSet("focus",pomo.focusMin);
- toast("⏱ Tiempos guardados: "+pomo.focusMin+" min de enfoque y "+pomo.breakMin+" de descanso");});
+$("pomoReset").addEventListener("click",function(){pomoSet(pomo.mode,pomoMinutes(pomo.mode));});
+$("breakBtn").addEventListener("click",function(){pomoSet("break",pomoMinutes("break"));});
 $("soundToggle").addEventListener("click",function(){pomo.sound=!pomo.sound;
  this.textContent=pomo.sound?"🔔 Sonido: sí":"🔕 Sonido: no";
  this.setAttribute("aria-pressed",pomo.sound?"true":"false");if(pomo.sound)beep();});
+renderProfiles();fillProfileForm(activeProfile());pomoSet("focus",pomoMinutes("focus"));
 
 /* ---------- Flashcards ---------- */
 var deckIdx=0,cardIdx=0;
@@ -1059,7 +1219,7 @@ function renderTopicResult(r){
     checkTrophies();renderAll();}
   });});
  $("gotoDeck").addEventListener("click",function(){
-  document.getElementById("flashcards").scrollIntoView({behavior:"smooth"});});
+  goTo("flashcards");});
  $("copySummary").addEventListener("click",function(){
   var txt="Resumen de "+r.title+"\n\n"+r.sections.map(function(s){
    return s.head+"\n"+s.points.map(function(p){return "- "+p;}).join("\n");}).join("\n\n")+
