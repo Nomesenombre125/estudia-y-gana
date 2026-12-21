@@ -1904,8 +1904,12 @@ function bindGoto(root){
 Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"),function(b){
  b.addEventListener("click",function(){goTo(b.getAttribute("data-tab"));});});
 bindGoto(document);
-(function(){var h=(location.hash||"").slice(1);
- if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains("tabpanel"))goTo(h);})();
+/* Al entrar siempre se abre Inicio, con «Mi cuarto» lo primero de la pestaña,
+   aunque la visita anterior quedara en otra sección. La barra superior no cambia:
+   sigue empezando por Inicio, sin «Mi cuarto» primero en la barra. */
+(function(){var inicio=document.getElementById("inicio");
+ if(inicio&&!inicio.classList.contains("on"))goTo("inicio");
+ else try{history.replaceState(null,"","#inicio");}catch(e){}})();
 
 /* ---------- Perfil (sin contraseña) ---------- */
 var PROFILE_COLORS=[
