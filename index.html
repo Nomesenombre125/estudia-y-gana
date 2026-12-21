@@ -119,8 +119,9 @@ textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus
 ::placeholder{color:var(--muted)}
 /* tareas */
 .task-form{display:grid;grid-template-columns:2fr 1.05fr .95fr 1fr .85fr 1fr 1fr auto;gap:12px;align-items:end}
-.reminder-note{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px dashed rgba(37,211,102,.65);background:rgba(37,211,102,.10);border-radius:18px;padding:13px 16px;margin-top:16px;font-weight:700;line-height:1.5}
-.reminder-note .grow{flex:1;min-width:220px}.reminder-note .btn{padding:9px 15px;font-size:.92rem}
+.notify-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px}
+.notify-row .btn{padding:5px 12px;font-size:.82rem;border-radius:999px;min-height:0}
+.notify-row #notifyState{font-size:.78rem;font-weight:700;color:var(--muted)}
 .badge.time{background:rgba(8,145,178,.15);color:var(--cyan);border-color:transparent}
 .badge.remind{background:rgba(37,211,102,.16);color:#128c4a;border-color:transparent}
 @media (prefers-color-scheme:dark){.badge.remind{color:#4ade80}}
@@ -462,7 +463,7 @@ body.parents-preview .preview-hide{display:none!important}
 <div><label for="taskDifficulty">Dificultad</label><select id="taskDifficulty"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
 <button class="btn" type="submit">➕ Añadir</button>
 </form>
-<div class="reminder-note"><span style="font-size:1.5rem" aria-hidden="true">🔔</span><p class="grow"><b>Aviso 1 hora antes:</b> si una tarea tiene hora, esta web te avisa 1 hora antes si está abierta (y con notificación del navegador si das permiso). <b>El aviso por WhatsApp te lo manda Quillo desde la versión de Muse</b>, porque esta web pública guarda tus tareas solo en tu navegador y no puede enviar WhatsApp.</p><button class="btn mint" type="button" id="notifyBtn">Activar avisos</button><span class="empty" id="notifyState"></span></div>
+<div class="notify-row"><span id="notifyState" aria-live="polite"></span><button class="btn ghost" type="button" id="notifyBtn" title="Aviso 1 hora antes de cada tarea con hora, si la web está abierta">🔔 Avisos</button></div>
 <div class="filters" role="group" aria-label="Filtrar y agrupar tareas">
 <button type="button" data-filter="todas" class="on">Todas</button><button type="button" data-filter="hoy">Hoy</button>
 <button type="button" data-filter="semana">Esta semana</button><button type="button" data-filter="examenes">📝 Exámenes</button>
@@ -985,12 +986,10 @@ setInterval(checkReminders,20000);
 function updateNotifyUI(){
  var btn=$("notifyBtn"),st=$("notifyState");if(!btn)return;
  if(!("Notification" in window)){btn.disabled=true;
-  st.textContent="Este navegador no permite notificaciones; te avisaré dentro de la web.";return;}
- if(Notification.permission==="granted"){btn.disabled=true;btn.textContent="✔ Avisos activados";
-  st.textContent="Te llegará notificación 1 hora antes si la web está abierta.";}
- else if(Notification.permission==="denied"){btn.disabled=true;
-  st.textContent="Notificaciones bloqueadas en el navegador; te avisaré dentro de la web si está abierta.";}
- else{btn.disabled=false;btn.textContent="Activar avisos";st.textContent="";}}
+  btn.textContent="🔔 Avisos no disponibles";st.textContent="";return;}
+ if(Notification.permission==="granted"){btn.disabled=true;btn.textContent="✔ Avisos activados";st.textContent="";}
+ else if(Notification.permission==="denied"){btn.disabled=true;btn.textContent="🔔 Avisos bloqueados";st.textContent="";}
+ else{btn.disabled=false;btn.textContent="🔔 Avisos";st.textContent="";}}
 $("notifyBtn").addEventListener("click",function(){
  if(!("Notification" in window))return;
  try{Notification.requestPermission().then(function(perm){updateNotifyUI();
