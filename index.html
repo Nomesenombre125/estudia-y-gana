@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<title>Estudia y Gana — Tu aventura de estudio</title>
+<meta name="description" content="Organiza tus tareas, usa el calendario, gana XP, desbloquea trofeos y crea resúmenes y preguntas desde tus temas.">
+<style>
+:root{
+  --bg:#e9edff;--bg2:#fdf2ff;--card:#fff;--card2:#f4f6ff;--ink:#20204a;--muted:#5d608c;--line:#dfe3ff;
+  --violet:#6c3df4;--blue:#2563eb;--cyan:#06b6d4;--pink:#ec4899;--coral:#ff6b5e;--sun:#ffb800;--mint:#10b981;
+  --hero:linear-gradient(125deg,#5b2ee5,#2563eb 55%,#06b6d4);--shadow:0 14px 34px rgba(60,50,160,.14);--radius:22px;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#11122b;--bg2:#1b1038;--card:#1e1f45;--card2:#26275a;--ink:#f4f4ff;--muted:#b9bce6;--line:#383a75;--shadow:0 14px 34px rgba(0,0,0,.35)}}
+body[data-theme="neon"]{--violet:#00c853;--blue:#00b0ff;--cyan:#00e5ff;--pink:#76ff03;--hero:linear-gradient(125deg,#003d1a,#00695c 55%,#00b0ff)}
+body[data-theme="atardecer"]{--violet:#e65100;--blue:#d81b60;--cyan:#ff8f00;--pink:#ff4081;--hero:linear-gradient(125deg,#7b1fa2,#d81b60 55%,#ff8f00)}
+body[data-theme="bosque"]{--violet:#2e7d32;--blue:#00897b;--cyan:#26a69a;--pink:#66bb6a;--hero:linear-gradient(125deg,#1b5e20,#2e7d32 55%,#00897b)}
+body[data-theme="galaxia"]{--violet:#7c4dff;--blue:#3d5afe;--cyan:#00e5ff;--pink:#ff4081;--hero:linear-gradient(125deg,#12002e,#4a148c 55%,#006064)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded",Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(560px 380px at 8% -60px,rgba(236,72,153,.25),transparent 65%),radial-gradient(640px 420px at 96% 120px,rgba(6,182,212,.28),transparent 65%),linear-gradient(160deg,var(--bg),var(--bg2));
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body[data-bg="estrellas"]{background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,184,0,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 90px,rgba(108,61,244,.6) 50%,transparent 51%),radial-gradient(3px 3px at 70px 160px,rgba(6,182,212,.6) 50%,transparent 51%),linear-gradient(160deg,var(--bg),var(--bg2));background-size:190px 210px,190px 210px,190px 210px,cover}
+body[data-bg="olas"]{background-image:repeating-radial-gradient(circle at 0 50%,transparent 0 34px,rgba(6,182,212,.14) 34px 36px),linear-gradient(160deg,var(--bg),var(--bg2))}
+body[data-bg="puntos"]{background-image:radial-gradient(rgba(108,61,244,.18) 2.5px,transparent 3px),linear-gradient(160deg,var(--bg),var(--bg2));background-size:26px 26px,cover}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:42px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:900}p{margin:0}
+.nav{position:sticky;top:10px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:26px;padding:8px;box-shadow:var(--shadow);margin-bottom:18px}
+.nav a{text-decoration:none;color:var(--ink);font-weight:900;font-size:.9rem;padding:9px 12px;border-radius:999px;display:inline-flex;align-items:center;min-height:40px}
+.nav a:hover{background:var(--card2)}
+.hero{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}
+.hero-main{border-radius:28px;padding:26px;color:#fff;position:relative;overflow:hidden;background:var(--hero);box-shadow:var(--shadow)}
+.hero-main::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-150px;background:rgba(255,255,255,.14)}
+.hero h1{font-size:clamp(2rem,5.4vw,3.3rem);max-width:14ch;position:relative;z-index:1}
+.hero .sub{margin-top:10px;font-weight:700;color:#eef0ff;max-width:48ch;position:relative;z-index:1}
+.level-row{display:flex;gap:16px;align-items:center;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.level-badge{width:92px;height:92px;border-radius:28px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;text-align:center;transform:rotate(-3deg)}
+.level-badge b{font-size:2.2rem;line-height:1;display:block}.level-badge span{font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.level-info{flex:1;min-width:220px}.level-info .title{font-size:1.55rem;font-weight:900}
+.xpbar{height:18px;background:rgba(10,10,60,.35);border-radius:999px;overflow:hidden;margin:8px 0 6px;border:1px solid rgba(255,255,255,.35)}
+.xpfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sun),#ffd93d,#7cfc9b);transition:width .8s cubic-bezier(.2,.9,.3,1.2)}
+.xptext{font-weight:900;font-size:.92rem;color:#eef0ff}
+.mascot-card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mascot-stage{position:relative;width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cyan) 35%,var(--card)),var(--card2));border:3px dashed var(--line)}
+.mascot{font-size:6.2rem;line-height:1;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(60,50,160,.3))}
+.mascot-acc{position:absolute;top:6px;right:14px;font-size:2.6rem;transform:rotate(12deg)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.speech{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800}
+.evo{color:var(--muted);font-weight:900;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}
+.stat .ic{width:48px;height:48px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:1.45rem}
+.stat b{font-size:1.45rem;display:block;line-height:1}.stat span{color:var(--muted);font-weight:800;font-size:.86rem}
+.ic-fire{background:#ffe4d6}.ic-coin{background:#fff1c2}.ic-star{background:#e3e7ff}.ic-trophy{background:#ffe0f1}
+section{margin-top:36px;scroll-margin-top:96px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem)}.sec-head p{color:var(--muted);font-weight:700;margin-top:4px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:900;color:#fff;background:linear-gradient(120deg,var(--violet),var(--blue));box-shadow:0 8px 18px rgba(80,60,220,.3);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.sun{background:linear-gradient(120deg,#ff9500,var(--sun));color:#4a2c00}.btn.mint{background:linear-gradient(120deg,#059669,var(--mint))}
+.btn.pink{background:linear-gradient(120deg,#db2777,var(--pink))}.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:linear-gradient(120deg,#dc2626,#f43f5e)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+label{font-weight:900;font-size:.88rem;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--card2);border-radius:14px;padding:11px 13px;font-weight:700;min-height:46px}
+textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{border-color:var(--violet);outline:none}
+.mission{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}.mission:last-child{border-bottom:0}
+.mission .grow{flex:1;min-width:0}.mbar{height:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.mfill{height:100%;background:linear-gradient(90deg,var(--pink),var(--sun));transition:width .5s}.mission small{color:var(--muted);font-weight:900}
+.recent{display:flex;gap:10px;flex-wrap:wrap}.recent .chip{display:flex;gap:8px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 9px;font-weight:900}
+.recent .chip i{font-style:normal;font-size:1.25rem}.empty{color:var(--muted);font-weight:700}
+.task-form{display:grid;grid-template-columns:2fr 1.15fr .95fr 1fr 1fr 1.05fr auto;gap:12px;align-items:end}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.filters button,.seg button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
+.filters button.on,.seg button.on{background:linear-gradient(120deg,var(--violet),var(--blue));color:#fff;border-color:transparent}
+.group-title{margin:20px 0 4px;font-size:1.15rem;display:flex;gap:8px;align-items:center}
+.task{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:11px;box-shadow:0 6px 16px rgba(60,50,160,.08);border-left:8px solid var(--sc,#999)}
+.check{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:3px solid var(--violet);background:transparent;font-size:1.25rem;color:#fff;display:grid;place-items:center}
+.task.done .check{background:linear-gradient(135deg,var(--mint),#34d399);border-color:transparent}
+.task .grow{flex:1;min-width:0}.task .t{font-weight:900;font-size:1.05rem;overflow-wrap:anywhere}
+.task.done .t{text-decoration:line-through;color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badge{font-size:.76rem;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.badge.pts{background:#fff1c2;color:#7a5200}.badge.p-alta{background:#ffe0e0;color:#b91c1c}.badge.p-media{background:#ffedd5;color:#c2410c}
+.badge.p-baja{background:#dcfce7;color:#15803d}.badge.overdue{background:#dc2626;color:#fff}.badge.exam{background:#ede9fe;color:#5b21b6}.badge.deliv{background:#cffafe;color:#155e75}
+.del{border:0;background:transparent;font-size:1.1rem;width:42px;height:42px;border-radius:12px;color:var(--muted)}.del:hover{background:#ffe0e0;color:#dc2626}
+/* calendario */
+.cal-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.cal-head h3{font-size:1.4rem;text-transform:capitalize}.seg{display:flex;gap:8px;flex-wrap:wrap}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-dow{text-align:center;font-weight:900;color:var(--muted);font-size:.82rem;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+.cal-day{min-height:96px;border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch;overflow:hidden}
+.cal-day:hover{border-color:var(--violet)}.cal-day.other{opacity:.38}.cal-day.today{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 16%,var(--card));box-shadow:0 0 0 2px var(--sun) inset}
+.cal-day.sel{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet) inset}
+.cal-num{font-weight:900;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+.cal-num .hoy{font-size:.62rem;background:var(--sun);color:#4a2c00;border-radius:999px;padding:2px 7px;letter-spacing:.06em}
+.cal-chip{font-size:.7rem;font-weight:900;color:#fff;border-radius:8px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-chip.done{opacity:.45;text-decoration:line-through}.cal-more{font-size:.7rem;font-weight:900;color:var(--muted)}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.week-day{border:2px solid var(--line);background:var(--card2);border-radius:16px;padding:12px;min-height:150px;text-align:left;width:100%}
+.week-day.today{border-color:var(--sun)}.week-day.sel{border-color:var(--violet)}
+.week-day h4{margin:0 0 8px;font-size:.95rem;text-transform:capitalize}
+.day-detail{margin-top:16px;border-top:2px dashed var(--line);padding-top:16px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.legend span{font-size:.78rem;font-weight:900;display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+/* pomodoro */
+.pomo{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.ring-wrap{position:relative;width:250px;height:250px;margin:0 auto}.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--card2);stroke-width:16}.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:16;stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-center .time{font-size:3.4rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.ring-center .mode{font-weight:900;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.presets button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
+.presets button.on{background:linear-gradient(120deg,#db2777,var(--coral));color:#fff;border-color:transparent}
+.pomo-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.custom{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.tomatoes{font-size:1.3rem;letter-spacing:4px;margin-top:8px;min-height:34px;overflow-wrap:anywhere}
+/* flashcards */
+.deck-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.deck-tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:900}
+.deck-tabs button.on{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--violet),var(--pink))}
+.flip{perspective:1200px;height:270px;cursor:pointer}.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1.1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-content:center;text-align:center;padding:26px;color:#fff;box-shadow:var(--shadow)}
+.face.front{background:linear-gradient(135deg,var(--violet),var(--blue))}.face.back{background:linear-gradient(135deg,#db2777,#ff6b5e);transform:rotateY(180deg)}
+.face small{font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.face .big{font-size:clamp(1.35rem,4.2vw,2.1rem);font-weight:900;margin-top:8px;overflow-wrap:anywhere}
+.face .hint{margin-top:14px;font-weight:800;opacity:.85;font-size:.9rem}
+.study-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;align-items:center}
+.card-count{font-weight:900;color:var(--muted)}
+.known-bar{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:14px}
+.known-fill{height:100%;background:linear-gradient(90deg,var(--mint),#7cfc9b);transition:width .5s}
+.mini-form{display:grid;gap:12px}
+/* tema / resumen */
+.notice{border:2px dashed var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--card));border-radius:16px;padding:14px 16px;font-weight:700;margin-bottom:16px}
+.drop{border:3px dashed var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--card2);font-weight:800}
+.drop.over{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--card))}
+.summary h3{margin:18px 0 8px;font-size:1.25rem}.summary h3:first-child{margin-top:0}
+.summary li{margin:6px 0;line-height:1.55}.summary ul,.summary ol{padding-left:22px;margin:6px 0}
+.vocab{display:flex;gap:8px;flex-wrap:wrap}.vocab span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:900}
+.quiz-q{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:16px;margin-top:12px}
+.quiz-q b{display:block;margin-bottom:10px;line-height:1.5}
+.quiz-opts{display:grid;gap:8px}.quiz-opts button{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px;font-weight:800}
+.quiz-opts button.right{border-color:var(--mint);background:#dcfce7;color:#14532d}.quiz-opts button.wrong{border-color:#dc2626;background:#ffe0e0;color:#7f1d1d}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;background:var(--card2)}
+details summary{font-weight:900;cursor:pointer;line-height:1.5}details p{margin-top:8px;line-height:1.55}
+/* horario, tienda, trofeos, padres */
+.schedule{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.day{border-radius:18px;padding:14px;border:1px solid var(--line)}.day h3{font-size:1.05rem;margin-bottom:9px}
+.day textarea{min-height:118px;background:color-mix(in srgb,var(--card) 85%,transparent);border-color:transparent;font-size:.92rem}
+.day:nth-child(1){background:#e3e7ff}.day:nth-child(2){background:#ffe0f1}.day:nth-child(3){background:#d9fbe8}.day:nth-child(4){background:#fff1c2}.day:nth-child(5){background:#d6f3ff}
+@media (prefers-color-scheme:dark){.day:nth-child(1){background:#2b2d6b}.day:nth-child(2){background:#5a2148}.day:nth-child(3){background:#14532d}.day:nth-child(4){background:#574410}.day:nth-child(5){background:#164e63}}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.shop-item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(60,50,160,.08)}
+.shop-item .emo{font-size:2.6rem}.shop-item b{display:block;margin:8px 0 4px}.shop-item p{color:var(--muted);font-weight:700;font-size:.88rem;margin-bottom:12px}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.trophy{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px 16px rgba(60,50,160,.08)}
+.trophy .medal{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 32% 28%,#ffe98a,var(--sun) 62%,#e08e00);box-shadow:0 8px 18px rgba(255,170,0,.4),inset 0 0 0 4px rgba(255,255,255,.45)}
+.trophy.locked{opacity:.6}.trophy.locked .medal{background:var(--card2);filter:grayscale(1);box-shadow:none;border:2px dashed var(--line)}
+.trophy b{font-size:1.08rem;display:block}.trophy p{color:var(--muted);font-weight:700;font-size:.9rem;margin-top:4px}
+.trophy .state{margin-top:10px;font-weight:900;font-size:.82rem}.trophy .state.ok{color:var(--mint)}.trophy .state.no{color:var(--muted)}
+.parents-hero{border-radius:24px;padding:24px;color:#fff;background:var(--hero);margin-bottom:18px}
+.parents-hero h3{font-size:1.7rem}.parents-hero p{font-weight:700;color:#eef0ff;margin-top:6px}
+.parent-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.bar{width:min(46px,80%);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--cyan),var(--violet));min-height:4px;transition:height .6s}
+.bar-col small{font-weight:900;color:var(--muted);text-transform:capitalize}.bar-col b{font-size:.85rem}
+.subj-row{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.subj-row:last-child{border-bottom:0}.subj-bar{height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.subj-fill{height:100%;border-radius:999px;transition:width .6s}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
+.toast{background:var(--ink);color:var(--bg);font-weight:900;border-radius:999px;padding:12px 22px;box-shadow:var(--shadow);text-align:center;animation:toastIn .35s cubic-bezier(.2,.9,.3,1.3)}
+@media (prefers-color-scheme:dark){.toast{background:#f4f4ff;color:#20204a}}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti-bit{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+.float-xp{position:fixed;z-index:95;font-weight:900;font-size:1.5rem;color:var(--sun);text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none;animation:floatUp 1.4s ease-out forwards}
+@keyframes floatUp{from{opacity:0;transform:translateY(10px) scale(.8)}25%{opacity:1}to{opacity:0;transform:translateY(-90px) scale(1.15)}}
+.modal-back{position:fixed;inset:0;background:rgba(18,16,55,.58);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:18px}
+.modal-back.open{display:grid}.modal{background:var(--card);border-radius:24px;padding:26px;max-width:440px;width:100%;text-align:center;box-shadow:var(--shadow)}
+.modal h3{font-size:1.5rem;margin-bottom:8px}.modal p{color:var(--muted);font-weight:700;line-height:1.55}
+.modal .row{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.chest-emo{font-size:5rem;animation:bob 1.2s ease-in-out infinite}
+.footer{margin-top:44px;text-align:center;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.task-form{grid-template-columns:1fr 1fr}.task-form .wide{grid-column:1/-1}
+.schedule{grid-template-columns:repeat(2,1fr)}.pomo{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.parent-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.wrap{padding:12px 12px 48px}.nav a{padding:8px 10px;font-size:.84rem}.hero-main{padding:22px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:13px;gap:9px}.stat .ic{width:40px;height:40px}.stat b{font-size:1.2rem}
+.task-form{grid-template-columns:1fr}.custom{grid-template-columns:1fr 1fr}.custom .btn{grid-column:1/-1}.schedule{grid-template-columns:1fr}
+.flip{height:240px}.ring-wrap{width:230px;height:230px}.card{padding:16px}
+.cal-grid{gap:4px}.cal-day{min-height:64px;padding:5px;border-radius:12px}.cal-chip{display:none}
+.cal-day .dots{display:flex;gap:3px;flex-wrap:wrap}.cal-day .dot{width:9px;height:9px;border-radius:50%}
+.week-grid{grid-template-columns:1fr}.subj-row{grid-template-columns:105px 1fr 70px}.parent-stats{grid-template-columns:1fr 1fr}}
+.cal-day .dots{display:none}
+@media print{body{background:#fff}.nav,.hero,.stats,section:not(#padres),.footer,#toasts,#confetti,.no-print{display:none!important}
+#padres{margin:0}.card,.stat{box-shadow:none;border:1px solid #ccc}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Secciones">
+<a href="#panel">⭐ Panel</a><a href="#tareas">✅ Tareas</a><a href="#calendario">📅 Calendario</a><a href="#tema">📚 Mi tema</a>
+<a href="#pomodoro">🍅 Pomodoro</a><a href="#flashcards">🃏 Flashcards</a><a href="#tienda">🛍️ Tienda</a><a href="#trofeos">🏆 Trofeos</a><a href="#padres">👨‍👩‍👦 Padres</a>
+</nav>
+
+<div class="hero" id="panel">
+<div class="hero-main">
+<h1>¡A por todas, crack! 🚀</h1>
+<p class="sub">Organiza tus tareas en el calendario, concentra tu mente, adjunta tu tema para resumirlo y gana XP, monedas, cofres y trofeos como en un videojuego.</p>
+<div class="level-row">
+<div class="level-badge"><div><span>Nivel</span><b id="levelNum">1</b></div></div>
+<div class="level-info"><div class="title" id="levelTitle">Novato</div>
+<div class="xpbar" role="progressbar" aria-label="Progreso de nivel" aria-valuemin="0" aria-valuemax="100" id="xpBarWrap"><div class="xpfill" id="xpFill"></div></div>
+<div class="xptext" id="xpText">0 XP</div></div>
+</div></div>
+<div class="mascot-card">
+<div class="mascot-stage"><div class="mascot" id="mascot">🐣</div><div class="mascot-acc" id="mascotAcc"></div></div>
+<div class="evo" id="mascotEvo"></div>
+<div class="speech" id="mascotSpeech">¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?</div>
+</div></div>
+
+<div class="stats">
+<div class="stat"><div class="ic ic-fire">🔥</div><div><b id="statStreak">1</b><span>días de racha</span></div></div>
+<div class="stat"><div class="ic ic-coin">🪙</div><div><b id="statCoins">0</b><span>monedas</span></div></div>
+<div class="stat"><div class="ic ic-star">⭐</div><div><b id="statTasks">0</b><span>tareas completadas</span></div></div>
+<div class="stat"><div class="ic ic-trophy">🏆</div><div><b id="statTrophies">0</b><span>trofeos ganados</span></div></div>
+</div>
+
+<div class="grid2" style="margin-top:18px">
+<div class="card"><h3 style="font-size:1.35rem">🎯 Misiones de hoy</h3><div id="missions"></div></div>
+<div class="card"><h3 style="font-size:1.35rem">🏅 Trofeos recientes</h3>
+<div class="recent" id="recentTrophies" style="margin-top:14px"></div>
+<p class="empty" id="recentEmpty" style="margin-top:10px">Todavía ninguno… ¡completa tu primera tarea y estrena la vitrina!</p></div>
+</div>
+
+<section id="tareas">
+<div class="sec-head"><div><h2>✅ Mis tareas y exámenes</h2><p>Organizadas por fecha, asignatura o prioridad. Los exámenes y entregas aparecen también en el calendario.</p></div></div>
+<div class="card">
+<form class="task-form" id="taskForm">
+<div class="wide"><label for="taskTitle">¿Qué tienes que hacer?</label><input id="taskTitle" required maxlength="90" placeholder="Ej.: Examen del tema 3"></div>
+<div><label for="taskType">Tipo</label><select id="taskType"><option value="tarea">✅ Tarea</option><option value="examen">📝 Examen</option><option value="entrega">📦 Entrega</option></select></div>
+<div><label for="taskSubject">Asignatura</label><select id="taskSubject"></select></div>
+<div><label for="taskDate">Fecha</label><input type="date" id="taskDate" required></div>
+<div><label for="taskPriority">Prioridad</label><select id="taskPriority"><option value="baja">🟢 Baja</option><option value="media" selected>🟠 Media</option><option value="alta">🔴 Alta</option></select></div>
+<div><label for="taskDifficulty">Dificultad</label><select id="taskDifficulty"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
+<button class="btn" type="submit">➕ Añadir</button>
+</form>
+<div class="filters" role="group" aria-label="Filtrar y agrupar tareas">
+<button type="button" data-filter="todas" class="on">Todas</button><button type="button" data-filter="hoy">Hoy</button>
+<button type="button" data-filter="semana">Esta semana</button><button type="button" data-filter="examenes">📝 Exámenes</button>
+<button type="button" data-filter="completadas">Completadas</button>
+<span style="flex:1"></span>
+<button type="button" data-group="fecha" class="on">📅 Por fecha</button><button type="button" data-group="asignatura">📚 Por asignatura</button><button type="button" data-group="prioridad">🚦 Por prioridad</button>
+</div>
+<div id="taskList"></div><p class="empty" id="taskEmpty" style="margin-top:14px;display:none"></p>
+</div></section>
+
+<section id="calendario">
+<div class="sec-head"><div><h2>📅 Calendario</h2><p>Toca un día para ver sus tareas, exámenes y entregas, o para añadir algo nuevo ese día. Hoy va destacado en dorado.</p></div></div>
+<div class="card">
+<div class="cal-head">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button class="btn ghost" id="calPrev" type="button" aria-label="Anterior">⬅</button>
+<h3 id="calTitle"></h3>
+<button class="btn ghost" id="calNext" type="button" aria-label="Siguiente">➡</button>
+<button class="btn ghost" id="calToday" type="button">Hoy</button></div>
+<div class="seg" role="group" aria-label="Vista del calendario">
+<button type="button" data-calview="mes" class="on">🗓️ Mes</button><button type="button" data-calview="semana">📆 Semana</button>
+</div></div>
+<div id="calBody"></div>
+<div class="legend" id="calLegend"></div>
+<div class="day-detail" id="dayDetail"></div>
+</div></section>
+
+<section id="tema">
+<div class="sec-head"><div><h2>📚 Adjunta tu tema</h2><p>Pega el texto del tema o sube un archivo y consigue resumen, ideas clave, vocabulario, preguntas, un test y flashcards automáticas.</p></div></div>
+<div class="card">
+<div class="notice">🌐 <b>En esta web pública el resumen se genera en tu navegador</b>, analizando tu texto al momento, sin enviarlo a ningún servidor. La IA completa que redacta resúmenes y preguntas a medida está en la versión de Muse.</div>
+<form id="topicForm" class="mini-form">
+<div><label for="topicTitle">Título del tema</label><input id="topicTitle" maxlength="60" placeholder="Ej.: Biología · La célula"></div>
+<div class="drop" id="dropZone">
+<p style="font-size:1.6rem">📎</p>
+<p>Arrastra aquí un archivo <b>.txt</b>, <b>.md</b> o <b>.pdf</b> con texto, o</p>
+<button class="btn ghost" type="button" id="fileBtn" style="margin-top:10px">Elegir archivo</button>
+<input type="file" id="topicFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden>
+<p class="empty" id="fileInfo" style="margin-top:8px"></p></div>
+<div><label for="topicText">…o pega aquí el texto del tema</label>
+<textarea id="topicText" rows="9" placeholder="Pega los apuntes o el texto del libro. Cuanto más completo, mejor resumen: apartados, ideas principales y vocabulario salen de tu propio texto."></textarea></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn pink" type="submit">✨ Crear resumen y preguntas (+25 XP)</button>
+<button class="btn ghost" type="button" id="topicExample">Probar con un ejemplo</button>
+</div></form>
+<div id="topicResult" style="margin-top:22px"></div>
+</div></section>
+
+<section id="pomodoro">
+<div class="sec-head"><div><h2>🍅 Pomodoro</h2><p>25 minutos de enfoque, 5 de descanso. Cada sesión completada da <b>30 XP</b> y suma tiempo de estudio.</p></div></div>
+<div class="card pomo">
+<div class="ring-wrap">
+<svg width="250" height="250" viewBox="0 0 250 250" aria-hidden="true">
+<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ec4899"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs>
+<circle class="ring-bg" cx="125" cy="125" r="112"></circle><circle class="ring-fg" id="ringFg" cx="125" cy="125" r="112"></circle></svg>
+<div class="ring-center"><div class="mode" id="pomoMode">Enfoque</div><div class="time" id="pomoTime">25:00</div><div class="mode" id="pomoState">listo</div></div></div>
+<div>
+<div class="presets" role="group" aria-label="Duración">
+<button type="button" data-preset="25,5" class="on">🍅 25 / 5</button><button type="button" data-preset="15,3">⚡ Sprint 15 / 3</button>
+<button type="button" data-preset="50,10">💪 50 / 10</button><button type="button" id="breakBtn">☕ Solo descanso</button></div>
+<div class="pomo-controls">
+<button class="btn pink" id="pomoToggle" type="button">▶️ Empezar enfoque</button>
+<button class="btn ghost" id="pomoReset" type="button">↺ Reiniciar</button>
+<button class="btn ghost" id="soundToggle" type="button" aria-pressed="true">🔔 Sonido: sí</button></div>
+<form class="custom" id="customForm">
+<div><label for="customFocus">Enfoque (min)</label><input type="number" id="customFocus" min="1" max="120" value="25"></div>
+<div><label for="customBreak">Descanso (min)</label><input type="number" id="customBreak" min="1" max="60" value="5"></div>
+<button class="btn sun" type="submit">Usar estos tiempos</button></form>
+<p style="margin-top:16px;font-weight:900">Sesiones completadas: <span id="pomoCount">0</span> · Tiempo total de enfoque: <span id="studyTotal">0 min</span></p>
+<div class="tomatoes" id="tomatoes" aria-hidden="true"></div>
+<p class="empty">Consejo: deja el móvil lejos, ten agua cerca y elige UNA sola tarea para la sesión.</p>
+</div></div></section>
+
+<section id="flashcards">
+<div class="sec-head"><div><h2>🃏 Flashcards</h2><p>Toca la tarjeta para voltearla. Cada repaso suma <b>2 XP</b>. Los mazos de «Adjunta tu tema» aparecen aquí automáticamente.</p></div></div>
+<div class="deck-tabs" id="deckTabs"></div>
+<div class="grid2"><div>
+<div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Tarjeta de estudio. Pulsa para voltearla">
+<div class="flip-inner">
+<div class="face front"><small>Pregunta</small><div class="big" id="cardQ">—</div><div class="hint">👆 Toca para ver la respuesta</div></div>
+<div class="face back"><small>Respuesta</small><div class="big" id="cardA">—</div><div class="hint">¿La sabías? Márcalo abajo 👇</div></div>
+</div></div>
+<div class="known-bar"><div class="known-fill" id="knownFill" style="width:0%"></div></div>
+<p class="card-count" id="knownText" style="margin-top:8px;text-align:center"></p>
+<div class="study-controls">
+<button class="btn ghost" id="prevCard" type="button">⬅ Anterior</button><span class="card-count" id="cardPos"></span>
+<button class="btn ghost" id="nextCard" type="button">Siguiente ➡</button><button class="btn ghost" id="shuffleCard" type="button">🔀 Mezclar</button></div>
+<div class="study-controls">
+<button class="btn mint" id="knowBtn" type="button">✅ ¡La sé!</button>
+<button class="btn sun" id="dontKnowBtn" type="button">🤔 Aún no</button>
+<button class="btn ghost" id="deleteCard" type="button">🗑 Borrar tarjeta</button></div>
+</div>
+<div style="display:grid;gap:18px;align-content:start">
+<div class="card"><h3 style="font-size:1.25rem;margin-bottom:12px">➕ Nueva tarjeta en «<span id="deckNameLabel"></span>»</h3>
+<form class="mini-form" id="cardForm">
+<div><label for="newQ">Pregunta</label><input id="newQ" required maxlength="200" placeholder="Ej.: ¿Capital de Francia?"></div>
+<div><label for="newA">Respuesta</label><input id="newA" required maxlength="300" placeholder="París"></div>
+<button class="btn" type="submit">Añadir tarjeta</button></form></div>
+<div class="card"><h3 style="font-size:1.25rem;margin-bottom:12px">📚 Crear un mazo nuevo</h3>
+<form class="mini-form" id="deckForm">
+<div><label for="newDeck">Nombre del mazo</label><input id="newDeck" required maxlength="50" placeholder="Ej.: Historia · Tema 4"></div>
+<button class="btn pink" type="submit">Crear mazo</button></form>
+<button class="btn ghost" id="deleteDeck" type="button" style="margin-top:12px">🗑 Borrar mazo actual</button></div>
+</div></div></section>
+
+<section id="notas">
+<div class="sec-head"><div><h2>📝 Notas rápidas y horario</h2><p>Apunta lo importante y organiza tu semana. Se guarda automáticamente en este navegador.</p></div></div>
+<div class="card" style="margin-bottom:18px">
+<label for="notes">Mis notas</label>
+<textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
+<p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
+<div class="schedule" id="schedule"></div>
+</section>
+
+<section id="tienda">
+<div class="sec-head"><div><h2>🛍️ Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios para tu mascota. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+<div class="shop" id="shopGrid"></div>
+</section>
+
+<section id="trofeos">
+<div class="sec-head"><div><h2>🏆 Vitrina de trofeos</h2><p id="trophySummary"></p></div></div>
+<div class="trophies" id="trophyGrid"></div>
+</section>
+
+<section id="padres">
+<div class="sec-head"><div><h2>👨‍👩‍👦 Para enseñar a tus padres</h2><p>Tu progreso, bonito y claro, para enseñarlo en casa. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div></div>
+<div class="parents-hero"><h3 id="parentsTitle">Mi progreso de estudio</h3><p id="parentsSub"></p></div>
+<div class="parent-stats" id="parentStats"></div>
+<div class="grid2">
+<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">📊 Minutos de estudio · últimos 7 días</h3>
+<div class="bars" id="weekBars"></div></div>
+<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">📚 Progreso por asignatura</h3><div id="subjProgress"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><h3 style="font-size:1.25rem;margin-bottom:10px">🏅 Trofeos conseguidos</h3>
+<div class="recent" id="parentTrophies"></div><p class="empty" id="parentTrophiesEmpty"></p></div>
+</section>
+
+<div class="footer">
+<p>Tu progreso, tareas, calendario, tarjetas y trofeos se guardan en este navegador. 💾</p>
+<button class="btn ghost" id="resetBtn" type="button" style="margin-top:14px">↺ Reiniciar todo mi progreso</button>
+</div>
+</div>
+
+<div id="confetti" aria-hidden="true"></div><div id="toasts" aria-live="polite"></div>
+
+<div class="modal-back" id="chestBack" role="dialog" aria-modal="true" aria-labelledby="chestTitle">
+<div class="modal"><div class="chest-emo" id="chestEmo">🎁</div>
+<h3 id="chestTitle">¡Cofre de nivel!</h3><p id="chestText">Has subido de nivel. Abre tu cofre para descubrir tu recompensa.</p>
+<div class="row"><button class="btn sun" id="chestOpen" type="button">✨ Abrir cofre</button></div></div></div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal"><div style="font-size:2.6rem">⚠️</div><h3 id="modalTitle">¿Reiniciar todo?</h3>
+<p>Perderás tu XP, monedas, racha, tareas, calendario, tarjetas, notas, compras y trofeos. No se puede deshacer.</p>
+<div class="row"><button class="btn ghost" id="modalCancel" type="button">Cancelar</button>
+<button class="btn danger" id="modalConfirm" type="button">Sí, reiniciar</button></div></div></div>
+
+<script>
+"use strict";
+var KEY="estudia-y-gana-v1";
+var $=function(id){return document.getElementById(id);};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function pad(n){return (n<10?"0":"")+n;}
+function dateStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function todayStr(){return dateStr(new Date());}
+function addDaysStr(n,from){var d=from?parseDate(from):new Date();d.setDate(d.getDate()+n);return dateStr(d);}
+function parseDate(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var SUBJECTS=[
+ {name:"Matemáticas",icon:"➗",color:"#2563eb"},{name:"Lengua",icon:"📖",color:"#db2777"},
+ {name:"Inglés",icon:"🇬🇧",color:"#7c3aed"},{name:"Biología",icon:"🧬",color:"#059669"},
+ {name:"Tecnología",icon:"💻",color:"#0891b2"},{name:"Educación Física",icon:"⚽",color:"#ea580c"},
+ {name:"Historia",icon:"🏛️",color:"#b45309"},{name:"Física y Química",icon:"🧪",color:"#0d9488"},
+ {name:"Geografía",icon:"🌍",color:"#65a30d"},{name:"Otra",icon:"📌",color:"#64748b"}];
+function subj(name){for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].name===name)return SUBJECTS[i];return SUBJECTS[SUBJECTS.length-1];}
+var DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes"];
+var TYPE_LABEL={tarea:"✅ Tarea",examen:"📝 Examen",entrega:"📦 Entrega"};
+
+function seed(){return{
+ xp:0,coins:0,streak:1,lastActive:todayStr(),studyMin:0,pomodoros:0,flashReviewed:0,tasksCompleted:0,
+ earlyBird:false,nightOwl:false,summaries:0,quizzes:0,quizCorrect:0,quizPerfect:0,chestsOpened:0,shopBuys:0,
+ tasks:[
+  {id:uid(),title:"Repasar el vocabulario de la unidad 3",type:"tarea",subject:"Inglés",date:todayStr(),priority:"media",points:10,done:false},
+  {id:uid(),title:"Ejercicios de ecuaciones de primer grado",type:"tarea",subject:"Matemáticas",date:addDaysStr(1),priority:"alta",points:20,done:false},
+  {id:uid(),title:"Examen: la célula",type:"examen",subject:"Biología",date:addDaysStr(4),priority:"alta",points:50,done:false},
+  {id:uid(),title:"Entregar el resumen del tema",type:"entrega",subject:"Lengua",date:addDaysStr(2),priority:"media",points:20,done:false}],
+ decks:[
+  {id:uid(),name:"🇬🇧 Inglés · Vocabulario",cards:[
+   {id:uid(),q:"How do you say «biblioteca» in English?",a:"Library",known:false},
+   {id:uid(),q:"What is the past of «go»?",a:"Went",known:false},
+   {id:uid(),q:"Translate: «Estoy cansado»",a:"I am tired",known:false},
+   {id:uid(),q:"How do you say «mientras» in English?",a:"While",known:false},
+   {id:uid(),q:"What is the opposite of «always»?",a:"Never",known:false}]},
+  {id:uid(),name:"🧬 Biología · La célula",cards:[
+   {id:uid(),q:"¿Qué orgánulo produce la energía de la célula?",a:"La mitocondria",known:false},
+   {id:uid(),q:"¿Dónde está guardado el ADN?",a:"En el núcleo",known:false},
+   {id:uid(),q:"¿Qué orgánulo hace la fotosíntesis?",a:"El cloroplasto",known:false},
+   {id:uid(),q:"¿Qué función tiene la membrana celular?",a:"Controla qué entra y sale de la célula",known:false},
+   {id:uid(),q:"¿Cómo se llaman las células sin núcleo?",a:"Procariotas (como las bacterias)",known:false}]}],
+ notes:"",schedule:{Lunes:"",Martes:"",Miércoles:"",Jueves:"",Viernes:""},
+ trophies:{},owned:{},equipped:{theme:"defecto",bg:"defecto",acc:""},
+ log:{},daily:{date:todayStr(),tasks:0,pomodoros:0,flashcards:0,claimed:{}}};}
+
+function load(){
+ var s=null;try{var raw=localStorage.getItem(KEY);if(raw)s=JSON.parse(raw);}catch(e){}
+ if(!s||!s.tasks||!s.decks)return seed();
+ var d=seed();for(var k in d)if(s[k]===undefined)s[k]=d[k];
+ s.tasks.forEach(function(t){if(!t.type)t.type="tarea";});
+ if(s.flashcardsReviewed!==undefined&&s.flashReviewed===0)s.flashReviewed=s.flashcardsReviewed;
+ return s;}
+var state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function logDay(){var t=todayStr();if(!state.log[t])state.log[t]={min:0,tasks:0,xp:0};return state.log[t];}
+(function initDay(){
+ var t=todayStr();
+ if(state.lastActive!==t){state.streak=(state.lastActive===addDaysStr(-1))?(state.streak||0)+1:1;state.lastActive=t;}
+ if(!state.daily||state.daily.date!==t)state.daily={date:t,tasks:0,pomodoros:0,flashcards:0,claimed:{}};
+ logDay();save();})();
+
+function levelOf(xp){return Math.floor(xp/100)+1;}
+function titleOf(l){return l>=15?"🌌 Leyenda cósmica":l>=10?"👑 Leyenda":l>=8?"🧠 Genio":l>=6?"⚙️ Máquina":l>=5?"🔥 Crack":l>=4?"💡 Cerebrito":l>=3?"📚 Estudiante":l>=2?"🌱 Aprendiz":"🐣 Novato";}
+function mascotOf(l){
+ if(l>=10)return{emo:"🦉",name:"Búho Leyenda",next:"¡Evolución máxima! Eres una leyenda del estudio. 👑"};
+ if(l>=7)return{emo:"🧙",name:"Búho Mago",next:"Evoluciona a Búho Leyenda en el nivel 10"};
+ if(l>=5)return{emo:"🦉",name:"Búho Sabio",next:"Evoluciona a Búho Mago en el nivel 7"};
+ if(l>=3)return{emo:"🦉",name:"Búho Estudiante",next:"Evoluciona a Búho Sabio en el nivel 5"};
+ if(l>=2)return{emo:"🐥",name:"Pollito Curioso",next:"Evoluciona a Búho Estudiante en el nivel 3"};
+ return{emo:"🐣",name:"Huevito Novato",next:"Evoluciona a Pollito Curioso en el nivel 2"};}
+var MISSIONS=[
+ {id:"m-tasks",icon:"✅",name:"Completa 2 tareas",goal:2,key:"tasks",reward:20},
+ {id:"m-pomo",icon:"🍅",name:"Haz 1 sesión Pomodoro",goal:1,key:"pomodoros",reward:15},
+ {id:"m-flash",icon:"🃏",name:"Repasa 5 flashcards",goal:5,key:"flashcards",reward:15},
+ {id:"m-summary",icon:"📚",name:"Crea 1 resumen de un tema",goal:1,key:"summaries",reward:20}];
+var SHOP=[
+ {id:"theme-neon",kind:"theme",value:"neon",emo:"🟢",name:"Tema Neón",desc:"Verdes y azules de videojuego",cost:60},
+ {id:"theme-atardecer",kind:"theme",value:"atardecer",emo:"🌅",name:"Tema Atardecer",desc:"Rosas y naranjas cálidos",cost:60},
+ {id:"theme-bosque",kind:"theme",value:"bosque",emo:"🌲",name:"Tema Bosque",desc:"Verdes tranquilos para concentrarte",cost:80},
+ {id:"theme-galaxia",kind:"theme",value:"galaxia",emo:"🌌",name:"Tema Galaxia",desc:"Morado espacial épico",cost:120},
+ {id:"bg-estrellas",kind:"bg",value:"estrellas",emo:"✨",name:"Fondo Estrellas",desc:"Estrellitas por toda la web",cost:50},
+ {id:"bg-olas",kind:"bg",value:"olas",emo:"🌊",name:"Fondo Olas",desc:"Ondas suaves de fondo",cost:50},
+ {id:"bg-puntos",kind:"bg",value:"puntos",emo:"🔵",name:"Fondo Puntos",desc:"Puntitos de colores",cost:40},
+ {id:"acc-gorra",kind:"acc",value:"🧢",emo:"🧢",name:"Gorra pro",desc:"Para tu mascota",cost:40},
+ {id:"acc-gafas",kind:"acc",value:"🕶️",emo:"🕶️",name:"Gafas de sol",desc:"Estilo total para tu mascota",cost:70},
+ {id:"acc-auriculares",kind:"acc",value:"🎧",emo:"🎧",name:"Auriculares",desc:"Modo concentración ON",cost:90},
+ {id:"acc-graduacion",kind:"acc",value:"🎓",emo:"🎓",name:"Birrete",desc:"Como un graduado de verdad",cost:110},
+ {id:"acc-corona",kind:"acc",value:"👑",emo:"👑",name:"Corona real",desc:"Solo para leyendas",cost:200}];
+function examsDone(){return state.tasks.filter(function(t){return t.type==="examen"&&t.done;}).length;}
+function planned(){return state.tasks.filter(function(t){return !t.done&&t.date>todayStr();}).length;}
+var TROPHIES=[
+ ["first-task","🎉","¡Primera tarea!","Completa tu primera tarea",function(){return state.tasksCompleted>=1;}],
+ ["tasks-5","✋","Manita llena","Completa 5 tareas",function(){return state.tasksCompleted>=5;}],
+ ["tasks-10","💪","Diez de diez","Completa 10 tareas",function(){return state.tasksCompleted>=10;}],
+ ["tasks-25","🏅","Imparable","Completa 25 tareas",function(){return state.tasksCompleted>=25;}],
+ ["tasks-50","🚀","Cohete del deber","Completa 50 tareas",function(){return state.tasksCompleted>=50;}],
+ ["tasks-100","💯","Centenario","Completa 100 tareas",function(){return state.tasksCompleted>=100;}],
+ ["streak-2","🌱","Dos seguidos","Estudia 2 días seguidos",function(){return state.streak>=2;}],
+ ["streak-3","🔥","En racha","Estudia 3 días seguidos",function(){return state.streak>=3;}],
+ ["streak-5","⚡","Cinco en llamas","Estudia 5 días seguidos",function(){return state.streak>=5;}],
+ ["streak-7","🌋","Semana perfecta","Estudia 7 días seguidos",function(){return state.streak>=7;}],
+ ["streak-14","🌈","Dos semanas top","Estudia 14 días seguidos",function(){return state.streak>=14;}],
+ ["streak-30","🏔️","Mes legendario","Estudia 30 días seguidos",function(){return state.streak>=30;}],
+ ["pomo-1","🍅","Primer tomate","Completa 1 sesión Pomodoro",function(){return state.pomodoros>=1;}],
+ ["pomo-3","⏱️","Triple enfoque","Completa 3 sesiones Pomodoro",function(){return state.pomodoros>=3;}],
+ ["pomo-5","⏰","Concentración total","Completa 5 sesiones Pomodoro",function(){return state.pomodoros>=5;}],
+ ["pomo-10","🎯","Francotirador","Completa 10 sesiones Pomodoro",function(){return state.pomodoros>=10;}],
+ ["pomo-25","🧘","Mente zen","Completa 25 sesiones Pomodoro",function(){return state.pomodoros>=25;}],
+ ["flash-10","🃏","Memoria en marcha","Repasa 10 flashcards",function(){return state.flashReviewed>=10;}],
+ ["flash-25","🧩","Puzzle mental","Repasa 25 flashcards",function(){return state.flashReviewed>=25;}],
+ ["flash-50","🧠","Cerebro de acero","Repasa 50 flashcards",function(){return state.flashReviewed>=50;}],
+ ["flash-100","🐘","Memoria de elefante","Repasa 100 flashcards",function(){return state.flashReviewed>=100;}],
+ ["flash-200","🤖","Memoria robot","Repasa 200 flashcards",function(){return state.flashReviewed>=200;}],
+ ["level-2","🌱","Primer nivel extra","Alcanza el nivel 2",function(){return levelOf(state.xp)>=2;}],
+ ["level-3","📚","Estudiante oficial","Alcanza el nivel 3",function(){return levelOf(state.xp)>=3;}],
+ ["level-5","🔥","Nivel Crack","Alcanza el nivel 5",function(){return levelOf(state.xp)>=5;}],
+ ["level-7","🧙","Nivel Mago","Alcanza el nivel 7",function(){return levelOf(state.xp)>=7;}],
+ ["level-10","👑","Leyenda del estudio","Alcanza el nivel 10",function(){return levelOf(state.xp)>=10;}],
+ ["level-15","🌌","Leyenda cósmica","Alcanza el nivel 15",function(){return levelOf(state.xp)>=15;}],
+ ["coins-50","🪙","Primeras monedas","Acumula 50 monedas",function(){return state.coins>=50;}],
+ ["coins-100","💰","Cofre lleno","Acumula 100 monedas",function(){return state.coins>=100;}],
+ ["coins-250","💎","Tesoro brillante","Acumula 250 monedas",function(){return state.coins>=250;}],
+ ["early","🌅","Madrugador/a","Completa algo antes de las 9:00",function(){return !!state.earlyBird;}],
+ ["night","🦉","Búho nocturno","Completa algo después de las 21:00",function(){return !!state.nightOwl;}],
+ ["missions","🎯","Día redondo","Reclama todas las misiones de un día",function(){return Object.keys(state.daily.claimed||{}).length>=MISSIONS.length;}],
+ ["summary-1","📚","Primer resumen","Crea tu primer resumen de un tema",function(){return state.summaries>=1;}],
+ ["summary-5","📖","Resumidor pro","Crea 5 resúmenes de temas",function(){return state.summaries>=5;}],
+ ["quiz-1","❓","Primer test","Termina tu primer test de un tema",function(){return state.quizzes>=1;}],
+ ["quiz-perfect","🌟","Test perfecto","Acierta todas las preguntas de un test",function(){return state.quizPerfect>=1;}],
+ ["exam-1","📝","Examen superado","Marca un examen como completado",function(){return examsDone()>=1;}],
+ ["planner","🗓️","Gran planificador","Ten 5 cosas planeadas para días futuros",function(){return planned()>=5;}],
+ ["study-60","⌛","Una hora de estudio","Acumula 60 minutos de enfoque",function(){return state.studyMin>=60;}],
+ ["study-300","🏋️","Cinco horas top","Acumula 300 minutos de enfoque",function(){return state.studyMin>=300;}],
+ ["shop-1","🛍️","Primera compra","Compra algo en la tienda",function(){return state.shopBuys>=1;}],
+ ["shop-5","👑","Coleccionista","Compra 5 cosas en la tienda",function(){return state.shopBuys>=5;}],
+ ["chest-1","🎁","Cazacofres","Abre tu primer cofre de nivel",function(){return state.chestsOpened>=1;}],
+ ["decks-3","🗂️","Bibliotecario/a","Ten 3 mazos de flashcards",function(){return state.decks.length>=3;}]
+].map(function(a){return{id:a[0],icon:a[1],name:a[2],desc:a[3],test:a[4]};});
+
+function toast(msg){var el=document.createElement("div");el.className="toast";el.textContent=msg;$("toasts").appendChild(el);
+ setTimeout(function(){el.style.opacity="0";el.style.transition="opacity .4s";setTimeout(function(){el.remove();},420);},3400);}
+function confetti(n){var colors=["#6c3df4","#2563eb","#06b6d4","#ec4899","#ffb800","#10b981","#ff6b5e"],box=$("confetti");
+ for(var i=0;i<(n||45);i++){var b=document.createElement("div");b.className="confetti-bit";
+  b.style.left=(Math.random()*100)+"vw";b.style.background=colors[i%colors.length];
+  b.style.animationDuration=(1.6+Math.random()*1.6)+"s";b.style.animationDelay=(Math.random()*0.35)+"s";
+  if(Math.random()<.4)b.style.borderRadius="50%";box.appendChild(b);
+  (function(el){setTimeout(function(){el.remove();},3800);})(b);}}
+function floatXP(amount){var el=document.createElement("div");el.className="float-xp";el.textContent="+"+amount+" XP ⭐";
+ el.style.left=(42+Math.random()*16)+"vw";el.style.top="32vh";document.body.appendChild(el);
+ setTimeout(function(){el.remove();},1450);}
+function markTime(){var h=new Date().getHours();if(h<9)state.earlyBird=true;if(h>=21)state.nightOwl=true;}
+function checkTrophies(){var fresh=[];
+ TROPHIES.forEach(function(t){if(!state.trophies[t.id]&&t.test()){state.trophies[t.id]=Date.now();fresh.push(t);}});
+ fresh.forEach(function(t,i){setTimeout(function(){toast("🏆 ¡Trofeo desbloqueado: "+t.name+"!");confetti(55);},380*(i+1));});
+ if(fresh.length)save();return fresh;}
+var pendingChests=0;
+function gainXP(amount,reason){
+ var before=levelOf(state.xp);state.xp+=amount;state.coins+=Math.max(1,Math.round(amount/5));
+ logDay().xp+=amount;markTime();save();floatXP(amount);
+ toast("⭐ +"+amount+" XP"+(reason?" · "+reason:""));
+ var after=levelOf(state.xp);
+ if(after>before){pendingChests+=(after-before);
+  setTimeout(function(){toast("🎉 ¡Nivel "+after+"! Ahora eres "+titleOf(after));confetti(110);
+   $("mascotSpeech").textContent="¡NIVEL "+after+"! ¡Eres "+titleOf(after)+"! Abre tu cofre 🎁";
+   showChest();},480);}
+ checkTrophies();renderAll();}
+function showChest(){if(pendingChests<=0)return;
+ $("chestEmo").textContent="🎁";$("chestTitle").textContent="¡Cofre de nivel!";
+ $("chestText").textContent="Has subido de nivel"+(pendingChests>1?" ("+pendingChests+" cofres te esperan)":"")+". Abre tu cofre para descubrir tu recompensa.";
+ $("chestOpen").textContent="✨ Abrir cofre";$("chestBack").classList.add("open");}
+$("chestOpen").addEventListener("click",function(){
+ if(pendingChests>0){pendingChests--;state.chestsOpened++;
+  var bonus=25+Math.floor(Math.random()*36);state.coins+=bonus;save();confetti(90);
+  $("chestEmo").textContent="🪙";$("chestTitle").textContent="¡+"+bonus+" monedas!";
+  $("chestText").textContent="Gástalas en la tienda en temas, fondos y accesorios para tu mascota. Te quedan "+state.coins+" 🪙.";
+  $("chestOpen").textContent=pendingChests>0?"✨ Abrir otro cofre":"¡Genial! 🎉";
+  checkTrophies();renderAll();return;}
+ $("chestBack").classList.remove("open");});
+
+/* ---------- Panel y misiones ---------- */
+function renderPanel(){
+ var lvl=levelOf(state.xp),into=state.xp%100,m=mascotOf(lvl);
+ $("levelNum").textContent=lvl;$("levelTitle").textContent=titleOf(lvl);
+ $("xpFill").style.width=into+"%";$("xpBarWrap").setAttribute("aria-valuenow",into);
+ $("xpText").textContent=state.xp+" XP en total · te faltan "+(100-into)+" XP para el nivel "+(lvl+1);
+ $("mascot").textContent=m.emo;$("mascotAcc").textContent=state.equipped.acc||"";
+ $("mascotEvo").textContent=m.name+" · "+m.next;
+ $("statStreak").textContent=state.streak;$("statCoins").textContent=state.coins;
+ $("statTasks").textContent=state.tasksCompleted;
+ $("statTrophies").textContent=Object.keys(state.trophies).length+" / "+TROPHIES.length;
+ $("shopCoins").textContent=state.coins+" 🪙";
+ document.body.dataset.theme=state.equipped.theme||"defecto";
+ document.body.dataset.bg=state.equipped.bg||"defecto";
+ var recent=TROPHIES.filter(function(t){return state.trophies[t.id];})
+  .sort(function(a,b){return state.trophies[b.id]-state.trophies[a.id];}).slice(0,4);
+ $("recentTrophies").innerHTML=recent.map(function(t){return '<span class="chip"><i>'+t.icon+"</i>"+esc(t.name)+"</span>";}).join("");
+ $("recentEmpty").style.display=recent.length?"none":"block";}
+function renderMissions(){
+ if(state.daily.summaries===undefined)state.daily.summaries=0;
+ $("missions").innerHTML=MISSIONS.map(function(m){
+  var prog=Math.min(state.daily[m.key]||0,m.goal),done=prog>=m.goal,claimed=!!state.daily.claimed[m.id];
+  var btn=claimed?'<button class="btn ghost" disabled>✔ Reclamada</button>'
+   :'<button class="btn sun" data-claim="'+m.id+'" '+(done?"":"disabled")+">Reclamar +"+m.reward+" XP</button>";
+  return '<div class="mission"><div style="font-size:1.6rem">'+m.icon+'</div><div class="grow"><b>'+m.name+
+   '</b><div class="mbar"><div class="mfill" style="width:'+(prog/m.goal*100)+'%"></div></div><small>'+prog+" / "+m.goal+"</small></div>"+btn+"</div>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-claim]"),function(b){
+  b.addEventListener("click",function(){
+   var m=MISSIONS.filter(function(x){return x.id===b.getAttribute("data-claim");})[0];
+   if(!m||state.daily.claimed[m.id])return;
+   state.daily.claimed[m.id]=true;save();confetti(55);gainXP(m.reward,"misión completada 🎯");});});}
+
+/* ---------- Tareas ---------- */
+var filter="todas",groupBy="fecha";
+function fmtDate(ds){
+ if(ds===todayStr())return "Hoy";if(ds===addDaysStr(1))return "Mañana";if(ds===addDaysStr(-1))return "Ayer";
+ var d=parseDate(ds);return d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});}
+function taskHTML(t){
+ var s=subj(t.subject),overdue=!t.done&&t.date<todayStr();
+ return '<div class="task'+(t.done?" done":"")+'" style="--sc:'+s.color+'">'+
+  '<button class="check" data-toggle="'+t.id+'" aria-label="'+(t.done?"Marcar como pendiente":"Completar")+'">'+(t.done?"✔":"")+"</button>"+
+  '<div class="grow"><div class="t">'+esc(t.title)+'</div><div class="badges">'+
+  '<span class="badge" style="background:'+s.color+'22;border-color:'+s.color+'">'+s.icon+" "+esc(t.subject)+"</span>"+
+  '<span class="badge '+(t.type==="examen"?"exam":t.type==="entrega"?"deliv":"")+'">'+TYPE_LABEL[t.type]+"</span>"+
+  '<span class="badge'+(overdue?" overdue":"")+'">'+(overdue?"⚠ Atrasada · ":"📅 ")+fmtDate(t.date)+"</span>"+
+  '<span class="badge p-'+t.priority+'">Prioridad '+t.priority+"</span>"+
+  '<span class="badge pts">⭐ '+t.points+" XP</span></div></div>"+
+  '<button class="del" data-del="'+t.id+'" aria-label="Borrar">🗑</button></div>';}
+function bindTaskButtons(root){
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-toggle]"),function(b){
+  b.addEventListener("click",function(){
+   var t=state.tasks.filter(function(x){return x.id===b.getAttribute("data-toggle");})[0];if(!t)return;
+   t.done=!t.done;
+   if(t.done){state.tasksCompleted++;state.daily.tasks++;logDay().tasks++;save();confetti(50);
+    $("mascotSpeech").textContent=t.type==="examen"?"¡Examen hecho! A celebrarlo 🎉":"¡Completado! Así se hace 🎉";
+    gainXP(t.points,t.title);}
+   else{state.tasksCompleted=Math.max(0,state.tasksCompleted-1);
+    state.daily.tasks=Math.max(0,state.daily.tasks-1);
+    state.xp=Math.max(0,state.xp-t.points);save();
+    toast("Marcado como pendiente (−"+t.points+" XP)");renderAll();}
+  });});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-del]"),function(b){
+  b.addEventListener("click",function(){
+   state.tasks=state.tasks.filter(function(x){return x.id!==b.getAttribute("data-del");});
+   save();renderAll();toast("Borrado 🗑");});});}
+function renderTasks(){
+ var list=state.tasks.filter(function(t){
+  if(filter==="hoy")return t.date===todayStr();
+  if(filter==="semana")return t.date>=todayStr()&&t.date<=addDaysStr(6);
+  if(filter==="examenes")return t.type==="examen"||t.type==="entrega";
+  if(filter==="completadas")return t.done;return true;});
+ var w={alta:0,media:1,baja:2};
+ list.sort(function(a,b){if(a.done!==b.done)return a.done?1:-1;
+  if(groupBy==="prioridad"&&w[a.priority]!==w[b.priority])return w[a.priority]-w[b.priority];
+  if(a.date!==b.date)return a.date<b.date?-1:1;return w[a.priority]-w[b.priority];});
+ var empties={todas:"No tienes nada apuntado. ¡Añade tu primera tarea o examen! ✏️",
+  hoy:"Nada para hoy. ¡Día libre o adelanta algo de mañana! 🎈",
+  semana:"Sin nada esta semana. Añade deberes y exámenes. 📅",
+  examenes:"No hay exámenes ni entregas apuntados. 📝",
+  completadas:"Aún no has completado nada. ¡Lo primero da trofeo! 🏆"};
+ $("taskEmpty").textContent=empties[filter];
+ $("taskEmpty").style.display=list.length?"none":"block";
+ var html="",lastGroup=null;
+ list.forEach(function(t){
+  var g=groupBy==="asignatura"?subj(t.subject).icon+" "+t.subject
+   :groupBy==="prioridad"?(t.priority==="alta"?"🔴 Prioridad alta":t.priority==="media"?"🟠 Prioridad media":"🟢 Prioridad baja")
+   :(t.done?"✔ Completadas":fmtDate(t.date)==="Hoy"?"📍 Hoy":fmtDate(t.date)==="Mañana"?"⏭️ Mañana":t.date<todayStr()?"⚠ Atrasadas":"📅 "+fmtDate(t.date));
+  if(g!==lastGroup){html+='<h3 class="group-title">'+esc(g)+"</h3>";lastGroup=g;}
+  html+=taskHTML(t);});
+ $("taskList").innerHTML=html;bindTaskButtons($("taskList"));}
+$("taskSubject").innerHTML=SUBJECTS.map(function(s){return "<option>"+esc(s.name)+"</option>";}).join("");
+$("taskDate").value=todayStr();
+$("taskForm").addEventListener("submit",function(e){e.preventDefault();
+ var title=$("taskTitle").value.trim();if(!title)return;
+ state.tasks.push({id:uid(),title:title,type:$("taskType").value,subject:$("taskSubject").value,
+  date:$("taskDate").value||todayStr(),priority:$("taskPriority").value,
+  points:parseInt($("taskDifficulty").value,10),done:false});
+ save();$("taskTitle").value="";checkTrophies();renderAll();
+ toast("✅ Añadido al calendario. ¡Tú puedes!");});
+Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
+ b.addEventListener("click",function(){filter=b.getAttribute("data-filter");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(x){x.classList.toggle("on",x===b);});
+  renderTasks();});});
+Array.prototype.forEach.call(document.querySelectorAll("[data-group]"),function(b){
+ b.addEventListener("click",function(){groupBy=b.getAttribute("data-group");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-group]"),function(x){x.classList.toggle("on",x===b);});
+  renderTasks();});});
+
+/* ---------- Calendario ---------- */
+var calView="mes",calCursor=new Date(),selDate=todayStr();
+function tasksOn(ds){return state.tasks.filter(function(t){return t.date===ds;})
+ .sort(function(a,b){return (a.done===b.done)?0:(a.done?1:-1);});}
+function chipHTML(t){var s=subj(t.subject);
+ return '<span class="cal-chip'+(t.done?" done":"")+'" style="background:'+s.color+'">'+
+  (t.type==="examen"?"📝 ":t.type==="entrega"?"📦 ":"")+esc(t.title)+"</span>";}
+function renderCalendar(){
+ var body=$("calBody");
+ if(calView==="mes"){
+  var y=calCursor.getFullYear(),mo=calCursor.getMonth();
+  $("calTitle").textContent=calCursor.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+  var first=new Date(y,mo,1),startOffset=(first.getDay()+6)%7,start=new Date(y,mo,1-startOffset);
+  var html='<div class="cal-grid">'+["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(function(d){
+   return '<div class="cal-dow">'+d+"</div>";}).join("");
+  for(var i=0;i<42;i++){var d=new Date(start);d.setDate(start.getDate()+i);
+   var ds=dateStr(d),ts=tasksOn(ds);
+   html+='<button type="button" class="cal-day'+(d.getMonth()!==mo?" other":"")+(ds===todayStr()?" today":"")+(ds===selDate?" sel":"")+'" data-day="'+ds+'" aria-label="'+ds+'">'+
+    '<span class="cal-num">'+d.getDate()+(ds===todayStr()?'<span class="hoy">HOY</span>':"")+"</span>"+
+    ts.slice(0,3).map(chipHTML).join("")+
+    (ts.length>3?'<span class="cal-more">+'+(ts.length-3)+" más</span>":"")+
+    '<span class="dots">'+ts.slice(0,5).map(function(t){return '<span class="dot" style="background:'+subj(t.subject).color+'"></span>';}).join("")+"</span></button>";}
+  body.innerHTML=html+"</div>";
+ }else{
+  var base=new Date(calCursor),off=(base.getDay()+6)%7,monday=new Date(base);monday.setDate(base.getDate()-off);
+  var sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+  $("calTitle").textContent=monday.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" – "+
+   sunday.toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"});
+  var html2='<div class="week-grid">';
+  for(var j=0;j<7;j++){var wd=new Date(monday);wd.setDate(monday.getDate()+j);
+   var wds=dateStr(wd),wts=tasksOn(wds);
+   html2+='<button type="button" class="week-day'+(wds===todayStr()?" today":"")+(wds===selDate?" sel":"")+'" data-day="'+wds+'">'+
+    "<h4>"+wd.toLocaleDateString("es-ES",{weekday:"short",day:"numeric"})+(wds===todayStr()?" · HOY":"")+"</h4>"+
+    (wts.length?wts.map(function(t){return '<span class="cal-chip'+(t.done?" done":"")+'" style="background:'+subj(t.subject).color+';display:block;margin-bottom:5px;white-space:normal">'+
+      (t.type==="examen"?"📝 ":t.type==="entrega"?"📦 ":"")+esc(t.title)+"</span>";}).join("")
+     :'<span class="empty" style="font-size:.85rem">Libre 🎈</span>')+"</button>";}
+  body.innerHTML=html2+"</div>";}
+ Array.prototype.forEach.call(body.querySelectorAll("[data-day]"),function(b){
+  b.addEventListener("click",function(){selDate=b.getAttribute("data-day");renderCalendar();});});
+ $("calLegend").innerHTML=SUBJECTS.map(function(s){
+  return "<span><i style=\"background:"+s.color+'"></i>'+s.icon+" "+esc(s.name)+"</span>";}).join("");
+ renderDayDetail();}
+function renderDayDetail(){
+ var d=parseDate(selDate),ts=tasksOn(selDate);
+ var title=d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+ $("dayDetail").innerHTML='<h3 style="font-size:1.25rem;text-transform:capitalize">📌 '+esc(title)+
+  (selDate===todayStr()?" (hoy)":"")+"</h3>"+
+  (ts.length?ts.map(taskHTML).join(""):'<p class="empty" style="margin-top:10px">Nada este día. 🎈</p>')+
+  '<button class="btn" type="button" id="addThatDay" style="margin-top:14px">➕ Añadir algo este día</button>';
+ bindTaskButtons($("dayDetail"));
+ $("addThatDay").addEventListener("click",function(){
+  $("taskDate").value=selDate;
+  document.getElementById("tareas").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){$("taskTitle").focus();},450);});}
+$("calPrev").addEventListener("click",function(){
+ if(calView==="mes")calCursor.setMonth(calCursor.getMonth()-1);else calCursor.setDate(calCursor.getDate()-7);
+ renderCalendar();});
+$("calNext").addEventListener("click",function(){
+ if(calView==="mes")calCursor.setMonth(calCursor.getMonth()+1);else calCursor.setDate(calCursor.getDate()+7);
+ renderCalendar();});
+$("calToday").addEventListener("click",function(){calCursor=new Date();selDate=todayStr();renderCalendar();});
+Array.prototype.forEach.call(document.querySelectorAll("[data-calview]"),function(b){
+ b.addEventListener("click",function(){calView=b.getAttribute("data-calview");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-calview]"),function(x){x.classList.toggle("on",x===b);});
+  renderCalendar();});});
+
+/* ---------- Pomodoro ---------- */
+var pomo={focusMin:25,breakMin:5,mode:"focus",total:25*60,left:25*60,timer:null,running:false,sound:true};
+var RING_C=2*Math.PI*112;$("ringFg").style.strokeDasharray=RING_C;
+function pomoRender(){
+ var m=Math.floor(pomo.left/60),s=pomo.left%60;
+ $("pomoTime").textContent=pad(m)+":"+pad(s);
+ $("pomoMode").textContent=pomo.mode==="focus"?"🎯 Enfoque":"☕ Descanso";
+ $("pomoState").textContent=pomo.running?"en marcha… ¡a concentrarse!":"en pausa";
+ $("pomoToggle").textContent=pomo.running?"⏸ Pausar":(pomo.mode==="focus"?"▶️ Empezar enfoque":"▶️ Empezar descanso");
+ $("ringFg").style.strokeDashoffset=RING_C*(1-(pomo.total?pomo.left/pomo.total:0));
+ $("pomoCount").textContent=state.pomodoros;
+ $("studyTotal").textContent=state.studyMin>=60?Math.floor(state.studyMin/60)+" h "+(state.studyMin%60)+" min":state.studyMin+" min";
+ var t="";for(var i=0;i<Math.min(state.pomodoros,14);i++)t+="🍅";$("tomatoes").textContent=t;}
+function beep(){if(!pomo.sound)return;
+ try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [523.25,659.25,783.99].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="sine";o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
+   var t0=ctx.currentTime+i*0.22;g.gain.setValueAtTime(0.0001,t0);
+   g.gain.exponentialRampToValueAtTime(0.18,t0+0.04);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.55);
+   o.start(t0);o.stop(t0+0.6);});}catch(e){}}
+function pomoSet(mode,minutes){pomo.mode=mode;pomo.total=minutes*60;pomo.left=pomo.total;
+ pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;pomoRender();}
+function pomoFinish(){beep();pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;
+ if(pomo.mode==="focus"){state.pomodoros++;state.daily.pomodoros++;
+  state.studyMin+=pomo.focusMin;logDay().min+=pomo.focusMin;save();confetti(70);
+  $("mascotSpeech").textContent="¡Sesión completada! Descansa, te lo has ganado ☕";
+  pomoSet("break",pomo.breakMin);gainXP(30,"sesión Pomodoro 🍅");
+  toast("☕ ¡A descansar "+pomo.breakMin+" minutos!");}
+ else{toast("🎯 Descanso terminado. ¿Otra sesión?");pomoSet("focus",pomo.focusMin);}
+ pomoRender();}
+$("pomoToggle").addEventListener("click",function(){
+ if(pomo.running){pomo.running=false;clearInterval(pomo.timer);pomo.timer=null;pomoRender();return;}
+ pomo.running=true;var endAt=Date.now()+pomo.left*1000;
+ pomo.timer=setInterval(function(){pomo.left=Math.max(0,Math.round((endAt-Date.now())/1000));
+  pomoRender();if(pomo.left<=0)pomoFinish();},250);pomoRender();});
+$("pomoReset").addEventListener("click",function(){pomoSet(pomo.mode,pomo.mode==="focus"?pomo.focusMin:pomo.breakMin);});
+$("breakBtn").addEventListener("click",function(){pomoSet("break",pomo.breakMin);});
+Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(b){
+ b.addEventListener("click",function(){var p=b.getAttribute("data-preset").split(",");
+  pomo.focusMin=+p[0];pomo.breakMin=+p[1];
+  $("customFocus").value=pomo.focusMin;$("customBreak").value=pomo.breakMin;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(x){x.classList.toggle("on",x===b);});
+  pomoSet("focus",pomo.focusMin);});});
+$("customForm").addEventListener("submit",function(e){e.preventDefault();
+ pomo.focusMin=Math.min(120,Math.max(1,parseInt($("customFocus").value,10)||25));
+ pomo.breakMin=Math.min(60,Math.max(1,parseInt($("customBreak").value,10)||5));
+ Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"),function(x){x.classList.remove("on");});
+ pomoSet("focus",pomo.focusMin);
+ toast("⏱ Tiempos guardados: "+pomo.focusMin+" min de enfoque y "+pomo.breakMin+" de descanso");});
+$("soundToggle").addEventListener("click",function(){pomo.sound=!pomo.sound;
+ this.textContent=pomo.sound?"🔔 Sonido: sí":"🔕 Sonido: no";
+ this.setAttribute("aria-pressed",pomo.sound?"true":"false");if(pomo.sound)beep();});
+
+/* ---------- Flashcards ---------- */
+var deckIdx=0,cardIdx=0;
+function curDeck(){return state.decks[deckIdx];}
+function renderDecks(){
+ if(deckIdx>=state.decks.length)deckIdx=0;
+ $("deckTabs").innerHTML=state.decks.map(function(d,i){
+  return '<button type="button" data-deck="'+i+'" class="'+(i===deckIdx?"on":"")+'">'+esc(d.name)+" ("+d.cards.length+")</button>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-deck]"),function(b){
+  b.addEventListener("click",function(){deckIdx=+b.getAttribute("data-deck");cardIdx=0;renderDecks();renderCard();});});
+ $("deckNameLabel").textContent=curDeck()?curDeck().name:"";}
+function renderCard(){
+ var d=curDeck();$("flipCard").classList.remove("flipped");
+ if(!d||!d.cards.length){$("cardQ").textContent="Este mazo está vacío";
+  $("cardA").textContent="Añade tu primera tarjeta con el formulario de al lado ➕";
+  $("cardPos").textContent="0 / 0";$("knownFill").style.width="0%";$("knownText").textContent="";return;}
+ if(cardIdx>=d.cards.length)cardIdx=0;if(cardIdx<0)cardIdx=d.cards.length-1;
+ var c=d.cards[cardIdx];$("cardQ").textContent=c.q;$("cardA").textContent=c.a;
+ $("cardPos").textContent=(cardIdx+1)+" / "+d.cards.length;
+ var known=d.cards.filter(function(x){return x.known;}).length;
+ $("knownFill").style.width=(known/d.cards.length*100)+"%";
+ $("knownText").textContent="Dominas "+known+" de "+d.cards.length+" tarjetas"+(known===d.cards.length?" 🎉 ¡Mazo dominado!":"");}
+function flip(){$("flipCard").classList.toggle("flipped");}
+$("flipCard").addEventListener("click",flip);
+$("flipCard").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("nextCard").addEventListener("click",function(){cardIdx++;renderCard();});
+$("prevCard").addEventListener("click",function(){cardIdx--;renderCard();});
+$("shuffleCard").addEventListener("click",function(){var d=curDeck();if(!d)return;
+ for(var i=d.cards.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=d.cards[i];d.cards[i]=d.cards[j];d.cards[j]=tmp;}
+ cardIdx=0;save();renderCard();toast("🔀 Mazo mezclado");});
+function review(known){var d=curDeck();if(!d||!d.cards.length)return;
+ d.cards[cardIdx].known=known;state.flashReviewed++;state.daily.flashcards++;save();
+ cardIdx++;renderCard();gainXP(2,known?"¡la sabías! 🃏":"repaso hecho 🃏");}
+$("knowBtn").addEventListener("click",function(){review(true);});
+$("dontKnowBtn").addEventListener("click",function(){review(false);});
+$("deleteCard").addEventListener("click",function(){var d=curDeck();if(!d||!d.cards.length)return;
+ d.cards.splice(cardIdx,1);save();renderDecks();renderCard();toast("Tarjeta borrada 🗑");});
+$("cardForm").addEventListener("submit",function(e){e.preventDefault();var d=curDeck();if(!d)return;
+ d.cards.push({id:uid(),q:$("newQ").value.trim(),a:$("newA").value.trim(),known:false});
+ save();$("newQ").value="";$("newA").value="";renderDecks();renderCard();toast("🃏 Tarjeta añadida");});
+$("deckForm").addEventListener("submit",function(e){e.preventDefault();
+ state.decks.push({id:uid(),name:$("newDeck").value.trim(),cards:[]});
+ deckIdx=state.decks.length-1;cardIdx=0;save();$("newDeck").value="";
+ checkTrophies();renderAll();toast("📚 Mazo creado");});
+$("deleteDeck").addEventListener("click",function(){
+ if(state.decks.length<=1){toast("Tiene que quedar al menos un mazo 📚");return;}
+ state.decks.splice(deckIdx,1);deckIdx=0;cardIdx=0;save();renderDecks();renderCard();toast("Mazo borrado 🗑");});
+
+/* ---------- Notas y horario ---------- */
+function renderNotes(){
+ if(document.activeElement!==$("notes"))$("notes").value=state.notes||"";
+ $("notesInfo").textContent=state.notes?("Guardado automáticamente · "+state.notes.trim().split(/\s+/).filter(Boolean).length+" palabras"):"";
+ $("schedule").innerHTML=DAYS.map(function(d){
+  return '<div class="day"><h3>'+d+'</h3><textarea data-day-name="'+d+'" placeholder="1ª hora…&#10;2ª hora…" aria-label="Horario del '+d+'">'+esc(state.schedule[d]||"")+"</textarea></div>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-day-name]"),function(ta){
+  ta.addEventListener("input",function(){state.schedule[ta.getAttribute("data-day-name")]=ta.value;save();});});}
+$("notes").addEventListener("input",function(){state.notes=this.value;save();
+ $("notesInfo").textContent="Guardado automáticamente · "+this.value.trim().split(/\s+/).filter(Boolean).length+" palabras";});
+
+/* ---------- Tienda y trofeos ---------- */
+function renderShop(){
+ $("shopGrid").innerHTML=SHOP.map(function(it){
+  var owned=!!state.owned[it.id];
+  var equipped=state.equipped[it.kind]===it.value;
+  var btn=equipped?'<button class="btn mint" disabled>✔ Equipado</button>'
+   :owned?'<button class="btn" data-equip="'+it.id+'">Equipar</button>'
+   :'<button class="btn sun" data-buy="'+it.id+'" '+(state.coins<it.cost?"disabled":"")+">Comprar · "+it.cost+" 🪙</button>";
+  return '<div class="shop-item"><div class="emo">'+it.emo+"</div><b>"+esc(it.name)+"</b><p>"+esc(it.desc)+"</p>"+btn+"</div>";}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
+  b.addEventListener("click",function(){
+   var it=SHOP.filter(function(x){return x.id===b.getAttribute("data-buy");})[0];
+   if(!it||state.coins<it.cost||state.owned[it.id])return;
+   state.coins-=it.cost;state.owned[it.id]=true;state.shopBuys++;
+   state.equipped[it.kind]=it.value;save();confetti(60);checkTrophies();renderAll();
+   toast("🛍️ ¡"+it.name+" comprado y equipado!");});});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-equip]"),function(b){
+  b.addEventListener("click",function(){
+   var it=SHOP.filter(function(x){return x.id===b.getAttribute("data-equip");})[0];if(!it)return;
+   state.equipped[it.kind]=it.value;save();renderAll();toast(it.emo+" "+it.name+" equipado");});});}
+function renderTrophies(){
+ var got=Object.keys(state.trophies).length;
+ $("trophySummary").textContent="Has ganado "+got+" de "+TROPHIES.length+" trofeos. "+
+  (got===TROPHIES.length?"¡Vitrina completa, leyenda! 👑":"Sigue así, el siguiente está cerca.");
+ $("trophyGrid").innerHTML=TROPHIES.map(function(t){
+  var has=!!state.trophies[t.id];
+  return '<div class="trophy'+(has?"":" locked")+'"><div class="medal">'+t.icon+"</div><b>"+esc(t.name)+"</b><p>"+esc(t.desc)+
+   '</p><div class="state '+(has?"ok":"no")+'">'+(has?"✔ ¡Conseguido!":"🔒 Bloqueado")+"</div></div>";}).join("");}
+
+/* ---------- Padres ---------- */
+function renderParents(){
+ var lvl=levelOf(state.xp),got=Object.keys(state.trophies).length;
+ var pending=state.tasks.filter(function(t){return !t.done;}).length;
+ var nextExam=state.tasks.filter(function(t){return !t.done&&t.type==="examen"&&t.date>=todayStr();})
+  .sort(function(a,b){return a.date<b.date?-1:1;})[0];
+ $("parentsTitle").textContent="Mi progreso de estudio · Nivel "+lvl+" "+titleOf(lvl);
+ $("parentsSub").textContent="Racha de "+state.streak+" días · "+state.xp+" XP en total"+
+  (nextExam?" · Próximo examen: "+nextExam.title+" ("+fmtDate(nextExam.date)+")":" · Sin exámenes próximos apuntados");
+ var mins=state.studyMin,mtime=mins>=60?Math.floor(mins/60)+" h "+(mins%60)+" min":mins+" min";
+ var cards=[["⏱️",mtime,"tiempo de enfoque (Pomodoro)"],["✅",state.tasksCompleted,"tareas y exámenes completados"],
+  ["🔥",state.streak+" días","racha de estudio"],["🏆",got+" / "+TROPHIES.length,"trofeos conseguidos"],
+  ["⭐",state.xp+" XP","experiencia total"],["🍅",state.pomodoros,"sesiones de concentración"],
+  ["🃏",state.flashReviewed,"flashcards repasadas"],["📌",pending,"cosas pendientes en el calendario"]];
+ $("parentStats").innerHTML=cards.map(function(c){
+  return '<div class="stat"><div class="ic ic-star">'+c[0]+"</div><div><b>"+c[1]+"</b><span>"+c[2]+"</span></div></div>";}).join("");
+ var days=[],max=1;
+ for(var i=6;i>=0;i--){var ds=addDaysStr(-i),entry=state.log[ds]||{min:0};
+  days.push({ds:ds,min:entry.min||0});if(entry.min>max)max=entry.min;}
+ $("weekBars").innerHTML=days.map(function(d){
+  var name=parseDate(d.ds).toLocaleDateString("es-ES",{weekday:"short"});
+  return '<div class="bar-col"><b>'+d.min+' min</b><div class="bar" style="height:'+Math.max(3,d.min/max*105)+'px"></div><small>'+name+(d.ds===todayStr()?" · hoy":"")+"</small></div>";}).join("");
+ $("subjProgress").innerHTML=SUBJECTS.map(function(s){
+  var all=state.tasks.filter(function(t){return t.subject===s.name;});
+  var done=all.filter(function(t){return t.done;}).length;
+  var pct=all.length?Math.round(done/all.length*100):0;
+  return '<div class="subj-row"><b>'+s.icon+" "+esc(s.name)+'</b><div class="subj-bar"><div class="subj-fill" style="width:'+pct+"%;background:"+s.color+'"></div></div><span class="empty">'+done+" / "+all.length+" hechas</span></div>";}).join("");
+ var won=TROPHIES.filter(function(t){return state.trophies[t.id];});
+ $("parentTrophies").innerHTML=won.map(function(t){return '<span class="chip"><i>'+t.icon+"</i>"+esc(t.name)+"</span>";}).join("");
+ $("parentTrophiesEmpty").textContent=won.length?"":"Todavía sin trofeos: el primero llega completando una tarea.";}
+function renderAll(){renderPanel();renderMissions();renderTasks();renderCalendar();
+ renderDecks();renderCard();renderNotes();renderShop();renderTrophies();renderParents();pomoRender();}
+
+/* ---------- Adjunta tu tema: resumen en el navegador ---------- */
+var STOP={};("el la los las un una unos unas de del al en y o u que es son se su sus con por para como más mas pero si no lo le les ya este esta estos estas esto ese esa eso aquel aquella entre sobre desde hasta cuando donde quien quienes cual cuales porque también tambien muy sin ni ha han he hay ser estar está estan fue fueron tiene tienen puede pueden debe deben hace hacen cada otro otra otros otras mismo misma todo toda todos todas así asi tan tanto parte forma caso ejemplo vez años año día dias tiempo vez entre dos tres primero primera segundo uso usado usa mediante dentro fuera antes después despues durante según segun contra hacia ante bajo tras").split(" ").forEach(function(w){STOP[w]=1;});
+function normWord(w){return w.toLowerCase().replace(/[^a-záéíóúüñ]/gi,"");}
+function splitSentences(text){
+ var clean=text.replace(/\s+/g," "),parts=[],re=/[^.!?]+[.!?]+/g,m;
+ while((m=re.exec(clean))!==null)parts.push(m[0].trim());
+ if(!parts.length)parts=[clean.trim()];
+ return parts.filter(function(s){return s.length>35&&s.length<420;});}
+function analyzeTopic(raw,title){
+ var lines=raw.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+ var headings=[],sections=[],current={head:"Ideas principales",lines:[]};
+ lines.forEach(function(l){
+  var isHead=l.length>=3&&l.length<=70&&!/[.,;]$/.test(l)&&
+   (/^\d+(\.\d+)*[.)-]?\s+\S/.test(l)||/^[A-ZÁÉÍÓÚÑ0-9 ,:()-]+$/.test(l)||/^#{1,3}\s/.test(l)||(/^[A-ZÁÉÍÓÚÑ]/.test(l)&&l.split(" ").length<=7&&!/[.!?]$/.test(l)));
+  if(isHead&&current.lines.length>=0&&(sections.length||current.lines.length)){
+   sections.push(current);current={head:l.replace(/^#{1,3}\s*/,""),lines:[]};headings.push(current.head);}
+  else current.lines.push(l);});
+ sections.push(current);
+ sections=sections.filter(function(s){return s.lines.join(" ").length>60;});
+ var sentences=splitSentences(raw);
+ if(sentences.length<3)sentences=lines.filter(function(l){return l.length>35;});
+ var freq={};
+ raw.toLowerCase().split(/[^a-záéíóúüñ]+/i).forEach(function(w){
+  w=normWord(w);if(w.length>3&&!STOP[w])freq[w]=(freq[w]||0)+1;});
+ var vocab=Object.keys(freq).filter(function(w){return freq[w]>=2;})
+  .sort(function(a,b){return freq[b]-freq[a]||b.length-a.length;}).slice(0,12);
+ if(vocab.length<10){var extra=Object.keys(freq).filter(function(w){return vocab.indexOf(w)<0&&w.length>=6;})
+  .sort(function(a,b){return freq[b]-freq[a]||b.length-a.length;});
+  vocab=vocab.concat(extra).slice(0,12);}
+ function score(s){var sc=0,words=s.toLowerCase().split(/[^a-záéíóúüñ]+/i);
+  words.forEach(function(w){w=normWord(w);if(freq[w])sc+=Math.min(freq[w],6);});
+  if(/\b(es|son|se llama|consiste|significa|porque|por tanto|en resumen|importante|principal)\b/i.test(s))sc+=14;
+  return sc/Math.max(6,words.length);}
+ var ranked=sentences.map(function(s,i){return{s:s,i:i,sc:score(s)};}).sort(function(a,b){return b.sc-a.sc;});
+ var keyIdeas=ranked.slice(0,Math.min(6,Math.max(3,Math.ceil(sentences.length/4))))
+  .sort(function(a,b){return a.i-b.i;}).map(function(x){return x.s;});
+ var sectionSummaries;
+ if(sections.length>=2){
+  sectionSummaries=sections.slice(0,8).map(function(sec){
+   var ss=splitSentences(sec.lines.join(" "));
+   var top=ss.map(function(s,i){return{s:s,i:i,sc:score(s)};}).sort(function(a,b){return b.sc-a.sc;})
+    .slice(0,2).sort(function(a,b){return a.i-b.i;}).map(function(x){return x.s;});
+   return{head:sec.head,points:top.length?top:[sec.lines.join(" ").slice(0,260)]};});
+ }else{
+  var third=Math.ceil(ranked.length/3)||1,parts=[[],[],[]];
+  ranked.slice(0,9).forEach(function(x){parts[Math.min(2,Math.floor(x.i/Math.max(1,sentences.length/3)))].push(x);});
+  sectionSummaries=parts.map(function(p,i){
+   return{head:["Primera parte","Parte central","Parte final"][i],
+    points:p.sort(function(a,b){return a.i-b.i;}).slice(0,3).map(function(x){return x.s;})};})
+   .filter(function(s){return s.points.length;});}
+ function sentenceWith(term){
+  var re=new RegExp("\\b"+term+"\\b","i");
+  var found=sentences.filter(function(s){return re.test(s);});
+  return found.sort(function(a,b){return score(b)-score(a);})[0]||"";}
+ var quiz=[],used={};
+ vocab.forEach(function(term){
+  if(quiz.length>=6)return;var sent=sentenceWith(term);
+  if(!sent||used[sent])return;used[sent]=1;
+  var cloze=sent.replace(new RegExp("\\b"+term+"\\b","i"),"________");
+  if(cloze===sent)return;
+  var distractors=vocab.filter(function(v){return v!==term;}).slice(0,8)
+   .sort(function(){return Math.random()-.5;}).slice(0,3);
+  if(distractors.length<2)return;
+  var opts=distractors.concat([term]).sort(function(){return Math.random()-.5;});
+  quiz.push({q:"Completa: "+cloze,options:opts,answer:term});});
+ var openQs=vocab.slice(0,4).map(function(term,i){
+  var templates=["¿Qué es «"+term+"» y qué papel tiene en este tema?",
+   "Explica con tus palabras qué significa «"+term+"».",
+   "¿Por qué es importante «"+term+"»? Pon un ejemplo del tema.",
+   "Relaciona «"+term+"» con otra idea principal del tema."];
+  return{q:templates[i%templates.length],a:sentenceWith(term)||"Busca «"+term+"» en el resumen y explícalo con tus palabras."};});
+ if(keyIdeas.length)openQs.push({q:"Resume el tema «"+title+"» en tres frases con tus propias palabras.",
+  a:keyIdeas.slice(0,3).join(" ")});
+ var cards=vocab.slice(0,10).map(function(term){
+  var sent=sentenceWith(term);
+  return{id:uid(),q:"¿Qué sabes de «"+term+"»?",a:sent||("Palabra clave del tema "+title),known:false};})
+  .filter(function(c){return c.a.length>20;});
+ return{title:title,wordCount:raw.trim().split(/\s+/).filter(Boolean).length,
+  sections:sectionSummaries,keyIdeas:keyIdeas,vocab:vocab,quiz:quiz,openQs:openQs,cards:cards};}
+var lastQuiz=null,quizAnswered={};
+function renderTopicResult(r){
+ lastQuiz=r;quizAnswered={};
+ var html='<div class="summary"><h3>📝 Resumen de «'+esc(r.title)+"»</h3>"+
+  '<p class="empty">Generado en tu navegador a partir de '+r.wordCount+" palabras de tu texto.</p>";
+ r.sections.forEach(function(sec){
+  html+="<h3>"+esc(sec.head)+"</h3><ul>"+sec.points.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ul>";});
+ html+="<h3>💡 Ideas principales</h3><ol>"+r.keyIdeas.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+"</ol>";
+ html+="<h3>🔑 Vocabulario clave</h3><div class=\"vocab\">"+r.vocab.map(function(v){return "<span>"+esc(v)+"</span>";}).join("")+"</div>";
+ html+="<h3>❓ Preguntas para repasar</h3>"+r.openQs.map(function(o){
+  return "<details><summary>"+esc(o.q)+"</summary><p><b>Respuesta orientativa:</b> "+esc(o.a)+"</p></details>";}).join("");
+ if(r.quiz.length){
+  html+="<h3>🎮 Test rápido (cada acierto: +5 XP)</h3>"+r.quiz.map(function(q,qi){
+   return '<div class="quiz-q"><b>'+(qi+1)+". "+esc(q.q)+'</b><div class="quiz-opts">'+
+    q.options.map(function(op){return '<button type="button" data-quiz="'+qi+'" data-opt="'+esc(op)+'">'+esc(op)+"</button>";}).join("")+
+    '</div><p class="empty" id="quizFeed'+qi+'" style="margin-top:8px"></p></div>';}).join("")+
+   '<p style="margin-top:14px;font-weight:900" id="quizScore"></p>';}
+ html+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">'+
+  '<button class="btn mint" type="button" id="gotoDeck">🃏 Repasar las flashcards creadas</button>'+
+  '<button class="btn ghost" type="button" id="copySummary">📋 Copiar el resumen</button></div></div>';
+ $("topicResult").innerHTML=html;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-quiz]"),function(b){
+  b.addEventListener("click",function(){
+   var qi=+b.getAttribute("data-quiz");if(quizAnswered[qi]!==undefined)return;
+   var q=lastQuiz.quiz[qi],ok=b.getAttribute("data-opt")===q.answer;
+   quizAnswered[qi]=ok;
+   Array.prototype.forEach.call(document.querySelectorAll('[data-quiz="'+qi+'"]'),function(x){
+    x.disabled=true;
+    if(x.getAttribute("data-opt")===q.answer)x.classList.add("right");
+    else if(x===b)x.classList.add("wrong");});
+   $("quizFeed"+qi).textContent=ok?"✅ ¡Correcto! +5 XP":"❌ Era «"+q.answer+"». ¡A la próxima!";
+   if(ok){state.quizCorrect++;save();gainXP(5,"acierto en el test 🎮");}
+   var done=Object.keys(quizAnswered).length;
+   if(done===lastQuiz.quiz.length){
+    var hits=Object.keys(quizAnswered).filter(function(k){return quizAnswered[k];}).length;
+    state.quizzes++;if(hits===lastQuiz.quiz.length)state.quizPerfect++;
+    save();confetti(hits===lastQuiz.quiz.length?100:45);
+    $("quizScore").textContent="🏁 Resultado: "+hits+" / "+lastQuiz.quiz.length+
+     (hits===lastQuiz.quiz.length?" ¡PERFECTO! 🌟":hits>=lastQuiz.quiz.length/2?" ¡Muy bien! 💪":" Repasa el resumen y reinténtalo 📚");
+    checkTrophies();renderAll();}
+  });});
+ $("gotoDeck").addEventListener("click",function(){
+  document.getElementById("flashcards").scrollIntoView({behavior:"smooth"});});
+ $("copySummary").addEventListener("click",function(){
+  var txt="Resumen de "+r.title+"\n\n"+r.sections.map(function(s){
+   return s.head+"\n"+s.points.map(function(p){return "- "+p;}).join("\n");}).join("\n\n")+
+   "\n\nIdeas principales:\n"+r.keyIdeas.map(function(p,i){return (i+1)+". "+p;}).join("\n")+
+   "\n\nVocabulario: "+r.vocab.join(", ");
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast("📋 Resumen copiado");});
+  else toast("Tu navegador no permite copiar automáticamente");});}
+$("topicForm").addEventListener("submit",function(e){e.preventDefault();
+ var raw=$("topicText").value.trim();
+ if(raw.length<240){toast("📚 Pega un texto más largo (al menos un par de párrafos) para resumirlo bien");return;}
+ var title=$("topicTitle").value.trim()||"Mi tema";
+ var r=analyzeTopic(raw,title);
+ state.summaries++;if(state.daily.summaries===undefined)state.daily.summaries=0;
+ state.daily.summaries++;
+ if(r.cards.length){
+  var deckName="📚 "+title;
+  var existing=state.decks.filter(function(d){return d.name===deckName;})[0];
+  if(existing)existing.cards=r.cards;else state.decks.push({id:uid(),name:deckName,cards:r.cards});
+  deckIdx=state.decks.length-1;if(existing)deckIdx=state.decks.indexOf(existing);cardIdx=0;}
+ save();renderTopicResult(r);confetti(60);
+ $("mascotSpeech").textContent="¡Resumen listo! Haz el test y repasa las flashcards 📚";
+ gainXP(25,"resumen creado 📚");
+ $("topicResult").scrollIntoView({behavior:"smooth",block:"start"});});
+$("topicExample").addEventListener("click",function(){
+ $("topicTitle").value="Biología · La célula";
+ $("topicText").value="La célula\nLa célula es la unidad básica de la vida. Todos los seres vivos están formados por células, desde las bacterias más pequeñas hasta las plantas y los animales. La célula realiza las tres funciones vitales: nutrición, relación y reproducción.\n\nPartes de la célula\nLa membrana celular rodea la célula y controla qué sustancias entran y salen. El citoplasma es el interior gelatinoso donde se encuentran los orgánulos. El núcleo guarda el ADN, que contiene la información genética con las instrucciones para fabricar proteínas.\n\nLos orgánulos\nLa mitocondria produce la energía que la célula necesita para funcionar, por eso se la llama la central energética. El cloroplasto solo existe en las células vegetales y realiza la fotosíntesis, fabricando alimento con la luz del sol. Los ribosomas fabrican las proteínas siguiendo las instrucciones del ADN.\n\nTipos de células\nLas células procariotas no tienen núcleo definido, como ocurre en las bacterias. Las células eucariotas sí tienen núcleo y orgánulos, como las células de los animales y las plantas. En resumen, la célula es la unidad básica de la vida y cada orgánulo cumple una función importante para que el ser vivo funcione.";
+ toast("📚 Ejemplo cargado: pulsa «Crear resumen y preguntas»");});
+
+/* extracción de texto de archivos (txt/md/pdf) en el navegador */
+function decodePdfString(s){
+ return s.replace(/\\([nrtbf()\\])/g,function(m,c){return {n:"\n",r:"",t:" ",b:"",f:"","(":"(",")":")","\\":"\\"}[c];})
+  .replace(/\\([0-7]{1,3})/g,function(m,o){return String.fromCharCode(parseInt(o,8));});}
+function pdfTextFromContent(content){
+ var out=[];
+ var re=/\((?:\\.|[^\\()])*\)\s*(?:Tj|'|")|\[(?:[^\]]|\](?!\s*TJ))*\]\s*TJ|<([0-9A-Fa-f\s]+)>\s*Tj/g,m;
+ while((m=re.exec(content))!==null){
+  if(m[1]){var hex=m[1].replace(/\s+/g,""),str="";
+   for(var i=0;i+1<hex.length;i+=2)str+=String.fromCharCode(parseInt(hex.substr(i,2),16));
+   out.push(str.replace(/\0/g,""));}
+  else{var parts=m[0].match(/\((?:\\.|[^\\()])*\)/g)||[];
+   out.push(parts.map(function(p){return decodePdfString(p.slice(1,-1));}).join(""));}}
+ return out.join(" ");}
+function inflateBytes(bytes){
+ if(typeof DecompressionStream==="undefined")return Promise.reject(new Error("sin soporte"));
+ var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+ return new Response(stream).arrayBuffer();}
+function extractPdf(file){
+ return file.arrayBuffer().then(function(buf){
+  var bytes=new Uint8Array(buf),latin="";
+  for(var i=0;i<bytes.length;i+=8192)latin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  var streams=[],re=/stream\r?\n/g,m;
+  while((m=re.exec(latin))!==null){
+   var start=m.index+m[0].length,end=latin.indexOf("endstream",start);
+   if(end>start)streams.push(bytes.subarray(start,end));}
+  if(!streams.length)return pdfTextFromContent(latin);
+  return Promise.all(streams.map(function(st){
+   return inflateBytes(st).then(function(ab){
+    var u=new Uint8Array(ab),s="";
+    for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+    return pdfTextFromContent(s);}).catch(function(){
+    var s="";for(var i=0;i<st.length;i+=8192)s+=String.fromCharCode.apply(null,st.subarray(i,i+8192));
+    return pdfTextFromContent(s);});}))
+   .then(function(parts){return parts.join("\n");});});}
+function handleFile(file){
+ if(!file)return;
+ $("fileInfo").textContent="⏳ Leyendo «"+file.name+"»…";
+ var isPdf=/\.pdf$/i.test(file.name)||file.type==="application/pdf";
+ var promise=isPdf?extractPdf(file):file.text();
+ promise.then(function(text){
+  text=(text||"").replace(/[ \t]+/g," ").trim();
+  if(text.length<120)throw new Error("poco texto");
+  $("topicText").value=text;
+  if(!$("topicTitle").value)$("topicTitle").value=file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
+  $("fileInfo").textContent="✅ «"+file.name+"» cargado ("+text.trim().split(/\s+/).length+" palabras). Pulsa «Crear resumen y preguntas».";
+ }).catch(function(){
+  $("fileInfo").textContent="⚠️ No pude sacar texto de ese archivo"+(isPdf?" (puede ser un PDF escaneado, como una foto)":"")+". Pega el texto del tema en la caja de abajo y funcionará igual.";});}
+$("fileBtn").addEventListener("click",function(){$("topicFile").click();});
+$("topicFile").addEventListener("change",function(){handleFile(this.files[0]);});
+var dz=$("dropZone");
+["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over");});});
+dz.addEventListener("drop",function(e){if(e.dataTransfer.files.length)handleFile(e.dataTransfer.files[0]);});
+
+/* ---------- Reinicio e inicio ---------- */
+$("resetBtn").addEventListener("click",function(){$("modalBack").classList.add("open");});
+$("modalCancel").addEventListener("click",function(){$("modalBack").classList.remove("open");});
+$("modalConfirm").addEventListener("click",function(){
+ try{localStorage.removeItem(KEY);}catch(e){}
+ state=seed();deckIdx=0;cardIdx=0;selDate=todayStr();calCursor=new Date();pendingChests=0;
+ save();$("modalBack").classList.remove("open");$("topicResult").innerHTML="";
+ renderAll();toast("↺ Progreso reiniciado. ¡A empezar la aventura!");});
+var SPEECH=["¡Hola! Soy tu compañero de estudio. ¿Empezamos con una tarea?",
+ "Un poquito cada día gana a un atracón el domingo 📅",
+ "Repasar con flashcards es de lo que mejor funciona 🃏",
+ "25 minutos sin móvil… ¡tú puedes! 🍅",
+ "Adjúntame un tema y te hago resumen, test y flashcards 📚",
+ "Cada XP cuenta. ¡A por el siguiente nivel! ⭐"];
+$("mascotSpeech").textContent=SPEECH[Math.floor(Math.random()*SPEECH.length)];
+renderAll();checkTrophies();renderAll();
+</script>
+</body>
+</html>
