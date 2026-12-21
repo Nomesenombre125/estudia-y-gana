@@ -1222,6 +1222,95 @@ main section{scroll-margin-top:132px}
  main section{scroll-margin-top:190px}
  .player-actions .btn{flex:1 1 150px}
 }
+
+/* ===== Minimalista: menos texto, tarjetas limpias, solo lo útil =====
+   Misma paleta única, cuarto solo en su apartado y horario entero. */
+:root{--radius:22px}
+.wrap{max-width:980px;padding:0 16px 40px}
+.card,.nav,.userbar,.player,.shop-item,.trophy,.day,.stat,.month-card,.note-card,.note-ro,.task-ro,.modal,.profile-menu{border-width:1px;box-shadow:none}
+.card{padding:18px}
+.sec-head{margin-bottom:10px}
+.sec-head h2{font-size:1.35rem}
+.sec-head p{font-size:.9rem;margin-top:1px}
+.grid2{gap:16px;margin-top:16px}
+main{padding-top:10px}
+.nav{padding:6px;border-radius:22px}
+.nav button{padding:7px 12px;font-size:.88rem;border-width:1px}
+.btn{padding:10px 16px;border-radius:14px;box-shadow:none}
+.btn.ghost{border-width:1px;padding:9px 14px}
+input,select,textarea{border-width:1px;border-radius:13px;padding:9px 12px;min-height:42px}
+label{font-size:.82rem;margin-bottom:4px}
+.filters{gap:6px;margin:14px 0 2px}
+.filters button,.seg button,.presets button,.deck-tabs button{padding:6px 12px;font-size:.88rem;border-width:1px}
+.group-title{margin:14px 0 0;font-size:1rem}
+.task{border-width:1px;border-radius:15px;padding:10px 12px;margin-top:8px;gap:10px}
+.check{width:34px;height:34px;border-width:2px}
+.badge{font-size:.72rem;padding:2px 8px;border-width:1px}
+.del,.edit-btn{border:0;background:transparent;font-size:.95rem;width:34px;height:34px;border-radius:10px;color:var(--muted);flex:0 0 auto}
+.del:hover,.edit-btn:hover{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--ink)}
+.time-btn{border-width:1px;padding:6px 10px;font-size:.8rem}
+/* Inicio limpio */
+.player-banner:has(.pb-motto:empty){height:12px;padding:0}
+.player-banner{min-height:0;height:36px;padding:6px 16px;font-size:.95rem;letter-spacing:.02em;justify-content:center}
+#playerBannerPattern{display:none}
+.pb-motto{font-family:var(--display);font-weight:800}
+.player-in{padding:20px;gap:20px}
+.mascot-box{width:132px}
+#mascot{width:124px}
+.speech,.profile-motto,#recentEmpty{display:none!important}
+.player-greet{font-size:1.55rem}
+.player-sub{margin-bottom:10px;font-size:.92rem}
+.xp-row{margin-top:12px}
+.xp-big{font-size:1.7rem}
+.xpbar{height:14px;border-width:1px}
+.goal-box{margin-top:12px;border-width:1px;border-radius:15px;padding:10px 12px}
+.player-actions{margin-top:12px;gap:8px}
+.banner{margin-top:16px;padding:16px 18px;border-radius:22px;box-shadow:none;gap:12px}
+.banner b{font-size:1.25rem}
+.banner .b-ic{padding:9px;border-radius:13px}
+.banner .b-ic svg{width:24px;height:24px}
+.home-class{margin-top:16px;border-width:1px;border-radius:22px;padding:16px 18px;box-shadow:none}
+.home-class h3{font-size:1.3rem}
+.quick{gap:6px;margin-top:12px}
+.quick button{border-width:1px;border-radius:13px;padding:10px 4px;font-size:.86rem}
+.trophy-strip{margin-top:10px;padding:8px 12px}
+.today-row{border-radius:13px;padding:9px 12px}
+.mission{padding:5px 0}
+/* Añadir tarea desde Tareas */
+.task-add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;align-items:end}
+.task-add .ta-more{grid-column:1/-1;border:0;background:transparent;padding:0;margin:0}
+.task-add .ta-more summary{font-weight:900;color:var(--muted);font-size:.86rem;cursor:pointer;padding:2px 0}
+.task-add .ta-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.ta-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;grid-column:1/-1}
+.ta-quick button{border:1px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:5px 12px;font-family:var(--display);font-weight:700;font-size:.84rem}
+.ta-quick button.on{background:linear-gradient(90deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+.ta-quick .sp{flex:1}
+.task-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.task-tools input{flex:1;min-width:180px}
+#taskSummary{font-weight:900;color:var(--muted);font-size:.88rem;white-space:nowrap}
+.notify-row{margin-top:0}
+.notify-row .btn{padding:6px 12px;font-size:.84rem}
+@media(max-width:860px){.task-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.task-add .ta-main{grid-column:1/-1}.task-add #taskSubmit{grid-column:1/-1}}
+@media(max-width:640px){.wrap{padding:0 10px 40px}.card{padding:14px}
+.player-in{padding:16px;gap:10px}.task-add .ta-more-grid{grid-template-columns:1fr}
+.nav button{font-size:.66rem;padding:6px 2px}.banner{padding:14px}}
+/* resto de pestañas, más aire y menos ruido */
+.now-hero{padding:16px 18px;border-radius:22px;box-shadow:none;margin-bottom:14px}
+.now-hero h3{font-size:clamp(1.3rem,4vw,1.7rem)}
+.parents-hero{padding:18px;border-radius:22px;box-shadow:none;margin-bottom:16px}
+.parent-stats{gap:10px;margin-bottom:16px}
+.stat{border-width:1px;border-radius:18px;padding:12px}
+.shop,.trophies{gap:10px}
+.shop-item,.trophy{border-width:1px;border-radius:20px;padding:14px}
+.editor-sec{margin-top:20px;padding-top:16px}
+.footer{margin-top:28px}
+.legend{display:none}
+.cal-day{border-width:1px;min-height:80px}
+.week-day{border-width:1px}
+details{border-width:1px}
+.notice{border-width:1px;padding:10px 14px;margin-bottom:12px}
+.drop{border-width:2px;padding:16px}
 </style>
 </head>
 <body>
@@ -1232,12 +1321,12 @@ main section{scroll-margin-top:132px}
 <button class="profile-circle" type="button" id="profileCircle" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="Abrir menú de perfil"><span id="profileCircleFace" aria-hidden="true">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="profileCirclePet" aria-hidden="true"></span></button>
 <div class="profile-menu" id="profileMenu" role="menu" aria-label="Menú de perfil" hidden>
 <div class="pm-head" id="pmHead"><span class="pm-ava" id="pmAvatar" aria-hidden="true"><span id="pmAvatarFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pmAvatarPet"></span></span><span style="min-width:0"><b id="pmName">Tu perfil</b><small id="pmCourse">Sin contraseña</small><small id="pmMotto"></small></span></div>
-<button class="pm-item" type="button" role="menuitem" id="editProfileBtn"><span class="pm-ic">🎨</span><span>Personalizar perfil<small>Apodo, frase, banner, marco, tema, letra, meta y más</small></span></button>
-<button class="pm-item" type="button" role="menuitem" id="menuRoomBtn"><span class="pm-ic">🏠</span><span>Mi personaje y mi cuarto<small>Personaliza, elige escenario y mira tus trofeos en 3D</small></span></button>
-<button class="pm-item" type="button" role="menuitem" id="changeUserBtn"><span class="pm-ic">🔄</span><span>Cambiar de usuario<small>Entra con otro nombre, sin contraseña</small></span></button>
-<button class="pm-item" type="button" role="menuitem" id="menuParentsBtn"><span class="pm-ic">❤️</span><span>Vista de padres<small>Tu nombre, curso, horario y apuntes</small></span></button>
+<button class="pm-item" type="button" role="menuitem" id="editProfileBtn"><span class="pm-ic">🎨</span><span>Personalizar perfil</span></button>
+<button class="pm-item" type="button" role="menuitem" id="menuRoomBtn"><span class="pm-ic">🏠</span><span>Mi personaje y mi cuarto</span></button>
+<button class="pm-item" type="button" role="menuitem" id="changeUserBtn"><span class="pm-ic">🔄</span><span>Cambiar de usuario</span></button>
+<button class="pm-item" type="button" role="menuitem" id="menuParentsBtn"><span class="pm-ic">❤️</span><span>Vista de padres</span></button>
 <button class="pm-item" type="button" role="menuitem" id="menuNotifyBtn"><span class="pm-ic">🔔</span><span>Avisos<small id="menuNotifyState">Aviso 1 hora antes de cada tarea con hora</small></span></button>
-<button class="pm-item danger" type="button" role="menuitem" id="menuResetBtn"><span class="pm-ic">↺</span><span>Reiniciar progreso<small>Borra XP, tareas, apuntes y trofeos</small></span></button>
+<button class="pm-item danger" type="button" role="menuitem" id="menuResetBtn"><span class="pm-ic">↺</span><span>Reiniciar progreso</span></button>
 </div></div></div>
 <nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2M19 18v2"/></svg>Mi cuarto</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
 <section class="tabpanel on" id="inicio">
@@ -1258,13 +1347,13 @@ main section{scroll-margin-top:132px}
 </div></div></div>
 <button type="button" class="banner" data-goto="tema">
 <span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-<span><b>Adjunta tu tema</b><span class="sub">Archivo o texto → resumen, preguntas, test y flashcards al momento.</span></span>
+<span><b>Adjunta tu tema</b><span class="sub">Resumen, preguntas, test y tarjetas.</span></span>
 </button>
 <div class="home-class" id="homeClass"></div>
 <div class="grid2">
 <div class="card"><div class="sec-head"><h2>Misiones de hoy</h2><span class="count-chip" id="missionsCount">0/4</span></div>
-<p class="card-sub">Complétalas y reclama su XP extra.</p><div id="missions"></div></div>
-<div class="card"><div class="sec-head"><h2 id="todayTitle">Hoy</h2></div>
+<div id="missions"></div></div>
+<div class="card"><div class="sec-head"><h2 id="todayTitle">Hoy</h2><button class="btn" type="button" id="homeAddTask">➕ Nueva tarea</button></div>
 <div class="today-list" id="todayList"></div>
 <div class="quick">
 <button type="button" data-goto="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button>
@@ -1274,11 +1363,11 @@ main section{scroll-margin-top:132px}
 </div>
 <button type="button" class="trophy-strip" data-goto="cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span><span id="statTrophies">0</span> trofeos en tu cuarto 3D · entrar</span></button>
 <div class="recent" id="recentTrophies"></div>
-<p class="empty" id="recentEmpty" style="margin-top:10px;font-size:.9rem">Todavía ninguno… ¡completa tu primera tarea y estrena tu cuarto!</p>
+<p class="empty" id="recentEmpty"></p>
 </div></div>
-</section><section class="tabpanel" id="tema"><div class="sec-head"><div><h2>Adjunta tu tema</h2><p>Pega el texto del tema o sube un archivo y consigue resumen, ideas clave, vocabulario, preguntas, un test y flashcards automáticas.</p></div></div>
+</section><section class="tabpanel" id="tema"><div class="sec-head"><div><h2>Adjunta tu tema</h2><p>Archivo o texto → resumen, preguntas, test y tarjetas.</p></div></div>
 <div class="card">
-<div class="notice">🌐 <b>En esta web pública el resumen se genera en tu navegador</b>, analizando tu texto al momento, sin enviarlo a ningún servidor. La IA completa que redacta resúmenes y preguntas a medida está en la versión de Muse.</div>
+<div class="notice">🌐 Se genera en tu navegador, sin enviar tu texto a ningún servidor.</div>
 <form id="topicForm" class="mini-form">
 <div><label for="topicTitle">Título del tema</label><input id="topicTitle" maxlength="60" placeholder="Ej.: Biología · La célula"></div>
 <div class="drop" id="dropZone">
@@ -1288,25 +1377,46 @@ main section{scroll-margin-top:132px}
 <input type="file" id="topicFile" accept=".txt,.md,.pdf,text/plain,application/pdf" hidden>
 <p class="empty" id="fileInfo" style="margin-top:8px"></p></div>
 <div><label for="topicText">…o pega aquí el texto del tema</label>
-<textarea id="topicText" rows="9" placeholder="Pega los apuntes o el texto del libro. Cuanto más completo, mejor resumen: apartados, ideas principales y vocabulario salen de tu propio texto."></textarea></div>
+<textarea id="topicText" rows="7" placeholder="Pega aquí los apuntes o el texto del libro."></textarea></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<button class="btn pink" type="submit">✨ Crear resumen y preguntas (+25 XP)</button>
+<button class="btn pink" type="submit">✨ Crear (+25 XP)</button>
 <button class="btn ghost" type="button" id="topicExample">Probar con un ejemplo</button>
 </div></form>
 <div id="topicResult" style="margin-top:22px"></div>
-</div></section><section class="tabpanel" id="tareas"><div class="sec-head"><div><h2>Mis tareas y exámenes</h2><p>Organizadas por fecha y hora, asignatura o prioridad. Pon hora a cada tarea, examen o entrega y te aviso 1 hora antes.</p></div></div>
+</div></section><section class="tabpanel" id="tareas"><div class="sec-head"><div><h2>Tareas</h2><p>Añade, completa y organiza. Con hora, aviso 1 h antes.</p></div></div>
 <div class="card">
-<div class="add-task-row"><button class="btn" type="button" data-goto="horario">🕐 Añadir desde Horario</button><p class="empty">Una sola forma de añadir tareas y apuntes: toca una clase en <b>Horario</b> y se abre su panel, donde puedes cambiar asignatura, día y hora.</p></div>
-<div class="notify-row"><span id="notifyState" aria-live="polite"></span><button class="btn ghost" type="button" id="notifyBtn" title="Aviso 1 hora antes de cada tarea con hora, si la web está abierta">🔔 Avisos</button></div>
+<form id="taskForm" class="task-add" autocomplete="off">
+<div class="ta-main"><label for="taskTitle">Nueva tarea</label><input id="taskTitle" maxlength="90" placeholder="¿Qué hay que hacer? Ej.: ejercicios 1-5"></div>
+<div><label for="taskSubject">Asignatura</label><select id="taskSubject"></select></div>
+<div><label for="taskDate">Día</label><input type="date" id="taskDate" aria-label="Día"></div>
+<div><label for="taskTime">Hora</label><input type="time" id="taskTime" aria-label="Hora"></div>
+<button class="btn" type="submit" id="taskSubmit">➕ Añadir</button>
+<div class="ta-quick" role="group" aria-label="Día rápido">
+<button type="button" data-quick-date="0">Hoy</button><button type="button" data-quick-date="1">Mañana</button><button type="button" data-quick-date="7">En una semana</button>
+<span class="sp"></span>
+<button type="button" id="taskCancelEdit" style="display:none">Cancelar edición</button>
+</div>
+<details class="ta-more"><summary>Más opciones</summary><div class="ta-more-grid">
+<div><label for="taskType">Tipo</label><select id="taskType"><option value="tarea">✅ Tarea</option><option value="examen">📝 Examen</option><option value="entrega">📦 Entrega</option></select></div>
+<div><label for="taskPriority">Prioridad</label><select id="taskPriority"><option value="baja">Baja</option><option value="media" selected>Media</option><option value="alta">Alta</option></select></div>
+<div><label for="taskPoints">Dificultad</label><select id="taskPoints"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
+</div></details>
+</form>
+<div class="task-tools">
+<input id="taskSearch" type="search" placeholder="🔎 Buscar…" aria-label="Buscar tareas">
+<span id="taskSummary" aria-live="polite"></span>
+<button class="btn ghost" type="button" id="taskUndo" style="display:none">↩ Deshacer borrado</button>
+<span class="notify-row"><span id="notifyState" aria-live="polite"></span><button class="btn ghost" type="button" id="notifyBtn" title="Aviso 1 hora antes de cada tarea con hora, si la web está abierta">🔔 Avisos</button></span>
+</div>
 <div class="filters" role="group" aria-label="Filtrar y agrupar tareas">
 <button type="button" data-filter="todas" class="on">Todas</button><button type="button" data-filter="hoy">Hoy</button>
-<button type="button" data-filter="semana">Esta semana</button><button type="button" data-filter="examenes">📝 Exámenes</button>
-<button type="button" data-filter="completadas">Completadas</button>
+<button type="button" data-filter="semana">Semana</button><button type="button" data-filter="examenes">Exámenes</button>
+<button type="button" data-filter="completadas">Hechas</button>
 <span style="flex:1"></span>
-<button type="button" data-group="fecha" class="on">📅 Por fecha</button><button type="button" data-group="asignatura">📚 Por asignatura</button><button type="button" data-group="prioridad">🚦 Por prioridad</button>
+<button type="button" data-group="fecha" class="on">Fecha</button><button type="button" data-group="asignatura">Asignatura</button><button type="button" data-group="prioridad">Prioridad</button>
 </div>
 <div id="taskList"></div><p class="empty" id="taskEmpty" style="margin-top:14px;display:none"></p>
-</div></section><section class="tabpanel" id="calendario"><div class="sec-head"><div><h2>Calendario</h2><p>Toca un día para ver sus clases, tareas y apuntes. Para añadir tareas o apuntes, ve a Horario y toca una clase: es la única forma. Hoy va destacado.</p></div></div>
+</div></section><section class="tabpanel" id="calendario"><div class="sec-head"><div><h2>Calendario</h2><p>Toca un día. Hoy va destacado.</p></div></div>
 <div class="card">
 <div class="cal-head">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -1315,12 +1425,12 @@ main section{scroll-margin-top:132px}
 <button class="btn ghost" id="calNext" type="button" aria-label="Siguiente">➡</button>
 <button class="btn ghost" id="calToday" type="button">Hoy</button></div>
 <div class="seg" role="group" aria-label="Vista del calendario">
-<button type="button" data-calview="mes" class="on">🗓️ Mes</button><button type="button" data-calview="semana">📆 Semana</button>
+<button type="button" data-calview="mes" class="on">Mes</button><button type="button" data-calview="semana">Semana</button>
 </div></div>
 <div id="calBody"></div>
 <div class="legend" id="calLegend"></div>
 <div class="day-detail" id="dayDetail"></div>
-</div></section><section class="tabpanel" id="pomodoro"><div class="sec-head"><div><h2>Pomodoro</h2><p>Elige un perfil de tiempos o crea el tuyo con nombre. Cada sesión de estudio completada da <b>30 XP</b>.</p></div></div>
+</div></section><section class="tabpanel" id="pomodoro"><div class="sec-head"><div><h2>Pomodoro</h2><p>Cada sesión completada: <b>+30 XP</b>.</p></div></div>
 <div class="card pomo">
 <div class="ring-wrap">
 <svg width="250" height="250" viewBox="0 0 250 250" aria-hidden="true">
@@ -1349,14 +1459,14 @@ main section{scroll-margin-top:132px}
 </div></form>
 <p style="margin-top:16px;font-weight:900">Sesiones completadas: <span id="pomoCount">0</span> · Tiempo total de enfoque: <span id="studyTotal">0 min</span></p>
 <div class="tomatoes" id="tomatoes" aria-hidden="true"></div>
-<p class="empty">Consejo: deja el móvil lejos, ten agua cerca y elige UNA sola tarea para la sesión.</p>
-</div></div></section><section class="tabpanel" id="flashcards"><div class="sec-head"><div><h2>Tarjetas</h2><p>Toca la tarjeta para voltearla. Cada repaso suma <b>2 XP</b>. Los mazos de «Adjunta tu tema» aparecen aquí automáticamente.</p></div></div>
+
+</div></div></section><section class="tabpanel" id="flashcards"><div class="sec-head"><div><h2>Tarjetas</h2><p>Toca para voltear. Cada repaso: <b>+2 XP</b>.</p></div></div>
 <div class="deck-tabs" id="deckTabs"></div>
 <div class="grid2"><div>
 <div class="flip" id="flipCard" role="button" tabindex="0" aria-label="Tarjeta de estudio. Pulsa para voltearla">
 <div class="flip-inner">
-<div class="face front"><small>Pregunta</small><div class="big" id="cardQ">—</div><div class="hint">👆 Toca para ver la respuesta</div></div>
-<div class="face back"><small>Respuesta</small><div class="big" id="cardA">—</div><div class="hint">¿La sabías? Márcalo abajo 👇</div></div>
+<div class="face front"><small>Pregunta</small><div class="big" id="cardQ">—</div></div>
+<div class="face back"><small>Respuesta</small><div class="big" id="cardA">—</div></div>
 </div></div>
 <div class="known-bar"><div class="known-fill" id="knownFill" style="width:0%"></div></div>
 <p class="card-count" id="knownText" style="margin-top:8px;text-align:center"></p>
@@ -1379,10 +1489,10 @@ main section{scroll-margin-top:132px}
 <div><label for="newDeck">Nombre del mazo</label><input id="newDeck" required maxlength="50" placeholder="Ej.: Historia · Tema 4"></div>
 <button class="btn pink" type="submit">Crear mazo</button></form>
 <button class="btn ghost" id="deleteDeck" type="button" style="margin-top:12px">🗑 Borrar mazo actual</button></div>
-</div></div></section><section class="tabpanel" id="notas"><div class="sec-head"><div><h2>Notas y apuntes</h2><p>Apuntes de cada clase y notas rápidas. Todo se guarda automáticamente en este navegador.</p></div></div>
+</div></div></section><section class="tabpanel" id="notas"><div class="sec-head"><div><h2>Notas</h2></div></div>
 <div class="card" style="margin-bottom:18px">
 <h3 style="font-size:1.3rem;margin-bottom:6px">📝 Apuntes de clase</h3>
-<p class="card-sub">Guardados por fecha, asignatura y hora. Búscalos o fíltralos por asignatura y edítalos aquí.</p>
+
 <div class="note-tools">
 <div><label for="noteSearch">Buscar en mis apuntes</label><input id="noteSearch" placeholder="Ej.: ecuaciones, examen, vocabulario…"></div>
 <div><label for="noteSubjectFilter">Asignatura</label><select id="noteSubjectFilter"><option value="">Todas</option></select></div>
@@ -1391,49 +1501,48 @@ main section{scroll-margin-top:132px}
 </div>
 <div class="card" style="margin-bottom:18px">
 <label for="notes">Mis notas rápidas</label>
-<textarea id="notes" rows="5" placeholder="Ej.: El examen de Biología entra hasta el tema 3. Preguntar a la profe por la duda de la página 42…"></textarea>
+<textarea id="notes" rows="5" placeholder="Notas rápidas…"></textarea>
 <p class="empty" id="notesInfo" style="margin-top:8px"></p></div>
-</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Tu <b>semana completa de lunes a viernes en una sola vista</b>, sin desplazamiento lateral. <b>Toca cualquier clase</b>: es la única forma de añadir apuntes o una tarea. Con <b>✏️ Editar horario</b> cambias clases con su <b>hora exacta</b>, nombre personalizado y color de la paleta.</p></div>
+</section><section class="tabpanel" id="horario"><div class="sec-head"><div><h2>Mi horario</h2><p>Lunes a viernes en una vista. Toca una clase para apuntes o tareas.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="schedResetBtn" type="button" style="display:none">↺ Restaurar horario</button><button class="btn ghost" id="schedEditBtn" type="button">✏️ Editar horario</button></div></div>
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
 <div id="scheduleLegacy"></div>
-</section><section class="tabpanel" id="cuarto"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Tu personaje, tu escritorio y tus trofeos en 3D. Pulsa <b>✏️ Editar</b> para añadir escenarios, muebles y decoración, y personalizarlo todo.</p></div></div>
+</section><section class="tabpanel" id="cuarto"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Pulsa <b>✏️ Editar</b> para personalizarlo.</p></div></div>
 <div class="room-hero" id="roomHero">
 <div class="room3d" id="room3d" data-scene="gamer" aria-label="Tu cuarto en 3D con tu personaje, tu escritorio y tus trofeos"></div>
 <button class="room-edit-btn" type="button" id="roomEditBtn" aria-expanded="false" aria-controls="roomEditor">✏️ Editar</button>
 </div>
 <div class="trophy-detail" id="trophyDetail" aria-live="polite"></div>
 <div class="room-editor card" id="roomEditor" hidden>
-<div class="editor-head"><div><h2>✏️ Editor de tu cuarto</h2><p>Todo lo que puedes añadir y cambiar, en un solo sitio. Se guarda solo; al salir, tu cuarto se ve limpio, sin controles encima.</p></div>
+<div class="editor-head"><div><h2>✏️ Editor de tu cuarto</h2><p>Se guarda solo.</p></div>
 <button class="btn cian" type="button" id="roomEditDone">✔ Listo, salir</button></div>
 <div class="editor-sec"><div class="scene-head"><label>🏠 Escenarios</label><span class="scene-coins" id="sceneCoins">0 🪙</span></div>
-<p class="card-sub" style="margin:6px 0 0">El cuarto gamer es gratis. Los demás están bloqueados hasta que los compres con tus monedas; si ya tenías uno elegido, se queda tuyo.</p>
+<p class="card-sub" style="margin:6px 0 0">Gamer gratis. Los demás, con monedas.</p>
 <div class="scene-picker" id="scenePicker" role="group" aria-label="Escenarios del cuarto, algunos bloqueados"></div></div>
 <div class="editor-sec"><h3>🛋️ Muebles y decoración</h3>
-<p class="card-sub">Compra muebles y decoración con tus monedas, ponlos o quítalos y elige si van a la izquierda, al centro o a la derecha. Tienes <b id="decorCoins">0 🪙</b>.</p>
+<p class="card-sub">Tienes <b id="decorCoins">0 🪙</b>.</p>
 <div class="shop" id="decorGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))"></div></div>
 <div class="editor-sec"><h3>⬆️ Mejoras del cuarto</h3>
-<p class="card-sub">Al subir de nivel eliges una mejora en tu cofre. También puedes mejorar con monedas cuando quieras: personaje, escenario, escritorio y trofeos.</p>
+
 <div class="upgrade-grid" id="upgradeGrid"></div></div>
-<div class="editor-sec"><h3>🧭 Orden, pared, suelo, alfombra, luces, póster y ventana</h3>
-<p class="card-sub">Mueve cada cosa a la izquierda, al centro o a la derecha con los botones, arrastrando el círculo ↔ del cuarto o con las flechas del teclado. Todo dentro de la paleta violeta, azul, cian y rosa.</p>
+<div class="editor-sec"><h3>🧭 Orden y estilo</h3>
 <div class="room-custom-grid">
 <div><h4>↔️ Cambiar el orden</h4><div id="roomOrderControls"></div></div>
 <div><h4>🎨 Pared, suelo y demás</h4><div id="roomStyleControls"></div></div>
 </div>
-<div class="room-reset-row"><button class="btn ghost" type="button" id="roomResetBtn">↺ Volver al orden y estilo de fábrica</button><span class="empty">No borra tu personaje, tus trofeos ni tus escenarios comprados.</span></div></div>
+<div class="room-reset-row"><button class="btn ghost" type="button" id="roomResetBtn">↺ Volver al orden y estilo de fábrica</button></div></div>
 <div class="editor-sec"><h3>🎨 Personaje y mascota</h3>
-<p class="card-sub">Elige quién eres, tus colores de la paleta, tu ropa, tu accesorio, tu aura y tu mascota acompañante. Los personajes épicos y las mascotas se desbloquean haciendo tareas.</p>
+<p class="card-sub">Los épicos y las mascotas se desbloquean haciendo tareas.</p>
 <div id="charEditor"></div></div>
 </div>
-</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏅 Mis trofeos</h2><p>Todo lo que has conseguido. <span id="trophySummary"></span> Toca un trofeo para verlo en tu cuarto, en el apartado <b>Mi cuarto</b>.</p></div>
+</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏅 Trofeos</h2><p><span id="trophySummary"></span></p></div>
 <button class="btn ghost" type="button" data-goto="cuarto">🏠 Ver mi cuarto</button></div>
 <div class="parent-stats" id="achStats"></div>
 <div class="trophies" id="trophyGrid"></div>
-</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios y muebles</b> se compran en el editor de <b>Mi cuarto</b>. Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda</h2><p>Tienes <b id="shopCoins">0 🪙</b>. Escenarios y muebles: en <b>Mi cuarto</b>.</p></div></div>
 <div class="shop" id="shopGrid"></div>
-</section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2 id="parentsHeading">Para enseñar a tus padres</h2><p id="parentsIntro">Tu progreso, el horario de todo el curso, tus apuntes, tareas y trofeos en una sola vista. Es de <b>solo lectura</b>: desde aquí no se puede modificar nada. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div>
+</section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2 id="parentsHeading">Para enseñar a tus padres</h2><p id="parentsIntro">Progreso, horario, apuntes y tareas. <b>Solo lectura</b>.</p></div>
 <div class="parents-actions"><span class="readonly-chip">🔒 Solo lectura</span><button class="btn pink preview-hide" type="button" id="parentsLinkBtn">🔗 Enlace para mis padres</button></div></div>
 <div class="parents-hero" id="parentsHero"><h3 id="parentsTitle">Mi progreso de estudio</h3><p id="parentsSub"></p></div>
 <div class="parent-stats" id="parentStats"></div>
@@ -1442,7 +1551,7 @@ main section{scroll-margin-top:132px}
 <div class="bars" id="weekBars"></div></div>
 <div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">📚 Progreso por asignatura</h3><div id="subjProgress"></div></div>
 </div>
-<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentScheduleTitle">🗓️ Horario de todo el curso</h3><p id="parentYearSub">El horario semanal se repite cada semana de clase. Debajo está el curso completo, mes a mes y por trimestres: toca cualquier día para ver sus clases, apuntes y tareas.</p></div><span class="readonly-chip">🔒 Sin edición</span></div>
+<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentScheduleTitle">🗓️ Horario de todo el curso</h3><p id="parentYearSub">Toca un día para ver clases, apuntes y tareas.</p></div><span class="readonly-chip">🔒 Sin edición</span></div>
 <h4 style="font-family:var(--display);font-size:1.12rem;margin:14px 0 2px">Horario semanal</h4>
 <div class="ro-schedule" id="parentWeekSchedule"></div>
 <div class="filters" role="group" aria-label="Filtrar el curso por trimestre" style="margin-top:20px">
@@ -1454,7 +1563,7 @@ main section{scroll-margin-top:132px}
 </div>
 <div class="parent-day" id="parentDayDetail"></div>
 </div>
-<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentNotesTitle">📝 Apuntes por asignatura</h3><p>Todos los apuntes guardados, agrupados por asignatura y ordenados por fecha. Se pueden leer y buscar, pero no editar ni borrar desde aquí.</p></div><span class="readonly-chip">🔒 Solo lectura</span></div>
+<div class="card" style="margin-top:18px"><div class="sec-head" style="margin-bottom:4px"><div><h3 style="font-size:1.4rem" id="parentNotesTitle">📝 Apuntes por asignatura</h3></div><span class="readonly-chip">🔒 Solo lectura</span></div>
 <div class="note-tools" style="margin-top:12px">
 <div><label for="parentNoteSearch">Buscar en los apuntes</label><input id="parentNoteSearch" placeholder="Ej.: ecuaciones, examen, vocabulario…"></div>
 <div><label for="parentNoteSubject">Asignatura</label><select id="parentNoteSubject"><option value="">Todas</option></select></div>
@@ -1462,14 +1571,13 @@ main section{scroll-margin-top:132px}
 <div id="parentNotes"></div>
 </div>
 <div class="grid2">
-<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">✅ Tareas y exámenes</h3><p class="card-sub">Pendientes y completadas recientemente, sin poder marcarlas desde aquí.</p><div id="parentTasks"></div></div>
+<div class="card"><h3 style="font-size:1.25rem;margin-bottom:6px">✅ Tareas y exámenes</h3><div id="parentTasks"></div></div>
 <div class="card"><h3 style="font-size:1.25rem;margin-bottom:10px">🏅 Trofeos conseguidos</h3>
 <div class="recent" id="parentTrophies"></div><p class="empty" id="parentTrophiesEmpty"></p></div>
 </div>
 </section></main>
 <div class="footer">
-<p>🎯 <strong>Misión Aprueba</strong> · Tu progreso, tareas, calendario, tarjetas y trofeos se guardan en este navegador. 💾</p>
-<button class="btn ghost" id="resetBtn" type="button" style="margin-top:14px">↺ Reiniciar todo mi progreso</button>
+<button class="btn ghost" id="resetBtn" type="button">↺ Reiniciar todo mi progreso</button>
 </div>
 </div>
 <div id="confetti" aria-hidden="true"></div><div id="toasts" aria-live="polite"></div>
@@ -1496,10 +1604,10 @@ main section{scroll-margin-top:132px}
 <div><label for="panelDate">Día de la clase</label><input type="date" id="panelDate"></div>
 </div>
 <div class="panel-sec"><h4>📝 Apuntes de esta clase</h4>
-<label for="panelNotes">Lo que ha explicado el profe, deberes que ha mandado, dudas…</label>
+<label for="panelNotes">Apuntes</label>
 <textarea id="panelNotes" rows="5" placeholder="Escribe aquí los apuntes de esta hora…"></textarea>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center">
-<button class="btn cian" type="button" id="panelSaveNotes">💾 Guardar apuntes (+10 XP la primera vez)</button>
+<button class="btn cian" type="button" id="panelSaveNotes">💾 Guardar apuntes (+10 XP)</button>
 <span class="empty" id="panelNotesInfo"></span></div></div>
 <div class="panel-sec"><h4>✅ Añadir tarea de esta asignatura</h4>
 <div class="panel-grid">
@@ -1510,7 +1618,7 @@ main section{scroll-margin-top:132px}
 <div><label for="panelTaskPriority">Prioridad</label><select id="panelTaskPriority"><option value="baja">🩵 Baja</option><option value="media" selected>🟣 Media</option><option value="alta">🩷 Alta</option></select></div>
 <div><label for="panelTaskPoints">Dificultad</label><select id="panelTaskPoints"><option value="10">Fácil · 10 XP</option><option value="20" selected>Media · 20 XP</option><option value="35">Difícil · 35 XP</option><option value="50">Épica · 50 XP</option></select></div>
 </div>
-<button class="btn" type="button" id="panelSaveTask" style="margin-top:12px">➕ Añadir al calendario (+5 XP)</button>
+<button class="btn" type="button" id="panelSaveTask" style="margin-top:12px">➕ Añadir tarea (+5 XP)</button>
 <div id="panelDayTasks" style="margin-top:6px"></div></div>
 </div></div>
 <div class="modal-back" id="parentsLinkBack" role="dialog" aria-modal="true" aria-labelledby="parentsLinkTitle">
@@ -1518,9 +1626,7 @@ main section{scroll-margin-top:132px}
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
 <div><h3 id="parentsLinkTitle">🔗 Enlace para tus padres</h3><p class="panel-sub">Solo verán esta vista de Padres, en solo lectura.</p></div>
 <button class="btn ghost" type="button" id="parentsLinkClose" aria-label="Cerrar">✕</button></div>
-<p style="color:var(--muted);font-weight:700;line-height:1.6">Sí se puede, pero no vale con enviar el enlace normal de esta web: tu progreso, apuntes y tareas se guardan en <b>este navegador</b>, así que en el móvil de tus padres la web se abriría vacía.</p>
-<p style="color:var(--muted);font-weight:700;line-height:1.6;margin-top:10px">Por eso <b>Quillo te prepara un enlace aparte solo con esta vista</b>: progreso, horario de todo el curso por meses y trimestres, apuntes por asignatura y fecha, tareas, exámenes y trofeos. Sin el resto de secciones y sin ningún botón para modificar nada.</p>
-<p style="color:var(--muted);font-weight:700;line-height:1.6;margin-top:10px">Pídeselo a Quillo en el chat y te lo deja listo para enviar a tus padres, por ejemplo por WhatsApp. Cuando añadas apuntes o tareas nuevas, pídele que actualice el enlace. La vista previa de abajo es solo para que veas cómo quedará en tu pantalla: no envíes el enlace de esta página, porque aquí sigue estando toda tu web.</p>
+<p style="color:var(--muted);font-weight:700;line-height:1.6">Pídeselo a Quillo en el chat: te prepara un enlace aparte solo con esta vista, para enviarlo por WhatsApp. Cuando añadas apuntes o tareas, pídele que lo actualice.</p>
 <div class="row" style="justify-content:flex-start">
 <button class="btn pink" type="button" id="parentsCopyAsk">📋 Copiar mensaje para Quillo</button>
 <button class="btn ghost" type="button" id="parentsPreviewBtn">👀 Ver cómo lo verán</button>
@@ -1531,7 +1637,7 @@ main section{scroll-margin-top:132px}
 <div class="modal wide onboard-card">
 <div class="onboard-head"><span class="ob-ava" id="obAvatarPreview" aria-hidden="true"><span id="obAvatarFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="obAvatarPet"></span></span>
 <div><h3 id="onboardTitle">¿Cómo te llamas? 👋</h3>
-<p class="panel-sub" id="onboardSub" style="margin:2px 0 0">Inicia sesión sin contraseña: solo tu nombre y tu perfil. Se guarda en este navegador y tu progreso no se borra.</p></div></div>
+<p class="panel-sub" id="onboardSub" style="margin:2px 0 0">Solo tu nombre y tu personaje. Sin contraseña.</p></div></div>
 <div class="ob-steps" aria-label="Pasos del perfil"><span id="obStepChip1" class="on">1 · Tu perfil</span><span id="obStepChip2">2 · Tu horario</span></div>
 <form id="onboardForm" novalidate>
 <div id="obStep1">
@@ -1544,7 +1650,6 @@ main section{scroll-margin-top:132px}
 <span class="preview-circle-wrap"><span class="preview-circle" id="pvCircle" aria-hidden="true"><span id="pvCircleFace">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="pvCirclePet"></span></span><small>Así se ve tu círculo ↑</small></span>
 </div></div>
 <p class="empty full-only" style="margin-top:10px;font-size:.9rem">👀 Todo lo que cambies se ve al momento en la vista previa y en tu círculo de arriba. Si cancelas, tu perfil se queda como estaba.</p>
-<p class="notice" id="obShortNote" style="margin-top:14px">⚡ <b>Inicio rápido:</b> solo tu nombre y tu personaje básico. Después podrás personalizarlo todo en <b>Personalizar perfil</b> y en el <b>editor de tu cuarto</b> (apartado Mi cuarto): mascotas, marco, banner, temas y personajes épicos que se desbloquean estudiando.</p>
 
 <div class="ob-section"><h4>🪪 Tu nombre</h4><p class="full-only">Tu nombre de verdad sale en la vista de tus padres; tu apodo es como te saluda la web.</p>
 <div class="ob-grid">
@@ -1562,7 +1667,7 @@ main section{scroll-margin-top:132px}
 <div class="ob-section"><h4>🎭 Tu personaje</h4><p class="full-only">El personaje, el fondo de tu círculo, su marco, su decoración y la banda de colores de tu perfil.</p>
 <div class="ob-grid">
 <div class="wide"><label>Tu personaje</label><div class="pick-grid char-types" id="obAvatars" role="group" aria-label="Elige tu personaje"></div>
-<p class="empty" style="margin-top:8px;font-size:.88rem">En el editor de tu cuarto (apartado Mi cuarto) tienes aún más: ropa, accesorios, colores, aura, escenarios y muebles comprables, personajes épicos bloqueados y un cuarto 3D que puedes ordenar.</p></div>
+</div>
 <div class="full-only"><label for="obCharName">Nombre de tu personaje (opcional)</label><input id="obCharName" maxlength="24" placeholder="Ej.: Pixel, Nova, Capitán XP…"></div>
 <div class="full-only"><label>Fondo de tu avatar</label><div class="pick-grid" id="obColors" role="group" aria-label="Fondo de tu avatar"></div></div>
 <div class="wide full-only"><label>Marco de tu avatar · se desbloquea haciendo tareas</label><div class="pick-grid" id="obFrames" role="group" aria-label="Marco de tu avatar"></div></div>
@@ -2082,11 +2187,11 @@ function renderPlayer(){
  $("mascot").innerHTML=charStageHTML();
  $("mascotPet").textContent=petEmoji();
  $("mascotName").textContent=charDisplayName()+" "+titleOf(lvl);
- $("mascotSpeech").textContent="¡Hola"+(nick?", "+nick:"")+"! Cada XP cuenta. ¡A por el siguiente nivel! ⭐";
+ $("mascotSpeech").textContent="";
  $("playerGreet").textContent="¡Hola"+(nick?", "+nick:"")+"! "+charEmoji();
  $("playerMotto").textContent=prof&&prof.motto?"«"+prof.motto+"»":"";
  $("playerMotto").style.display=prof&&prof.motto?"block":"none";
- $("playerSub").textContent="Misión de hoy"+(prof&&prof.course?" · "+prof.course:"")+". ¡A por el nivel "+(lvl+1)+"!";
+ $("playerSub").textContent=(prof&&prof.course?prof.course+" · ":"")+"¡A por el nivel "+(lvl+1)+"!";
  $("playerLevel").textContent="Nivel "+lvl+" · "+titleOf(lvl);
  $("playerStreak").textContent="🔥 "+state.streak+(state.streak===1?" día":" días")+" de racha";
  $("playerCoins").textContent="🪙 "+state.coins;
@@ -2100,7 +2205,7 @@ function renderPlayer(){
  var goal=dailyGoalMin(),mins=todayStudyMin();
  $("playerGoalText").textContent="🎯 Meta de hoy: "+mins+" / "+goal+" min de estudio";
  $("playerGoalHint").textContent=mins>=goal?"¡Meta conseguida! 🎉":
-  "Te faltan "+(goal-mins)+" min · un Pomodoro y listo 🍅";
+  "Te faltan "+(goal-mins)+" min 🍅";
  $("playerGoalFill").style.width=Math.min(100,goal?mins/goal*100:0)+"%";}
 function renderPanel(){
  var prof=state.profile,nm=prof?prof.name:"",nick=profileDisplayName();
@@ -2139,7 +2244,7 @@ function renderPanel(){
     '<span class="dot" style="background:'+sc.color+'"></span><span class="t">'+esc(label)+'</span>'+
     '<span class="subj-chip" style="background:'+sc.color+'26;color:'+sc.color+'"><i style="background:'+sc.color+'"></i>'+esc(t.subject)+'</span>'+
     '<span class="when'+(late?" late":"")+'">'+esc(when)+'</span></button>';}).join("")
-  :'<p class="empty">Nada urgente para hoy. Perfecto para repasar tarjetas o hacer un Pomodoro tranquilo.</p>';
+  :'<p class="empty">Nada urgente hoy 🎈</p>';
  bindGoto($("todayList"));}
 function renderMissions(){
  if(state.daily.summaries===undefined)state.daily.summaries=0;
@@ -2157,7 +2262,7 @@ function renderMissions(){
    state.daily.claimed[m.id]=true;save();confetti(55);gainXP(m.reward,"misión completada 🎯");});});}
 
 /* ---------- Tareas ---------- */
-var filter="todas",groupBy="fecha";
+var filter="todas",groupBy="fecha",taskQuery="",editingTaskId=null,lastDeletedTask=null;
 function fmtDate(ds){
  if(ds===todayStr())return "Hoy";if(ds===addDaysStr(1))return "Mañana";if(ds===addDaysStr(-1))return "Ayer";
  var d=parseDate(ds);return d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"});}
@@ -2216,13 +2321,13 @@ function taskHTML(t){
   '<button class="check" data-toggle="'+t.id+'" aria-label="'+(t.done?"Marcar como pendiente":"Completar")+'">'+(t.done?"✔":"")+"</button>"+
   '<div class="grow"><div class="t">'+esc(t.title)+'</div><div class="badges">'+
   '<span class="badge" style="background:'+s.color+'22;border-color:'+s.color+'">'+s.icon+" "+esc(t.subject)+"</span>"+
-  '<span class="badge '+(t.type==="examen"?"exam":t.type==="entrega"?"deliv":"")+'">'+TYPE_LABEL[t.type]+"</span>"+
+  (t.type!=="tarea"?'<span class="badge '+(t.type==="examen"?"exam":"deliv")+'">'+TYPE_LABEL[t.type]+"</span>":"")+
   '<span class="badge'+(overdue?" overdue":"")+'">'+(overdue?"⚠ Atrasada · ":"📅 ")+fmtDate(t.date)+"</span>"+
-  (validTime(t.time)?'<span class="badge time">🕐 '+fmtHM(t.time)+"</span>"+
-   (t.done?"":'<span class="badge remind">🔔 Aviso '+reminderLabel(t)+"</span>"):"")+
-  '<span class="badge p-'+t.priority+'">Prioridad '+t.priority+"</span>"+
+  (validTime(t.time)?'<span class="badge time">🕐 '+fmtHM(t.time)+"</span>":"")+
+  (t.priority==="alta"&&!t.done?'<span class="badge p-alta">Alta</span>':"")+
   '<span class="badge pts">⭐ '+t.points+" XP</span></div></div>"+
-  '<button class="time-btn" type="button" data-time="'+t.id+'">🕐 '+(validTime(t.time)?"Cambiar hora":"Añadir hora")+"</button>"+
+  '<button class="edit-btn" type="button" data-edit="'+t.id+'" aria-label="Editar">✏️</button>'+
+  (validTime(t.time)?"":'<button class="time-btn" type="button" data-time="'+t.id+'">🕐 Hora</button>')+
   '<button class="del" data-del="'+t.id+'" aria-label="Borrar">🗑</button>'+
   (editing?'<div class="time-editor"><label>Hora</label>'+
    '<input type="time" aria-label="Hora de '+esc(t.title)+'" data-time-input="'+t.id+'" value="'+esc(validTime(t.time))+'">'+
@@ -2271,13 +2376,21 @@ function bindTaskButtons(root){
    if(e.key==="Enter"){e.preventDefault();
     var box=inp.closest(".task"),sv=box?box.querySelector("[data-time-save]"):null;
     if(sv)sv.click();}});});
+ Array.prototype.forEach.call((root||document).querySelectorAll("[data-edit]"),function(b){
+  b.addEventListener("click",function(){
+   var t=state.tasks.filter(function(x){return x.id===b.getAttribute("data-edit");})[0];
+   if(t)fillTaskForm(t);});});
  Array.prototype.forEach.call((root||document).querySelectorAll("[data-del]"),function(b){
   b.addEventListener("click",function(){
-   if(editingTimeId===b.getAttribute("data-del"))editingTimeId=null;state.tasks=state.tasks.filter(function(x){return x.id!==b.getAttribute("data-del");});
-   save();renderAll();toast("Borrado 🗑");});});}
+   var id=b.getAttribute("data-del");
+   if(editingTimeId===id)editingTimeId=null;
+   lastDeletedTask=state.tasks.filter(function(x){return x.id===id;})[0]||null;
+   state.tasks=state.tasks.filter(function(x){return x.id!==id;});
+   save();renderAll();toast("Borrado 🗑 · puedes deshacerlo arriba");});});}
 function renderTasks(){
  
  var list=state.tasks.filter(function(t){
+  if(taskQuery&&(t.title+" "+t.subject).toLowerCase().indexOf(taskQuery)===-1)return false;
   if(filter==="hoy")return t.date===todayStr();
   if(filter==="semana")return t.date>=todayStr()&&t.date<=addDaysStr(6);
   if(filter==="examenes")return t.type==="examen"||t.type==="entrega";
@@ -2286,12 +2399,17 @@ function renderTasks(){
  list.sort(function(a,b){if(a.done!==b.done)return a.done?1:-1;
   if(groupBy==="prioridad"&&w[a.priority]!==w[b.priority])return w[a.priority]-w[b.priority];
   var c=byDateTime(a,b);return c||(w[a.priority]-w[b.priority]);});
- var empties={todas:"No tienes nada apuntado. ¡Añade tu primera tarea o examen! ✏️",
+ var empties={todas:"Nada apuntado. Añade tu primera tarea arriba ➕",
   hoy:"Nada para hoy. ¡Día libre o adelanta algo de mañana! 🎈",
   semana:"Sin nada esta semana. Añade deberes y exámenes. 📅",
   examenes:"No hay exámenes ni entregas apuntados. 📝",
   completadas:"Aún no has completado nada. ¡Lo primero da trofeo! 🏆"};
- $("taskEmpty").textContent=empties[filter];
+ var pend=state.tasks.filter(function(t){return !t.done;}).length,
+  lateN=state.tasks.filter(function(t){return !t.done&&t.date<todayStr();}).length,
+  hoyN=state.tasks.filter(function(t){return !t.done&&t.date===todayStr();}).length;
+ $("taskSummary").textContent=pend+" pendiente"+(pend===1?"":"s")+" · "+hoyN+" hoy"+(lateN?" · ⚠ "+lateN+" atrasada"+(lateN===1?"":"s"):"");
+ $("taskUndo").style.display=lastDeletedTask?"":"none";
+ $("taskEmpty").textContent=taskQuery?"Nada con esa búsqueda. 🔎":empties[filter];
  $("taskEmpty").style.display=list.length?"none":"block";
  var html="",lastGroup=null;
  list.forEach(function(t){
@@ -2309,6 +2427,82 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-group]"),function(
  b.addEventListener("click",function(){groupBy=b.getAttribute("data-group");
   Array.prototype.forEach.call(document.querySelectorAll("[data-group]"),function(x){x.classList.toggle("on",x===b);});
   renderTasks();});});
+/* Añadir/editar tareas desde la propia pestaña Tareas */
+function taskSubjectNames(){
+ var names=SUBJECTS.map(function(x){return x.name;});
+ customSubjectNames().forEach(function(n){if(names.indexOf(n)===-1)names.push(n);});
+ return names;}
+function fillTaskSubjects(sel){
+ var cur=sel||$("taskSubject").value;
+ $("taskSubject").innerHTML=taskSubjectNames().map(function(n){
+  var m=subj(n);return "<option"+(n===cur?" selected":"")+">"+esc(n)+"</option>";}).join("");
+ if(cur&&taskSubjectNames().indexOf(cur)===-1)
+  $("taskSubject").innerHTML="<option selected>"+esc(cur)+"</option>"+$("taskSubject").innerHTML;}
+function defaultTaskSubject(){
+ try{var f=focusClass();if(f)return taskSubjectOf(f.subject);}catch(e){}
+ return (state.profile&&state.profile.favoriteSubject)||"Matemáticas";}
+function syncQuickDate(){
+ var v=$("taskDate").value;
+ Array.prototype.forEach.call(document.querySelectorAll("[data-quick-date]"),function(b){
+  b.classList.toggle("on",addDaysStr(+b.getAttribute("data-quick-date"))===v);});}
+function resetTaskForm(keepDate){
+ editingTaskId=null;
+ $("taskTitle").value="";$("taskTime").value="";
+ $("taskType").value="tarea";$("taskPriority").value="media";$("taskPoints").value="20";
+ if(!keepDate||!$("taskDate").value)$("taskDate").value=todayStr();
+ fillTaskSubjects(defaultTaskSubject());
+ $("taskSubmit").textContent="➕ Añadir";
+ $("taskCancelEdit").style.display="none";
+ syncQuickDate();}
+function fillTaskForm(t){
+ editingTaskId=t.id;fillTaskSubjects(t.subject);
+ $("taskTitle").value=t.title;$("taskDate").value=t.date;
+ $("taskTime").value=validTime(t.time);$("taskType").value=t.type||"tarea";
+ $("taskPriority").value=t.priority||"media";$("taskPoints").value=String(t.points||20);
+ $("taskSubmit").textContent="💾 Guardar cambios";
+ $("taskCancelEdit").style.display="";
+ syncQuickDate();goTo("tareas");
+ setTimeout(function(){$("taskTitle").focus();$("taskTitle").select();},60);}
+function openTaskForm(date,subject){
+ resetTaskForm(true);
+ if(date)$("taskDate").value=date;
+ if(subject)fillTaskSubjects(taskSubjectOf(subject));
+ syncQuickDate();goTo("tareas");
+ setTimeout(function(){$("taskTitle").focus();},60);}
+$("taskForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var title=$("taskTitle").value.trim();
+ if(!title){toast("✏️ Escribe qué hay que hacer");$("taskTitle").focus();return;}
+ var data={title:title,type:$("taskType").value,subject:$("taskSubject").value||"Otra",
+  date:$("taskDate").value||todayStr(),time:validTime($("taskTime").value),
+  priority:$("taskPriority").value,points:parseInt($("taskPoints").value,10)||20};
+ if(editingTaskId){
+  var t=state.tasks.filter(function(x){return x.id===editingTaskId;})[0];
+  if(t){var changedWhen=t.date!==data.date||validTime(t.time)!==data.time;
+   Object.assign(t,data);if(changedWhen)t.reminded="";
+   save();resetTaskForm(true);renderAll();
+   toast("✔ Tarea actualizada");checkReminders();return;}}
+ data.id=uid();data.reminded="";data.done=false;
+ state.tasks.push(data);save();
+ var keepDate=data.date,keepSubj=data.subject;
+ resetTaskForm(true);$("taskDate").value=keepDate;fillTaskSubjects(keepSubj);syncQuickDate();
+ gainXP(5,"tarea añadida para el "+fmtDate(data.date)+(data.time?" a las "+fmtHM(data.time):"")+" ✅");
+ checkReminders();
+ setTimeout(function(){$("taskTitle").focus();},60);});
+Array.prototype.forEach.call(document.querySelectorAll("[data-quick-date]"),function(b){
+ b.addEventListener("click",function(){
+  $("taskDate").value=addDaysStr(+b.getAttribute("data-quick-date"));syncQuickDate();});});
+$("taskDate").addEventListener("change",syncQuickDate);
+$("taskCancelEdit").addEventListener("click",function(){resetTaskForm(true);});
+$("taskSearch").addEventListener("input",function(){
+ taskQuery=this.value.trim().toLowerCase();renderTasks();});
+$("taskUndo").addEventListener("click",function(){
+ if(!lastDeletedTask)return;
+ state.tasks.push(lastDeletedTask);lastDeletedTask=null;
+ save();renderAll();toast("↩ Tarea recuperada");});
+var homeAdd=$("homeAddTask");
+if(homeAdd)homeAdd.addEventListener("click",function(){openTaskForm(todayStr());});
+resetTaskForm(false);
 
 /* ---------- Calendario ---------- */
 var calView="mes",calCursor=new Date(),selDate=todayStr();
@@ -2364,17 +2558,22 @@ function renderDayDetail(){
  var title=d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
  $("dayDetail").innerHTML='<h3 style="font-size:1.25rem;text-transform:capitalize">📌 '+esc(title)+
   (selDate===todayStr()?" (hoy)":"")+"</h3>"+
-  (classes.length?'<p class="empty" style="margin-top:10px">🎒 Clases de este día según tu horario (para añadir apuntes o una tarea, toca la clase en Horario):</p>'+
-   '<div class="cal-classes">'+classes.map(function(x,i){
+  (classes.length?'<div class="cal-classes">'+classes.map(function(x,i){
     var meta=schedSubj(x[2],x),has=!!noteFor(selDate,x[2],x[0]);
-    return '<span class="cal-class-btn" style="border-color:'+meta.color+';background:'+meta.color+'1f">'+meta.icon+" "+esc(x[2])+
-     " <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+(has?" · 📝":"")+"</small></span>";}).join("")+"</div>"
-   :'<p class="empty" style="margin-top:10px">Sin clases este día según tu horario 🎈</p>')+
-  (dayNotes.length?'<p style="font-weight:900;margin-top:8px">📝 Apuntes de este día: '+
+    return '<button type="button" class="cal-class-btn" data-cal-class="'+i+'" style="border-color:'+meta.color+';background:'+meta.color+'1f">'+meta.icon+" "+esc(x[2])+
+     " <small>"+fmtTime(x[0])+"–"+fmtTime(x[1])+(has?" · 📝":"")+"</small></button>";}).join("")+"</div>"
+   :"")+
+  (dayNotes.length?'<p style="font-weight:900;margin-top:8px">📝 Apuntes: '+
    dayNotes.map(function(n){return esc(n.subject);}).join(" · ")+
-   ' <button class="btn ghost" type="button" id="dayNotesBtn" style="padding:6px 12px">Ver en Notas</button></p>':"")+
-  (ts.length?ts.map(taskHTML).join(""):'<p class="empty" style="margin-top:10px">Sin tareas este día. 🎈</p>');
+   ' <button class="btn ghost" type="button" id="dayNotesBtn" style="padding:6px 12px">Ver</button></p>':"")+
+  (ts.length?ts.map(taskHTML).join(""):'<p class="empty" style="margin-top:10px">Sin tareas este día.</p>')+
+  '<button class="btn" type="button" id="dayAddTask" style="margin-top:12px">➕ Añadir tarea este día</button>';
  bindTaskButtons($("dayDetail"));
+ Array.prototype.forEach.call($("dayDetail").querySelectorAll("[data-cal-class]"),function(b){
+  b.addEventListener("click",function(){
+   var x=classes[+b.getAttribute("data-cal-class")];if(!x)return;
+   openClassPanel({date:selDate,dayName:DAYS[dayIdx],subject:x[2],start:x[0],end:x[1],color:x[3]||""},"task");});});
+ var da=$("dayAddTask");if(da)da.addEventListener("click",function(){openTaskForm(selDate);});
  var nb=$("dayNotesBtn");if(nb)nb.addEventListener("click",function(){goTo("notas");});}
 $("calPrev").addEventListener("click",function(){
  if(calView==="mes")calCursor.setMonth(calCursor.getMonth()-1);else calCursor.setDate(calCursor.getDate()-7);
@@ -2566,7 +2765,7 @@ function focusClass(){
 function renderHomeClass(){
  var box=$("homeClass");if(!box)return;
  var f=focusClass();
- if(!f){box.innerHTML='<p class="hc-kicker">Tu horario</p><h3>Sin clases apuntadas</h3><p>Edita tu horario para ver aquí tu clase actual.</p>';return;}
+ if(!f){box.innerHTML='<p class="hc-kicker">Tu horario</p><h3>Sin clases apuntadas</h3>';return;}
  var meta=schedSubj(f.subject,f),note=noteFor(f.date,f.subject,f.start);
  var pending=state.tasks.filter(function(t){return !t.done&&t.subject===taskSubjectOf(f.subject);}).length;
  var when=f.date===todayStr()?"hoy":fmtDate(f.date);
@@ -2576,8 +2775,12 @@ function renderHomeClass(){
   (note?" · 📝 Ya tienes apuntes de esta clase":"")+
   (pending?" · ✅ "+pending+(pending===1?" tarea pendiente":" tareas pendientes")+" de esta asignatura":"")+"</p>"+
   '<div class="hc-btns">'+
-  '<button class="btn ghost" type="button" data-goto="horario">🕐 Ir a Horario para apuntes y tareas</button></div>';
- bindGoto(box);}
+  '<button class="btn ghost" type="button" id="homeClassBtn">📝 Apuntes/tareas</button>'+
+  '<button class="btn" type="button" id="homeClassTask">➕ Nueva tarea</button></div>';
+ var hb=$("homeClassBtn");if(hb)hb.addEventListener("click",function(){
+  openClassPanel({date:f.date,dayName:f.dayName,subject:f.subject,start:f.start,end:f.end,color:f.color||""},"notes");});
+ var ht=$("homeClassTask");if(ht)ht.addEventListener("click",function(){
+  openTaskForm(todayStr(),f.subject);});}
 var panelCtx=null;
 function panelNote(){return panelCtx?noteFor(panelCtx.date,panelCtx.subject,panelCtx.start):null;}
 function renderPanelTasks(){
@@ -2664,7 +2867,7 @@ function renderClassNotesList(){
    '<button class="btn cian" type="button" data-note-save="'+n.id+'">💾 Guardar cambios</button>'+
    '<button class="btn ghost" type="button" data-note-del="'+n.id+'">🗑 Borrar apuntes</button></div></div>';}).join("")
   :'<p class="empty">Todavía no hay apuntes'+(q||filterSubj?" con ese filtro":"")+
-   '. Toca una clase en Horario para añadirlos. 📝</p>';
+   '.</p>';
  Array.prototype.forEach.call(list.querySelectorAll("[data-note-save]"),function(b){
   b.addEventListener("click",function(){
    var n=classNotes().filter(function(x){return x.id===b.getAttribute("data-note-save");})[0];if(!n)return;
@@ -3411,8 +3614,8 @@ function openOnboarding(mode){
  $("onboardTitle").textContent=obMode==="change"?"¿Quién entra ahora? 👋":
   prof?("Personaliza tu perfil, "+(prof.nickname||prof.name)+" 🎨"):"¿Cómo te llamas? 👋";
  $("onboardSub").textContent=shortLogin?
-  "Inicio rápido sin contraseña: solo tu nombre y tu personaje básico. El resto lo personalizas después.":
-  "Tu perfil completo: identidad, avatar, marco, mascota, estilo, estudio y horario. Se guarda en este navegador.";
+  "Solo tu nombre y tu personaje. Sin contraseña.":
+  "Se guarda solo.";
  $("obName").value=prof?prof.name:"";
  $("obNickname").value=prof?(prof.nickname||""):"";
  $("obMotto").value=prof?(prof.motto||""):"";
@@ -4780,9 +4983,9 @@ $("modalConfirm").addEventListener("click",function(){
  pomo.sound=true;syncSoundToggle();applyProfileLook();
  var ce=$("charEditor");if(ce){ce.dataset.built="";ce.innerHTML="";}
  save();$("modalBack").classList.remove("open");$("topicResult").innerHTML="";
- setParentsSolo(false);renderAll();toast("↺ Progreso reiniciado. ¡A empezar la aventura!");
+ setParentsSolo(false);renderAll();toast("↺ Progreso reiniciado");
  openOnboarding("new");});
-initUnlocksSeen();renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
+initUnlocksSeen();resetTaskForm(false);renderAll();checkTrophies();renderAll();updateNotifyUI();checkReminders();
 if(!state.profile)openOnboarding("new");
 </script>
 </body>
