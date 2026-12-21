@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 <title>Misión Aprueba — Sube de nivel estudiando</title>
 <meta name="description" content="Misión Aprueba: organiza tus tareas, usa el calendario, gana XP, desbloquea trofeos y crea resúmenes y preguntas desde tus temas.">
@@ -1021,12 +1024,70 @@ input,select,textarea{min-width:0;max-width:100%}
 .player-banner{flex-wrap:wrap}
 .player-banner>span:first-child{max-width:100%}
 
+
+/* ===== Interfaz idéntica a la versión de Muse ===== */
+body{-webkit-font-smoothing:antialiased}
+.wrap{max-width:1024px;padding:0 12px 112px}
+.topchrome{position:sticky;top:0;z-index:55;margin:0 -12px;padding:0 12px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.userbar{margin:0;padding:8px 0 4px;gap:10px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.userbar-banner{display:none}
+.user-ava{position:relative;width:36px;height:36px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;line-height:1;color:#fff;font-family:var(--display);font-weight:800;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 6px 14px color-mix(in srgb,var(--violet) 35%,transparent)}
+.userbar .user-meta b{font-size:1rem;font-weight:800;line-height:1.25}
+.userbar .user-meta small{font-size:13px;font-weight:700}
+.profile-circle{width:48px;height:48px;font-size:1.45rem}
+.nav{position:static;margin:0;padding:6px 0 4px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav-inner{justify-content:flex-start;gap:6px}
+.nav button{padding:8px 14px;font-size:.875rem;gap:6px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.nav button.on{background:linear-gradient(90deg,#7c3aed,#2563eb);box-shadow:0 10px 22px rgba(124,58,237,.3)}
+main{padding-top:12px}
+.tabpanel.on>*+*{margin-top:24px}
+.tabpanel.on>.sec-head+*{margin-top:12px}
+h2,.sec-head h2{font-size:1.5rem;font-weight:700}
+.sec-head{margin-bottom:12px}
+.card{padding:20px;background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:none}
+.btn{border-radius:16px;padding:12px 20px;background:linear-gradient(90deg,#7c3aed,#2563eb);box-shadow:0 10px 22px rgba(124,58,237,.3)}
+.btn.ghost{background:var(--card);padding:10px 16px;box-shadow:none}
+input,select,textarea{border-radius:16px;padding:10px 14px;background:var(--card2);font-weight:600}
+label{font-size:.875rem;font-weight:800;margin-bottom:4px}
+.player{background:color-mix(in srgb,var(--card) 85%,transparent);box-shadow:0 20px 25px -5px rgba(76,29,149,.18),0 8px 10px -6px rgba(76,29,149,.18)}
+.player-banner{height:56px}
+.player-banner>*{display:none}
+.player-in{padding:20px;gap:16px}
+.player-greet{font-size:1.5rem;font-weight:800}
+.speech,.hero-actions{display:none}
+.chip-lvl{padding:4px 14px;font-size:.875rem}
+.chip-stat{padding:4px 12px;font-size:.875rem}
+.xp-big{font-size:1.875rem}
+.banner{padding:20px;border-radius:28px;box-shadow:0 20px 40px rgba(124,58,237,.35)}
+.banner b{font-size:1.5rem}
+.banner span.sub{font-weight:600;color:rgba(255,255,255,.85)}
+.banner .b-ic{border-radius:16px;background:rgba(255,255,255,.2);padding:12px}
+.home-class{margin-top:0;border-radius:28px;padding:20px}
+.now-strip{margin-top:0;border-radius:28px;padding:16px 20px}
+.grid2{gap:24px}
+.quick{gap:8px}
+.trophies,.shop{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.parents-preview .topchrome{display:none!important}
+@media(min-width:640px){
+ .wrap{padding:0 20px 112px}
+ .topchrome{margin:0 -20px;padding:0 20px 8px}
+ .player-banner{height:64px}
+ .player-in{padding:28px;gap:24px}
+ .trophies,.shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1024px){.trophies{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:639px){
+ .nav-inner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .nav button{flex-direction:column;gap:2px;border-radius:16px;padding:6px 2px;font-size:10.5px;line-height:1.25;white-space:normal;min-width:0}
+ .card{padding:20px}
+}
+@media print{.topchrome{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div id="soloExitBar"><span aria-hidden="true">👀</span><span class="grow" id="soloExitText">Vista previa: así verán tus padres solo esta parte, sin poder modificar nada.</span><button class="btn ghost" type="button" id="soloExitBtn">Salir de la vista previa</button></div>
-<div class="userbar" id="userBar"><span class="userbar-banner" id="userBarBanner" aria-hidden="true"></span><span class="user-meta"><b id="userName">Tu perfil</b><small id="userCourse">Sin contraseña · se guarda en este navegador</small></span>
+<div class="topchrome"><div class="userbar" id="userBar"><span class="user-ava" id="userAva" aria-hidden="true"><span id="userAvaFace">🤖</span><span class="frame-decor"></span><span class="pet-badge" id="userAvaPet"></span></span><span class="userbar-banner" id="userBarBanner" aria-hidden="true"></span><span class="user-meta"><b id="userName">Tu perfil</b><small id="userCourse">Sin contraseña · se guarda en este navegador</small></span>
 <div class="profile-menu-wrap" id="profileMenuWrap">
 <button class="profile-circle" type="button" id="profileCircle" aria-haspopup="menu" aria-expanded="false" aria-controls="profileMenu" aria-label="Abrir menú de perfil"><span id="profileCircleFace" aria-hidden="true">🤖</span><span class="frame-decor" aria-hidden="true"></span><span class="pet-badge" id="profileCirclePet" aria-hidden="true"></span></button>
 <div class="profile-menu" id="profileMenu" role="menu" aria-label="Menú de perfil" hidden>
@@ -1038,7 +1099,7 @@ input,select,textarea{min-width:0;max-width:100%}
 <button class="pm-item" type="button" role="menuitem" id="menuNotifyBtn"><span class="pm-ic">🔔</span><span>Avisos<small id="menuNotifyState">Aviso 1 hora antes de cada tarea con hora</small></span></button>
 <button class="pm-item danger" type="button" role="menuitem" id="menuResetBtn"><span class="pm-ic">↺</span><span>Reiniciar progreso<small>Borra XP, tareas, apuntes y trofeos</small></span></button>
 </div></div></div>
-<nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Mi cuarto</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav><main>
+<nav class="nav" aria-label="Secciones de Misión Aprueba"><div class="nav-inner"><button type="button" data-tab="inicio" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Inicio</button><button type="button" data-tab="tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Tema IA</button><button type="button" data-tab="tareas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/></svg>Tareas</button><button type="button" data-tab="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>Calendario</button><button type="button" data-tab="pomodoro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4M12 14v-4"/><circle cx="12" cy="14" r="8"/></svg>Pomodoro</button><button type="button" data-tab="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>Tarjetas</button><button type="button" data-tab="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Notas</button><button type="button" data-tab="horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Horario</button><button type="button" data-tab="trofeos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>Trofeos</button><button type="button" data-tab="tienda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Tienda</button><button type="button" data-tab="cuarto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2M20 18v2"/></svg>Mi cuarto</button><button type="button" data-tab="padres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Padres</button></div></nav></div><main>
 <section class="tabpanel on" id="inicio">
 <div class="player"><div class="player-banner" id="playerBanner" aria-hidden="true"></div><div class="player-in">
 <div class="mascot-box"><div id="mascot" aria-hidden="true"></div><span class="mascot-pet" id="mascotPet" aria-hidden="true"></span>
@@ -1061,11 +1122,11 @@ input,select,textarea{min-width:0;max-width:100%}
 <div class="player-subjects" id="playerSubjects" aria-label="Tus asignaturas favoritas"></div>
 <div class="goal-box" id="goalBox"><div class="goal-top"><span id="goalText">🎯 Meta de hoy</span><small id="goalHint"></small></div>
 <div class="goal-bar" role="progressbar" aria-label="Meta de estudio de hoy" aria-valuemin="0" aria-valuemax="100" id="goalBarWrap"><div class="goal-fill" id="goalFill" style="width:0%"></div></div></div>
-<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="customizeProfileBtn">🎨 Personalizar mi perfil</button><button class="btn ghost" type="button" data-goto="trofeos">🏠 Mi personaje y mi cuarto</button></div>
+<div class="hero-actions"><button class="btn ghost" type="button" id="customizeProfileBtn">🎨 Personalizar mi perfil</button><button class="btn ghost" type="button" data-goto="cuarto">🏠 Mi personaje y mi cuarto</button></div>
 </div></div></div>
 <button type="button" class="banner" data-goto="tema">
 <span class="b-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-<span><b>Adjunta tu tema</b><span class="sub">Archivo o texto → resumen, preguntas, test y flashcards al momento.</span></span>
+<span><b>Adjunta tu tema</b><span class="sub">Foto, PDF o texto → resumen, preguntas, test y flashcards al momento.</span></span>
 </button>
 <div class="home-class" id="homeClass"></div>
 <button type="button" class="now-strip" data-goto="horario"><span class="ns-ic" id="nowStripIcon">🕐</span><span class="ns-txt" id="nowStripText">Tu horario</span><span class="ns-arrow">Ver horario →</span></button>
@@ -1215,7 +1276,10 @@ input,select,textarea{min-width:0;max-width:100%}
 <div class="now-hero" id="nowHero"></div>
 <div class="schedule" id="schedule"></div>
 <div id="scheduleLegacy"></div>
-</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>🏠 Mi cuarto</h2><p>Tu personaje, tu escenario y <b>todo lo que has conseguido</b> en 3D. <span id="trophySummary"></span> Toca los trofeos, compra escenarios con monedas y ordena tu cuarto a tu manera.</p></div></div>
+</section><section class="tabpanel" id="trofeos"><div class="sec-head"><div><h2>Vitrina de trofeos</h2><p>Tu progreso completo y todos tus trofeos. Toca un trofeo para ver cómo conseguirlo, y míralos en 3D en Mi cuarto.</p></div></div>
+<div class="parent-stats" id="achStats"></div>
+<div class="trophies" id="trophyGrid"></div>
+</section><section class="tabpanel" id="cuarto"><div class="sec-head"><div><h2>Mi cuarto</h2><p>Tu personaje, tu escenario y <b>todo lo que has conseguido</b> en 3D. <span id="trophySummary"></span> Toca los trofeos, compra escenarios con monedas y ordena tu cuarto a tu manera.</p></div></div>
 <div class="scene-head"><label>🏠 Elige tu escenario</label><span class="scene-coins" id="sceneCoins">0 🪙</span></div>
 <p class="card-sub" style="margin:6px 0 0">El cuarto gamer es gratis. Los demás están bloqueados hasta que los compres con tus monedas; si ya tenías uno elegido, se queda tuyo.</p>
 <div class="scene-picker" id="scenePicker" role="group" aria-label="Escenarios del cuarto, algunos bloqueados"></div>
@@ -1240,10 +1304,7 @@ input,select,textarea{min-width:0;max-width:100%}
 <p class="card-sub">Compra decoración con tus monedas, ponla o quítala y elige si va a la izquierda, al centro o a la derecha. Tienes <b id="decorCoins">0 🪙</b>.</p>
 <div class="shop" id="decorGrid" style="grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr))"></div></div>
 </div></div>
-<div class="sec-head" style="margin-top:28px"><div><h2>🏅 Todo lo que has conseguido</h2><p>Tu progreso completo y todos tus trofeos. Toca un trofeo para ver su detalle arriba, en tu cuarto.</p></div></div>
-<div class="parent-stats" id="achStats"></div>
-<div class="trophies" id="trophyGrid"></div>
-</section><section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios del cuarto</b> se compran en «Mi cuarto». Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
+<section class="tabpanel" id="tienda"><div class="sec-head"><div><h2>Tienda de recompensas</h2><p>Gasta tus monedas en temas, fondos y accesorios. Los <b>escenarios del cuarto</b> se compran en «Mi cuarto». Tienes <b id="shopCoins">0 🪙</b>.</p></div></div>
 <div class="shop" id="shopGrid"></div>
 </section><section class="tabpanel" id="padres"><div class="sec-head"><div><h2 id="parentsHeading">Para enseñar a tus padres</h2><p id="parentsIntro">Tu progreso, el horario de todo el curso, tus apuntes, tareas y trofeos en una sola vista. Es de <b>solo lectura</b>: desde aquí no se puede modificar nada. Para imprimir solo esta parte o guardarla en PDF, usa la opción de imprimir de tu navegador (Ctrl+P).</p></div>
 <div class="parents-actions"><span class="readonly-chip">🔒 Solo lectura</span><button class="btn pink preview-hide" type="button" id="parentsLinkBtn">🔗 Enlace para mis padres</button></div></div>
@@ -1868,7 +1929,7 @@ function renderPanel(){
  var prof=state.profile,nm=prof?prof.name:"",nick=profileDisplayName();
  var face=charEmoji(),banner=bannerOf(prof?prof.banner:"violeta");
  applyProfileLook();
- paintAvatar($("profileCircle"),"profileCircleFace","profileCirclePet",prof,face);
+ paintAvatar($("profileCircle"),"profileCircleFace","profileCirclePet",prof,face);paintAvatar($("userAva"),"userAvaFace","userAvaPet",prof,face);
  $("profileCircle").setAttribute("aria-label",nm?("Abrir menú de perfil de "+nm):"Abrir menú de perfil");
  paintAvatar($("pmAvatar"),"pmAvatarFace","pmAvatarPet",prof,face);
  $("pmHead").style.background=banner.css;
@@ -3070,7 +3131,7 @@ function updateObPreview(){
  $("pvTags").innerHTML=tags.map(function(t){return "<span>"+esc(t)+"</span>";}).join("");
  /* vista previa en vivo también en la web y en tu círculo de arriba */
  applyProfileLook(d);
- paintAvatar($("profileCircle"),"profileCircleFace","profileCirclePet",d,face);
+ paintAvatar($("profileCircle"),"profileCircleFace","profileCirclePet",d,face);paintAvatar($("userAva"),"userAvaFace","userAvaPet",d,face);
  paintAvatar($("pmAvatar"),"pmAvatarFace","pmAvatarPet",d,face);
  $("pmHead").style.background=banner.css;
  $("userBarBanner").style.background=banner.css;
@@ -4620,7 +4681,7 @@ function renderDecor(){
   room.style.setProperty("--rx","2deg");});})();
 var menuRoomBtn=$("menuRoomBtn");
 if(menuRoomBtn)menuRoomBtn.addEventListener("click",function(){
- closeProfileMenu();goTo("trofeos");});
+ closeProfileMenu();goTo("cuarto");});
 
 /* ---------- Reinicio e inicio ---------- */
 $("resetBtn").addEventListener("click",function(){$("modalBack").classList.add("open");});
